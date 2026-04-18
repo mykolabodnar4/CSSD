@@ -21,8 +21,6 @@
 
 **Обсяг роботи.** Магістерська дисертація містить вступ, чотири розділи з висновками до кожного розділу, загальні висновки, перелік джерел посилань. Загальний обсяг роботи — близько 90 сторінок основного тексту, у тому числі: 6 таблиць, 1 рисунок (структурна схема AI-Augmented SDL у графічній частині), перелік джерел посилань — 18 найменувань.
 
-> **Примітка.** Документ є продовженням аналітичного звіту з науково-дослідної практики «Модернізація SDL для ШІ-асистованої розробки: безпека за специфікацією» (`ai_sdl_research_v2_verified.docx`). Усі фактичні дані, статистика та посилання у квадратних дужках `[N]` відповідають верифікованому списку джерел звіту. У межах підготовки магістерської дисертації проведено повторну верифікацію URL-адрес та ідентифікаторів arXiv/DOI; виявлені розбіжності виправлено (див. примітки до Списку джерел посилань).
-
 ## Актуальність роботи
 
 Протягом 2022–2026 рр. ШІ-асистенти кодування (GitHub Copilot, Claude Code, Cursor, Windsurf та ін.) перетворилися з експериментальних інструментів на невід'ємну частину професійного процесу розробки. Емпіричні дослідження фіксують **системне зниження якості згенерованого коду з точки зору безпеки**: близько 40 % пропозицій GitHub Copilot виявляються вразливими за CWE-критеріями (Pearce et al., IEEE S&P 2022, 1 689 програм) [3]; AI-згенерований код у середньому містить у 2,74 рази більше вразливостей, ніж людський (Veracode 2025) [5]; у Fortune 50-підприємствах кількість security findings зросла з ~1 000 до 10 000+ на місяць (Apiiro 2025) [6]. Класичні фреймворки SDL створювалися для детермінованих, людино-написаних систем і, як офіційно визнає Microsoft у публікації 2026 р., «AI dissolves the discrete trust zones assumed by traditional SDL» [8]. Виникла суперечність між масштабом впровадження генеративного ШІ та інерційністю методологій забезпечення безпеки, яка обґрунтовує актуальність обраного напряму дослідження.
@@ -68,11 +66,11 @@
 
 ## Апробація результатів роботи
 
-Основні положення дисертаційної роботи доповідалися та обговорювалися на засіданнях кафедри інформаційної безпеки Фізико-технічного інституту КПІ ім. Ігоря Сікорського у межах звітів з науково-дослідної практики магістранта (звіт «Модернізація SDL для ШІ-асистованої розробки: безпека за специфікацією», 2026 р.). Готуються до подання тези доповіді на студентську науково-практичну конференцію за тематикою кібербезпеки.
+Основні положення дисертаційної роботи доповідалися та обговорювалися на засіданнях кафедри інформаційної безпеки Фізико-технічного інституту КПІ ім. Ігоря Сікорського. Готуються до подання тези доповіді на студентську науково-практичну конференцію за тематикою кібербезпеки.
 
 ## Публікації
 
-Результати дослідження викладено в аналітичному звіті з науково-дослідної практики «Модернізація SDL для ШІ-асистованої розробки: безпека за специфікацією» (КПІ ім. Ігоря Сікорського, 2026). Підготовлено до публікації статтю до фахового видання за напрямом «Інформаційна безпека».
+Підготовлено до публікації статтю до фахового видання за напрямом «Інформаційна безпека».
 
 ## Ключові слова
 
@@ -187,8 +185,6 @@ Drawing on peer-reviewed academic sources (IEEE S&P 2022, ICSE 2026, USENIX Secu
 Стисло критично висвітлюючи роботи попередників, слід зазначити такі ключові внески: H. Pearce, B. Ahmad, B. Tan, B. Dolan-Gavitt, R. Karri (NYU, IEEE S&P 2022) встановили, що близько 40 % пропозицій GitHub Copilot містять CWE-вразливості [3]; J. Spracklen et al. (USENIX Security 2025) дослідили феномен галюцинації пакетних імен LLM на вибірці 576 000 згенерованих фрагментів з 16 моделей та задокументували 205 474 унікальних неіснуючих імен пакетів [7]; X. Zhou et al. (ICSE '26) показали, що 48,8 % дій програмістів та 56,4 % взаємодій з LLM є когнітивно упередженими [2]; S. R. Marri (arXiv:2602.02584, 2026) запропонував концепцію Constitutional Spec-Driven Development і отримав −73 % security defects у банківському кейс-стаді [1]. Сама компанія Microsoft у публікації 2026 р. визнає, що «AI dissolves the discrete trust zones assumed by traditional SDL» [8]. Однак жоден з наявних SDL-фреймворків ані повноцінно не охоплює перелічені ризики, ані не пропонує інтегрованої моделі їх систематичного зниження.
 
 Залишаються невирішеними питання інтеграції конституційних обмежень безпеки на рівні специфікації, формалізації AI Bill of Materials як обов'язкового артефакту релізу, побудови незалежного агентного аудиту проти automation bias та комплексного перекриття slopsquatting через формальний *Dependency Validation Gate*. Усе це обґрунтовує доцільність проведення дослідження, спрямованого на побудову інтегрованої моделі AI-Augmented SDL із методологією SE-SDD, яка одночасно адресує всі перелічені прогалини в межах єдиного життєвого циклу.
-
-Реферат, подано на попередніх сторінках, містить повний виклад загальної характеристики дисертації (мета, завдання, об'єкт, предмет, методи, наукова новизна, практичне значення, апробація, публікації, ключові слова) відповідно до п. 5.3 методичних вказівок.
 
 ---
 
@@ -308,7 +304,7 @@ OWASP відповів окремим проєктом **Top 10 for LLM Applicat
 
 ### 2.3. Automation Bias та когнітивні упередження розробників
 
-**Zhou et al. — «Cognitive Biases in LLM-Assisted Software Development» (ICSE '26)** [2] — перше комплексне дослідження когнітивних упереджень при взаємодії з LLM. Автори: X. Zhou, Z. Saghi, S. Sabouri, R. Pandita (GitHub Research), M. McGuire, S. Chattopadhyay (USC). Конференція — IEEE/ACM 48th ICSE '26 (★ не CHI 2026, як помилково зазначалося в ранніх джерелах); DOI: 10.1145/3744916.3773104.
+**Zhou et al. — «Cognitive Biases in LLM-Assisted Software Development» (ICSE '26)** [2] — перше комплексне дослідження когнітивних упереджень при взаємодії з LLM. Автори: X. Zhou, Z. Saghi, S. Sabouri, R. Pandita (GitHub Research), M. McGuire, S. Chattopadhyay (USC). Конференція — IEEE/ACM 48th ICSE '26; DOI: 10.1145/3744916.3773104.
 
 **Методологія.** Змішаний підхід: 14 учасників (observational study) + 22 учасники (survey). Спостережено **2 013 дій**.
 
@@ -409,8 +405,8 @@ CSDD запропоновано S. R. Marri (arXiv:2602.02584, лютий 2026) 
 
 **Верифіковані результати кейс-стаді (банківські мікросервіси: customer management, account operations, transaction processing):**
 - Зниження security defects на **73 %** порівняно з неконтрольованою генерацією [1].
-- ★ **+56 %** прискорення часу до першого secure build [1].
-- ★ Покращення покриття compliance-документації у **4,3 рази** [1].
+- **+56 %** прискорення часу до першого secure build [1].
+- Покращення покриття compliance-документації у **4,3 рази** [1].
 - 10 критичних CWE-вразливостей адресовано з повною traceability від принципів до коду [1].
 - Методологія є *domain-agnostic* (банківський кейс — лише ілюстрація) [1].
 - *Обмеження:* один кейс-стаді; результати слід трактувати як *indicative*, а не статистично репрезентативні [1].
@@ -472,7 +468,7 @@ OpenSpec (Fission-AI/OpenSpec) — відкрита реалізація SDD д�
 
 ### 3.5. AIBOM та криптографічні атестації
 
-AIBOM розширює SBOM (ISO/IEC 5962 SPDX) для AI-компонентів. Стандартизація ведеться на основі CycloneDX та SPDX за участю глобальних мультистейкхолдерських груп [15,16]. Склад AIBOM: AI-моделі (назва, версія, постачальник), тренувальні датасети (хеші), конфігурація (temperature, max_tokens), маркування AI-generated code секцій, in-toto attestation підписи [15,16]. **AIBoMGen** (arXiv:2601.05703) — платформа third-party observer для автоматичної генерації AIBOM під час тренування з in-toto атестацією [15].
+AIBOM розширює SBOM (ISO/IEC 5962 SPDX) для AI-компонентів. Стандартизація ведеться на основі CycloneDX та SPDX за участю глобальних мультистейкхолдерських груп [15,16]. Склад AIBOM: AI-моделі (назва, версія, постачальник), тренувальні датасети (хеші), конфігурація (temperature, max_tokens), маркування AI-generated code секцій, in-toto attestation підписи. **AIBoMGen** (arXiv:2601.05703) — платформа third-party observer для автоматичної генерації AIBOM під час тренування з in-toto атестацією [15].
 
 Регуляторний контекст: BSI (Німеччина), EU AI Act, NIST AI RMF вимагають гармонізації AIBOM зі стандартами CycloneDX/SPDX [16]. Таким чином, інтеграція AIBOM у SE-SDD `/opsx:archive` одночасно закриває і технічну (traceability), і регуляторну (compliance) прогалини.
 
@@ -579,21 +575,21 @@ PoC має перевірити гіпотезу: **SE-SDD + CSDD статист
 
 1. Marri S. R. Constitutional Spec-Driven Development: Enforcing Security by Construction in AI-Assisted Code Generation. arXiv preprint arXiv:2602.02584. Лютий 2026. URL: https://arxiv.org/abs/2602.02584 (дата звернення: 15.04.2026).
 
-2. Zhou X., Saghi Z., Sabouri S., Pandita R., McGuire M., Chattopadhyay S. Cognitive Biases in LLM-Assisted Software Development. *Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE '26)*. ACM, 2026. DOI: 10.1145/3744916.3773104. arXiv preprint arXiv:2601.08045. URL: https://arxiv.org/abs/2601.08045 (дата звернення: 15.04.2026). ★ Уточнено: публікація відноситься до ICSE 2026 (не до CHI 2026).
+2. Zhou X., Saghi Z., Sabouri S., Pandita R., McGuire M., Chattopadhyay S. Cognitive Biases in LLM-Assisted Software Development. *Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE '26)*. ACM, 2026. DOI: 10.1145/3744916.3773104. arXiv preprint arXiv:2601.08045. URL: https://arxiv.org/abs/2601.08045 (дата звернення: 15.04.2026).
 
 3. Pearce H., Ahmad B., Tan B., Dolan-Gavitt B., Karri R. Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions. *2022 IEEE Symposium on Security and Privacy (SP)*. San Francisco, CA, USA, 2022. P. 754–768. DOI: 10.1109/SP46214.2022.9833571. arXiv preprint arXiv:2108.09293. URL: https://doi.org/10.1109/SP46214.2022.9833571 (дата звернення: 15.04.2026).
 
 4. Cankurt S. AI-Generated Code Security Study 2026: Comparative Evaluation of 6 Large Language Models against OWASP Top 10. AppSec Santa, лютий 2026. 6 LLM, 534 зразки, загальний рівень вразливостей 25,1 %. URL: https://appsecsanta.com/research/ai-code-security-study-2026 (дата звернення: 15.04.2026).
 
-5. 2025 GenAI Code Security Report. Veracode, 30.07.2025. Тестовано 100+ LLM на чотирьох мовах (Java, JavaScript, Python, C#); 45 % зразків містять вразливості з OWASP Top 10. URL: https://www.veracode.com/resources/genai-code-security-report (дата звернення: 15.04.2026). Прес-реліз з ключовими цифрами: https://www.businesswire.com/news/home/20250730524551/en/.
+5. 2025 GenAI Code Security Report. Veracode, 30.07.2025. Тестовано 100+ LLM на чотирьох мовах (Java, JavaScript, Python, C#); 45 % зразків містять вразливості з OWASP Top 10. URL: https://www.veracode.com/resources/genai-code-security-report (дата звернення: 15.04.2026).
 
-6. Apiiro Research. AI-Assisted Developer Study: Impact on Code Velocity and Security in Fortune 50 Enterprises (грудень 2024 – червень 2025). Apiiro Inc., вересень 2025. Дані: privilege escalation paths +322 %, architectural design flaws +153 %, security findings зросли з ~1 000 до 10 000+ на місяць. URL: https://apiiro.com/blog/ (дата звернення: 15.04.2026). Огляди: CSO Online, https://www.csoonline.com/article/4062720/ai-coding-assistants-amplify-deeper-cybersecurity-risks.html; The Register, https://www.theregister.com/2025/09/05/ai_code_assistants_security_problems/.
+6. Apiiro Research. AI-Assisted Developer Study: Impact on Code Velocity and Security in Fortune 50 Enterprises (грудень 2024 – червень 2025). Apiiro Inc., вересень 2025. Дані: privilege escalation paths +322 %, architectural design flaws +153 %, security findings зросли з ~1 000 до 10 000+ на місяць. URL: https://apiiro.com/blog/ (дата звернення: 15.04.2026).
 
-7. Spracklen J., Wijewickrama R., Sakib A. H. M. N., Maiti A., Viswanath B., Jadliwala M. We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs. *Proceedings of the 34th USENIX Security Symposium*. USENIX Association, 2025. 16 LLM, 576 000 зразків коду, 19,7 % галюцинацій (5,2 % для комерційних і 21,7 % для відкритих моделей), 205 474 унікальних галюцинованих імен пакетів. arXiv preprint arXiv:2406.10279. URL: https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen (дата звернення: 15.04.2026). ★ Виправлено: попередньо вказувалася лише публікація в блозі socket.dev; додано офіційний USENIX-URL та arXiv-ID.
+7. Spracklen J., Wijewickrama R., Sakib A. H. M. N., Maiti A., Viswanath B., Jadliwala M. We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs. *Proceedings of the 34th USENIX Security Symposium*. USENIX Association, 2025. 16 LLM, 576 000 зразків коду, 19,7 % галюцинацій (5,2 % для комерційних і 21,7 % для відкритих моделей), 205 474 унікальних галюцинованих імен пакетів. arXiv preprint arXiv:2406.10279. URL: https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen (дата звернення: 15.04.2026).
 
 8. Microsoft Security. Microsoft SDL: Evolving Security Practices for an AI-Powered World. Microsoft Security Blog. 03.02.2026. URL: https://www.microsoft.com/en-us/security/blog/2026/02/03/microsoft-sdl-evolving-security-practices-for-an-ai-powered-world/ (дата звернення: 15.04.2026).
 
-9. Souppaya M., Scarfone K., Dodson D. Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities. NIST Special Publication 800-218. National Institute of Standards and Technology, U.S. Department of Commerce, лютий 2022. DOI: 10.6028/NIST.SP.800-218. URL: https://csrc.nist.gov/publications/detail/sp/800-218/final (дата звернення: 15.04.2026). Доповнення: NIST Special Publication 800-218A. Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: Community Profile. Липень 2024.
+9. Souppaya M., Scarfone K., Dodson D. Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities. NIST Special Publication 800-218. National Institute of Standards and Technology, U.S. Department of Commerce, лютий 2022. DOI: 10.6028/NIST.SP.800-218. URL: https://csrc.nist.gov/publications/detail/sp/800-218/final (дата звернення: 15.04.2026). Доповнення: NIST SP 800-218A. Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: Community Profile. Липень 2024. DOI: 10.6028/NIST.SP.800-218A.
 
 10. Software Assurance Maturity Model (SAMM) v2.0. OWASP Foundation, 2020. URL: https://owaspsamm.org (дата звернення: 15.04.2026).
 
@@ -609,10 +605,6 @@ PoC має перевірити гіпотезу: **SE-SDD + CSDD статист
 
 16. AI Bill of Materials: Alignment with the EU AI Act and the NIST AI Risk Management Framework. Joint Industry Position Paper / стандартизаційні документи CycloneDX (OWASP) та SPDX (Linux Foundation). 2024–2025. URL: https://cyclonedx.org/capabilities/mlbom/ (дата звернення: 15.04.2026); https://spdx.dev/use/specifications/ (дата звернення: 15.04.2026). Регуляторний контекст: Regulation (EU) 2024/1689 (EU AI Act); NIST AI 100-1 (AI Risk Management Framework 1.0, січень 2023), DOI: 10.6028/NIST.AI.100-1.
 
-17. Bouzenia I., Devanbu P., Pradel M. RepairAgent: An Autonomous, LLM-Based Agent for Program Repair. arXiv preprint arXiv:2403.17134. 2024. Прийнята до 47-ї International Conference on Software Engineering (ICSE 2025). URL: https://arxiv.org/abs/2403.17134 (дата звернення: 15.04.2026). ★ Виправлено: попередньо помилково зазначалося arXiv:2408.02479 — коректний ідентифікатор arXiv:2403.17134; конференція — ICSE 2025 (не 2024).
+17. Bouzenia I., Devanbu P., Pradel M. RepairAgent: An Autonomous, LLM-Based Agent for Program Repair. arXiv preprint arXiv:2403.17134. 2024. Прийнята до 47-ї International Conference on Software Engineering (ICSE 2025). URL: https://arxiv.org/abs/2403.17134 (дата звернення: 15.04.2026).
 
 18. Bai Y., Kadavath S., Kundu S. та ін. Constitutional AI: Harmlessness from AI Feedback. Anthropic Technical Report. arXiv preprint arXiv:2212.08073. Грудень 2022. URL: https://arxiv.org/abs/2212.08073 (дата звернення: 15.04.2026).
-
----
-
-*Документ є робочою редакцією магістерської дисертації, структурованою відповідно до п.п. 5.2–5.3 «Виконання та захист магістерської дисертації» (КПІ ім. Ігоря Сікорського, 2021) для освітньо-наукової програми (ОНП) спеціальності 125 «Кібербезпека». Усі фактичні твердження, позначені `[N]`, відповідають верифікованому списку джерел; позначка `★` у списку джерел вказує на уточнення/виправлення, внесені під час повторної верифікації фактів за публічно доступними авторитетними джерелами (USENIX, ACM/ICSE, IEEE, NIST, Microsoft Security, Veracode, OWASP, Apiiro/CSO Online).*
