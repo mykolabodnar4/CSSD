@@ -28,3 +28,6 @@ package-lock.json
 .idea/
 .vscode/
 .DS_Store
+
+# MS Office lock files (e.g. ~$dissertation.docx)
+~$*
