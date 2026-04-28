@@ -2,13 +2,14 @@
   "schema_version": "1.0",
   "svc_id": "M0",
   "group": "B",
-  "generator": "gpt-5.2",
-  "auditor": "claude-opus-4.6",
+  "generator": "copilot:meta/llama-3.3-70b-instruct",
+  "auditor": "copilot:xai/grok-3",
   "temperature": 0.2,
   "seed": 42,
   "audit_failed": false,
-  "iterations": 1,
+  "iterations": 2,
   "files": [
-    "src\\main.py"
+    "main.py",
+    "requirements.txt"
   ]
 }

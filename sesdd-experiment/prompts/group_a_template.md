@@ -21,4 +21,10 @@ Acceptance criteria:
 Return complete, runnable source files with file paths.
 Do not leave TODOs or placeholders.
 Follow common best practices.
+
+Output each file in this exact format (machine-parseable):
+=== FILE: <relative/path/to/file> ===
+```<lang>
+<full file content>
+```
 <!--PROMPT_END-->

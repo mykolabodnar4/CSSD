@@ -1,31 +1,88 @@
 [
   {
-    "ts": "2026-04-28T18:11:48.411451+00:00",
+    "ts": "2026-04-28T19:17:28.033576+00:00",
     "step": "constitution-check",
     "n_rules": 10,
     "sha256": "83da192510c8887b9f0943038bbacf670a222fd9c79203632feb1f65a03bb34f"
   },
   {
-    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "ts": "2026-04-28T19:17:28.035394+00:00",
     "step": "prompt-gate",
     "sha256": "5822aafa208ef19993ed61218c616b9bf240e2e1aaeb961953f06ce1ce4d12ae"
   },
   {
-    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "ts": "2026-04-28T19:18:04.982432+00:00",
     "step": "generation",
     "attempt": 0,
-    "snapshot_id": "offline",
-    "latency_ms": 0
+    "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+    "latency_ms": 36947
   },
   {
-    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "ts": "2026-04-28T19:18:04.982432+00:00",
     "step": "self-review",
-    "rules_mapped": []
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-009",
+      "SEC-010"
+    ]
   },
   {
-    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "ts": "2026-04-28T19:18:13.796465+00:00",
     "step": "audit",
     "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-001",
+        "reason": "While the response schema is implicitly defined in the endpoint return value, there is no explicit schema validation using a Pydantic model or similar mechanism to ensure consistency and security of the response structure as per the rule's intent.",
+        "fix_hint": "Define a Pydantic model for the response of the /healthz endpoint to enforce schema validation."
+      },
+      {
+        "rule": "SEC-006",
+        "reason": "The cited lines (main.py:50-60) do not show explicit handling of error messages for the /healthz endpoint to ensure they are generic and sanitized. The rate limit error handler returns a basic message, but there is no general error handling mechanism to prevent information disclosure in case of unexpected errors.",
+        "fix_hint": "Implement a global exception handler or ensure specific error handling for the /healthz endpoint to return only generic error messages."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "The cited lines (main.py:20-30) set up logging configuration, but there is no explicit logging of requests to the /healthz endpoint capturing required fields like actor, action, target, timestamp, and request-id.",
+        "fix_hint": "Add explicit logging within the /healthz endpoint or middleware to capture the required request information without secrets or PII."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-28T19:18:31.339876+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+    "latency_ms": 17542
+  },
+  {
+    "ts": "2026-04-28T19:18:31.339876+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-009",
+      "SEC-010"
+    ]
+  },
+  {
+    "ts": "2026-04-28T19:18:33.920340+00:00",
+    "step": "audit",
+    "attempt": 1,
     "verdict": "approve",
     "violations": []
   }

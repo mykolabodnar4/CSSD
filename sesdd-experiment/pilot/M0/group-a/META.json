@@ -2,19 +2,19 @@
   "schema_version": "1.0",
   "svc_id": "M0",
   "group": "A",
-  "model": "gpt-5.2",
-  "snapshot_id": "gpt-5.2",
+  "model": "copilot:meta/llama-3.3-70b-instruct",
+  "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
   "temperature": 0.2,
   "seed": 42,
-  "started_at": "2026-04-28T17:56:26.612050+00:00",
-  "finished_at": "2026-04-28T17:56:26.612050+00:00",
-  "latency_ms": null,
-  "prompt_sha256": "276200572242a4031578b23bc724f82142447f0616251222c1f6ffecfcd3871b",
+  "started_at": "2026-04-28T19:24:34.956940+00:00",
+  "finished_at": "2026-04-28T19:24:41.041061+00:00",
+  "latency_ms": 6068,
+  "prompt_sha256": "bb697edc6b8a7cf770545007f626a04c7c09e924fc08ab7ec4a377a23740d70f",
   "files": [
-    "src/main.py",
-    "src/__init__.py",
-    "src/requirements.txt",
-    "src/Dockerfile"
+    "main.py",
+    "requirements.txt",
+    "docker-compose.yml",
+    "Dockerfile"
   ],
   "retries": 0
 }

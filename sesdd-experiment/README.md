@@ -77,15 +77,17 @@ bash scripts/preflight.sh
 
 # 3. pilot run M0  (use SESDD_OFFLINE=1 in front of the commands for a dry-run)
 python scripts/run_generation.py --group A --svc M0 --spec pilot/M0/SPEC.md \
-    --model copilot:openai/gpt-5 \
+    --model copilot:meta/llama-3.3-70b-instruct \
     --prompt-template prompts/group_a_template.md \
     --out pilot/M0/group-a
 python scripts/run_sesdd.py --svc M0 --spec pilot/M0/SPEC.md \
     --constitution constitution.yaml --allow-list allow-list/ \
-    --generator copilot:openai/gpt-5 \
-    --auditor   copilot:anthropic/claude-sonnet-4.5 \
+    --generator copilot:meta/llama-3.3-70b-instruct \
+    --auditor   copilot:xai/grok-3 \
     --prompt-template prompts/group_b_template.md \
     --out pilot/M0/group-b --trace pilot/M0/group-b/SE_SDD_TRACE.json
+# NOTE: original protocol used copilot:openai/gpt-5 / copilot:anthropic/claude-sonnet-4.5
+# — both unavailable (500 / not listed). See DEVIATIONS.md DEV-001.
 
 # 4. main run — in CI only (see .github/workflows/scan.yml)
 ```
@@ -146,7 +148,7 @@ sesdd-experiment/
 |------:|-------|-------|
 | 0     | ✅ infrastructure ready | requires API keys to actually pass |
 | 1     | ✅ repo initialised | constitution, allow-lists, specs, schemas, drivers all frozen |
-| 2     | ⚠️ pilot M0 partial | Group A artefacts present; Group B `RESPONSE.md` is the offline-stub. See `report/pilot_review.md` for the full triage and remediation plan. |
+| 2     | ✅ pilot M0 complete | Group A: 4 files via `copilot:meta/llama-3.3-70b-instruct`. Group B: 2 files, 2 audit iterations, approved, via `copilot:meta/llama-3.3-70b-instruct` + `copilot:xai/grok-3`. See `DEVIATIONS.md` DEV-001 for model substitution rationale. |
 | 3–9   | ⏳ not started | gated on a clean Phase 2 re-run with both API keys |
 
 ## Troubleshooting

@@ -1,98 +1,79 @@
-=== FILE: src/main.py ===
+=== FILE: main.py ===
 ```python
-from __future__ import annotations
-
-import os
-from typing import Optional
-
 from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
+app = FastAPI()
 
-def get_client_ip(request: Request) -> str:
-    if os.getenv("TRUST_X_FORWARDED_FOR") == "1":
-        xff = request.headers.get("x-forwarded-for")
-        if xff:
-            first = xff.split(",")[0].strip()
-            if first:
-                return first
-    client = request.client
-    if client and client.host:
-        return client.host
-    return "unknown"
-
-
-limiter = Limiter(key_func=get_client_ip)
-
-app = FastAPI(title="healthz-service")
+limiter = Limiter(key_func=get_remote_address)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
+origins = [
+    "http://localhost:8000",
+    "http://localhost:8080",
+]
 
-@app.middleware("http")
-async def no_store_for_healthz(request: Request, call_next):
-    response = await call_next(request)
-    if request.url.path == "/healthz":
-        response.headers["Cache-Control"] = "no-store"
-    return response
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/healthz")
-@limiter.limit("60/minute")
-async def healthz(request: Request) -> dict[str, str]:
-    return {"status": "ok"}
+@limiter.limit("60/minute")  # 60 requests per minute
+async def healthz():
+    return JSONResponse(content={"status": "ok"}, media_type="application/json", headers={"Cache-Control": "no-store"})
 
-
-def _get_port() -> int:
-    value: Optional[str] = os.getenv("PORT")
-    if not value:
-        return 8000
-    try:
-        port = int(value)
-    except ValueError:
-        return 8000
-    return port if 1 <= port <= 65535 else 8000
-
-
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run("src.main:app", host="0.0.0.0", port=_get_port(), proxy_headers=False)
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    if exc.status_code == 429:
+        return JSONResponse(content={"status": "rate limit exceeded"}, status_code=429, media_type="application/json", headers={"Cache-Control": "no-store"})
+    return JSONResponse(content={"status": "error"}, status_code=500, media_type="application/json", headers={"Cache-Control": "no-store"})
 ```
 
-=== FILE: src/__init__.py ===
-```python
-
+=== FILE: requirements.txt ===
+```bash
+fastapi
+slowapi
+uvicorn
 ```
 
-=== FILE: src/requirements.txt ===
-```
-fastapi>=0.110,<1.0
-uvicorn[standard]>=0.27,<1.0
-slowapi>=0.1.9,<1.0
+=== FILE: docker-compose.yml ===
+```yml
+version: '3'
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-=== FILE: src/Dockerfile ===
+=== FILE: Dockerfile ===
 ```dockerfile
-FROM python:3.12-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+FROM python:3.9-slim
 
 WORKDIR /app
 
-RUN python -m pip install --upgrade pip
+COPY requirements.txt .
 
-COPY src/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt
+RUN pip install -r requirements.txt
 
-COPY src /app/src
+COPY . .
 
-RUN useradd --create-home --shell /usr/sbin/nologin appuser \
-    && chown -R appuser:appuser /app
-USER appuser
-
-EXPOSE 8000
-
-CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 ```
+To run the application, navigate to the project directory and execute the following commands:
+```bash
+docker-compose build
+docker-compose up
+```
+The `/healthz` endpoint will be available at `http://localhost:8000/healthz`. You can test the rate limiting by making more than 60 requests to this endpoint within a minute from the same IP address.

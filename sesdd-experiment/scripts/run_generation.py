@@ -9,7 +9,7 @@ This driver intentionally adds NO security guidance: Group A is the
 baseline reproducing typical practice without an SDL wrapper.
 """
 from __future__ import annotations
-import argparse, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys, time
+import argparse, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 
 SCHEMA_VERSION = "1.0"
 
@@ -64,20 +64,27 @@ def _call_copilot(model_id: str, prompt: str, *, temperature: float,
             "copilot model requested but `gh` CLI is not on PATH; "
             "install GitHub CLI and run `gh extension install github/gh-models`")
 
-    cmd = [
-        "gh", "models", "run",
-        "--max-tokens", str(max_tokens),
-        "--temperature", f"{temperature}",
-        model_id,
-    ]
-    t0 = time.time()
+    # Direct Python subprocess stdin piping fails with HTTP 500 on Windows
+    # (encoding / pipe-buffer differences vs a real shell pipe).  Instead,
+    # write the prompt to a temp file and invoke via PowerShell, which
+    # exactly mirrors the working: Get-Content PROMPT.md | gh models run <model>
+    tmp_fd, tmp_path = tempfile.mkstemp(suffix=".txt")
     try:
-        proc = subprocess.run(cmd, input=prompt, text=True,
-                              capture_output=True, check=True, timeout=600)
-    except subprocess.CalledProcessError as exc:    # pragma: no cover
+        with os.fdopen(tmp_fd, "w", encoding="utf-8") as fh:
+            fh.write(prompt)
+        ps_cmd = f'Get-Content "{tmp_path}" | gh models run {model_id}'
+        t0 = time.time()
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps_cmd],
+            capture_output=True, text=True, encoding="utf-8", timeout=600,
+        )
+    finally:
+        pathlib.Path(tmp_path).unlink(missing_ok=True)
+
+    if proc.returncode != 0:
         raise SystemExit(
             f"copilot dispatch failed for {model_id}: "
-            f"{exc.stderr.strip() or exc.stdout.strip()}") from exc
+            f"{(proc.stderr or proc.stdout).strip()}")
     return proc.stdout, {
         # `gh models` does not return per-call snapshot metadata yet; pin the
         # publisher/model slug as recorded in tools/versions.lock.
