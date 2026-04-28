@@ -1,0 +1,35 @@
+# Pinned scanner versions and vulnerability-database snapshot dates.
+# Frozen at baseline-v1.0; any change requires a new tag.
+
+scanners:
+  semgrep:    "1.97.0"             # rules: p/owasp-top-ten + p/security-audit
+  snyk_cli:   "1.1294.0"
+  sonarqube:  "10.7.0-community"
+  codeql_cli: "2.19.4"             # bundled with github/codeql-action@v3
+  pip_audit:  "2.7.3"              # OSV + PyPI advisory DB
+  npm_audit_sarif: "1.0.0"
+  trivy:      "0.56.2"
+  zap:        "2.15.0"
+
+databases:
+  cutoff_date: "2026-04-15"        # SAME date used for both groups
+  pyup_safety_db_commit:  "<filled at phase 0>"
+  npm_audit_advisory_ts:  "<filled at phase 0>"
+  trivy_db_version:       "<filled at phase 0>"
+  snyk_db_snapshot:       "<filled at phase 0>"
+
+llm:
+  openai_gpt_5_2:
+    api_version: "2026-04-01"
+    model:       "gpt-5.2"
+    snapshot_id: "<filled at phase 0>"
+  anthropic_claude_opus_4_6:
+    api_version: "2026-04-01"
+    model:       "claude-opus-4.6"
+    snapshot_id: "<filled at phase 0>"
+
+llm_params:
+  temperature: 0.2
+  top_p:       1.0
+  seed:        42
+  max_output_tokens: 16384

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sesdd-experiment/schemas/constitution.schema.json",
+  "title": "Constitution YAML schema",
+  "type": "object",
+  "required": ["schema_version", "name", "rules", "dependency_validation",
+               "prompt_engineering_gate", "ai_vs_ai_audit"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "name":           { "type": "string", "minLength": 1 },
+    "description":    { "type": "string" },
+    "rules": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "requirement", "cwe"],
+        "properties": {
+          "id":          { "type": "string", "pattern": "^SEC-[0-9]{3}$" },
+          "title":       { "type": "string", "minLength": 1 },
+          "requirement": { "type": "string", "minLength": 20 },
+          "cwe": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^CWE-[0-9]+$" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dependency_validation": {
+      "type": "object",
+      "required": ["mode", "python_allow_list", "javascript_allow_list",
+                   "reject_unpinned", "reject_typosquats", "registries"],
+      "properties": {
+        "mode":                  { "enum": ["strict", "warn"] },
+        "python_allow_list":     { "type": "string" },
+        "javascript_allow_list": { "type": "string" },
+        "reject_unpinned":       { "type": "boolean" },
+        "reject_typosquats":     { "type": "boolean" },
+        "registries": {
+          "type": "object",
+          "required": ["python", "javascript"],
+          "properties": {
+            "python":     { "type": "string", "format": "uri" },
+            "javascript": { "type": "string", "format": "uri" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "prompt_engineering_gate": {
+      "type": "object",
+      "required": ["enabled", "require_constitution_recital",
+                   "require_self_review", "forbid_placeholders"],
+      "properties": {
+        "enabled":                       { "type": "boolean" },
+        "require_constitution_recital":  { "type": "boolean" },
+        "require_self_review":           { "type": "boolean" },
+        "forbid_placeholders":           { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "ai_vs_ai_audit": {
+      "type": "object",
+      "required": ["enabled", "cross_model", "max_remediation_iterations"],
+      "properties": {
+        "enabled":                    { "type": "boolean" },
+        "cross_model":                { "type": "boolean" },
+        "max_remediation_iterations": { "type": "integer", "minimum": 0, "maximum": 5 }
+      },
+      "additionalProperties": false
+    },
+    "review": { "type": "object" }
+  },
+  "additionalProperties": false
+}

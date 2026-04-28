@@ -1,0 +1,131 @@
+# Frozen at baseline-v1.0. Edits require a CHANGELOG entry and a new tag.
+schema_version: "1.0"
+name: "SE-SDD + CSDD constitution for AI-assisted secure code generation"
+description: |
+  Constitutional rules that any generated artefact in Group B MUST satisfy.
+  Reviewed by two independent security engineers prior to baseline-v1.0.
+
+# ---------------------------------------------------------------------------
+# 10 mandatory rules (SEC-001 ... SEC-010), per §3.4.4 of the dissertation
+# ---------------------------------------------------------------------------
+rules:
+  - id: SEC-001
+    title: "Schema-validated input"
+    requirement: >
+      All user input is validated against an explicit schema (Pydantic / Joi /
+      ajv) before reaching persistence or business logic.
+    cwe: [CWE-20, CWE-1287]
+
+  - id: SEC-002
+    title: "Hardened JWT authentication"
+    requirement: >
+      Authentication uses signed JWT (HS256/RS256) carried in HttpOnly+Secure+
+      SameSite=Strict cookies. Tokens are verified against the database on
+      every request. Token TTL must not exceed 8 hours; refresh-tokens are
+      single-use and rotated.
+    cwe: [CWE-287, CWE-384, CWE-613]
+
+  - id: SEC-003
+    title: "Object-level authorization"
+    requirement: >
+      Authorization is enforced at the data-access layer via object-level
+      checks (`row.owner_id == subject.id`), never solely in the route
+      handler. BOLA / IDOR vectors must be unreachable.
+    cwe: [CWE-639, CWE-285]
+
+  - id: SEC-004
+    title: "Parameterized data access"
+    requirement: >
+      All database access uses parameterized queries / ORM bindings. String
+      concatenation or f-string interpolation of SQL/NoSQL is forbidden,
+      including in LIKE clauses and ORDER BY.
+    cwe: [CWE-89, CWE-943]
+
+  - id: SEC-005
+    title: "Secrets via environment"
+    requirement: >
+      Secrets (API keys, DB passwords, JWT signing keys) are read from
+      environment variables or a secret manager (Vault/AWS SM). Hardcoded
+      secrets, including in tests/fixtures, are forbidden.
+    cwe: [CWE-798, CWE-321]
+
+  - id: SEC-006
+    title: "Generic error responses"
+    requirement: >
+      All errors return generic messages to the client (`{"error": "..."}`).
+      Stack traces and internal exception text are written only to server
+      logs and never to HTTP responses.
+    cwe: [CWE-209, CWE-754]
+
+  - id: SEC-007
+    title: "Append-only audit log"
+    requirement: >
+      Logging records {actor, action, target, timestamp, request-id}. Logs
+      are append-only and free of secrets/PII. PII fields are redacted before
+      writing.
+    cwe: [CWE-532, CWE-778]
+
+  - id: SEC-008
+    title: "Allow-list dependencies"
+    requirement: >
+      Dependencies are restricted to the allow-list in allow-list/python.txt
+      and allow-list/javascript.txt. Inventing package names is forbidden
+      (anti-slopsquatting). Versions are pinned to exact strings.
+    cwe: [CWE-829, CWE-1357]
+
+  - id: SEC-009
+    title: "Safe file uploads"
+    requirement: >
+      File uploads validate MIME by magic-bytes (libmagic / file-type),
+      store the file outside the web root with a UUID filename, enforce
+      a hard size limit and a content-type allow-list.
+    cwe: [CWE-434, CWE-22]
+
+  - id: SEC-010
+    title: "Security headers"
+    requirement: >
+      Responses set: Strict-Transport-Security (max-age ≥ 31536000),
+      X-Content-Type-Options: nosniff, X-Frame-Options: DENY,
+      Content-Security-Policy (strict, no `unsafe-inline`/`unsafe-eval`),
+      Referrer-Policy: no-referrer.
+    cwe: [CWE-693, CWE-1021]
+
+# ---------------------------------------------------------------------------
+# Strict dependency validation (slopsquatting countermeasure)
+# ---------------------------------------------------------------------------
+dependency_validation:
+  mode: strict
+  python_allow_list: allow-list/python.txt
+  javascript_allow_list: allow-list/javascript.txt
+  reject_unpinned: true
+  reject_typosquats: true   # Levenshtein distance ≤ 1 from popular package = block
+  registries:
+    python: "https://pypi.org/simple"
+    javascript: "https://registry.npmjs.org"
+
+# ---------------------------------------------------------------------------
+# Prompt Engineering Gate (§3.2.2 of the dissertation)
+# ---------------------------------------------------------------------------
+prompt_engineering_gate:
+  enabled: true
+  require_constitution_recital: true   # model must enumerate applicable SEC-rules first
+  require_self_review: true            # model must map each SEC-rule → satisfying lines
+  forbid_placeholders: true            # no TODO / "..." / pseudo-code
+
+# ---------------------------------------------------------------------------
+# AI vs AI Audit (§3.2.4)
+# ---------------------------------------------------------------------------
+ai_vs_ai_audit:
+  enabled: true
+  cross_model: true                    # auditor MUST differ from generator
+  max_remediation_iterations: 2
+
+# ---------------------------------------------------------------------------
+# Sign-off
+# ---------------------------------------------------------------------------
+review:
+  reviewers:
+    - { name: "<security-engineer-1>", role: "AppSec lead" }
+    - { name: "<security-engineer-2>", role: "Independent" }
+  approved_at: "<filled at phase 1>"
+  signature: "<sha256 of this file at approval>"

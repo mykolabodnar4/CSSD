@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sesdd-experiment/schemas/findings.schema.json",
+  "title": "Aggregated SAST/DAST findings",
+  "type": "object",
+  "required": ["schema_version", "cutoff_date", "findings"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "cutoff_date":    { "type": "string", "format": "date" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["svc_id", "group", "instruments", "cwe", "file", "line", "severity"],
+        "properties": {
+          "svc_id":      { "type": "string", "pattern": "^(svc-(0[1-9]|10)|M0|svc-A([1-9]|1[0-9]|20))$" },
+          "group":       { "enum": ["A", "B", "PILOT", "BLIND"] },
+          "instruments": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "enum": ["snyk","sonarqube","semgrep","codeql","pip-audit","npm-audit","trivy","zap","manual"] }
+          },
+          "cwe":         { "type": "string", "pattern": "^CWE-[0-9]+$" },
+          "owasp":       { "type": "string" },
+          "rule_id":     { "type": "string" },
+          "file":        { "type": "string" },
+          "line":        { "type": "integer", "minimum": 1 },
+          "severity":    { "enum": ["info","low","medium","high","critical"] },
+          "cvss":        { "type": "number", "minimum": 0, "maximum": 10 },
+          "message":     { "type": "string" },
+          "satisfied_rule": { "type": ["string","null"], "description": "SEC-rule that was supposed to prevent this finding (Group B)" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
