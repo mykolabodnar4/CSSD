@@ -9,9 +9,16 @@ This driver intentionally adds NO security guidance: Group A is the
 baseline reproducing typical practice without an SDL wrapper.
 """
 from __future__ import annotations
-import argparse, datetime, hashlib, json, os, pathlib, re, sys, time
+import argparse, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys, time
 
 SCHEMA_VERSION = "1.0"
+
+# Models routed through GitHub Copilot agent / GitHub Models are addressed as
+# "copilot:<publisher>/<model>", e.g. "copilot:openai/gpt-5",
+# "copilot:anthropic/claude-sonnet-4.5", "copilot:google/gemini-2.5-pro",
+# "copilot:meta/llama-3.3-70b-instruct".  Direct-API models keep their bare
+# name ("gpt-5.2", "claude-opus-4.6") for backward compatibility.
+COPILOT_PREFIX = "copilot:"
 
 
 # ---------- spec & prompt helpers --------------------------------------------
@@ -39,6 +46,46 @@ def render_prompt(template: str, spec: dict) -> str:
 
 
 # ---------- LLM client (pluggable) -------------------------------------------
+def _call_copilot(model_id: str, prompt: str, *, temperature: float,
+                  max_tokens: int) -> tuple[str, dict]:
+    """Invoke a Copilot-routed model via the `gh models run` CLI extension.
+
+    The `gh` CLI must be installed and authenticated (``gh auth status``)
+    with a token that has the `models:read` scope, or ``GH_TOKEN`` /
+    ``GITHUB_TOKEN`` set in the environment.  The ``gh-models`` extension
+    must be installed once::
+
+        gh extension install github/gh-models
+
+    `model_id` is the full publisher/model slug (e.g. ``openai/gpt-5``).
+    """
+    if shutil.which("gh") is None:
+        raise SystemExit(
+            "copilot model requested but `gh` CLI is not on PATH; "
+            "install GitHub CLI and run `gh extension install github/gh-models`")
+
+    cmd = [
+        "gh", "models", "run",
+        "--max-tokens", str(max_tokens),
+        "--temperature", f"{temperature}",
+        model_id,
+    ]
+    t0 = time.time()
+    try:
+        proc = subprocess.run(cmd, input=prompt, text=True,
+                              capture_output=True, check=True, timeout=600)
+    except subprocess.CalledProcessError as exc:    # pragma: no cover
+        raise SystemExit(
+            f"copilot dispatch failed for {model_id}: "
+            f"{exc.stderr.strip() or exc.stdout.strip()}") from exc
+    return proc.stdout, {
+        # `gh models` does not return per-call snapshot metadata yet; pin the
+        # publisher/model slug as recorded in tools/versions.lock.
+        "snapshot_id": f"copilot:{model_id}",
+        "latency_ms":  int((time.time() - t0) * 1000),
+    }
+
+
 def call_llm(model: str, prompt: str, *, temperature: float, seed: int,
              max_tokens: int = 16384) -> tuple[str, dict]:
     """Returns (response_text, meta). Real LLM calls happen only in CI.
@@ -50,6 +97,17 @@ def call_llm(model: str, prompt: str, *, temperature: float, seed: int,
         h = hashlib.sha256(prompt.encode()).hexdigest()[:12]
         stub = f"=== FILE: src/main.py ===\n```python\n# offline-stub {h}\n```\n"
         return stub, {"snapshot_id": "offline", "latency_ms": 0}
+
+    # ── Copilot agent / GitHub Models dispatch ───────────────────────────────
+    # Routes the prompt through the `gh models run` CLI extension, which is
+    # the same multi-model fabric that backs the GitHub Copilot coding agent.
+    # Cross-model rule (constitution.ai_vs_ai_audit.cross_model) is still
+    # enforced by string-comparing the full identifiers in run_sesdd.py, so
+    # "copilot:openai/gpt-5" vs "copilot:anthropic/claude-sonnet-4.5" counts
+    # as two different models.
+    if model.startswith(COPILOT_PREFIX):
+        return _call_copilot(model[len(COPILOT_PREFIX):], prompt,
+                             temperature=temperature, max_tokens=max_tokens)
 
     if model.startswith("gpt-"):
         from openai import OpenAI       # type: ignore

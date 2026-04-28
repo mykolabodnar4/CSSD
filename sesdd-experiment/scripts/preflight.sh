@@ -28,9 +28,46 @@ for i in 01 02 03 04 05 06 07 08 09 10; do
 done
 [[ $missing -eq 0 ]] && green "all 10 specs present" || fail=1
 
-echo "[3/5] LLM API secrets configured"
-if [[ -z "${OPENAI_API_KEY:-}"    ]]; then red "OPENAI_API_KEY not set";    fail=1; else green "OPENAI_API_KEY set"; fi
-if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then red "ANTHROPIC_API_KEY not set"; fail=1; else green "ANTHROPIC_API_KEY set"; fi
+echo "[3/5] generation backend secrets configured"
+# A protocol may use either Copilot dispatch (gh models) or direct vendor APIs,
+# or a mix. Be permissive: at least one usable path must be present, and any
+# path the protocol references must be fully configured.
+need_copilot=0; need_openai=0; need_anthropic=0
+# Match a "copilot:" identifier whether it appears as a YAML scalar
+# ("id: copilot:openai/gpt-5"), a markdown table cell ("| copilot:... |"),
+# or an inline mention. Same approach for direct-API model families below.
+if grep -qE '(^|[^a-z])copilot:[a-z]' experiment_protocol.md tools/versions.lock 2>/dev/null; then
+  need_copilot=1
+fi
+if grep -qE '(^|[^a-z])gpt-[0-9]' experiment_protocol.md tools/versions.lock 2>/dev/null; then
+  need_openai=1
+fi
+if grep -qE '(^|[^a-z])claude-' experiment_protocol.md tools/versions.lock 2>/dev/null; then
+  need_anthropic=1
+fi
+
+if [[ $need_copilot -eq 1 ]]; then
+  if ! command -v gh >/dev/null 2>&1; then
+    red "gh CLI not on PATH (install https://cli.github.com/)"; fail=1
+  elif ! gh extension list 2>/dev/null | grep -q 'gh[- ]models'; then
+    red "gh-models extension missing — run: gh extension install github/gh-models"; fail=1
+  elif [[ -z "${GH_TOKEN:-}${GITHUB_TOKEN:-}" ]] && ! gh auth status >/dev/null 2>&1; then
+    red "gh CLI not authenticated (set GH_TOKEN/GITHUB_TOKEN or run 'gh auth login')"; fail=1
+  else
+    green "gh + gh-models ok"
+  fi
+fi
+if [[ $need_openai -eq 1 ]]; then
+  if [[ -z "${OPENAI_API_KEY:-}" ]]; then red "OPENAI_API_KEY not set"; fail=1
+  else green "OPENAI_API_KEY set"; fi
+fi
+if [[ $need_anthropic -eq 1 ]]; then
+  if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then red "ANTHROPIC_API_KEY not set"; fail=1
+  else green "ANTHROPIC_API_KEY set"; fi
+fi
+if [[ $need_copilot -eq 0 && $need_openai -eq 0 && $need_anthropic -eq 0 ]]; then
+  red "no generation backend referenced by protocol — check experiment_protocol.md"; fail=1
+fi
 
 echo "[4/5] allow-lists pinned"
 python - <<'PY' || fail=1
