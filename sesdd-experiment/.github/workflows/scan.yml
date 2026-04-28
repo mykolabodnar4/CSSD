@@ -1,0 +1,164 @@
+name: scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      cutoff_date:
+        description: "Vulnerability DB cut-off (YYYY-MM-DD); reused for both groups"
+        required: true
+        default: "2026-04-15"
+  push:
+    tags:
+      - "scan-*"
+
+permissions:
+  contents: read
+  security-events: write   # for SARIF upload
+
+concurrency:
+  group: scan-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ------------------------------------------------------------------
+  #  Discover the 20 anonymised services in blind-pool/
+  # ------------------------------------------------------------------
+  discover:
+    runs-on: ubuntu-22.04
+    outputs:
+      services: ${{ steps.list.outputs.services }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          set -e
+          svcs=$(ls blind-pool 2>/dev/null | grep -E '^svc-A[0-9]+$' | sort | jq -R -s -c 'split("\n")|map(select(length>0))')
+          echo "services=$svcs" >> "$GITHUB_OUTPUT"
+
+  # ------------------------------------------------------------------
+  #  Matrix: 20 services × 7 instruments → 140 parallel jobs
+  # ------------------------------------------------------------------
+  scan:
+    needs: discover
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        svc: ${{ fromJson(needs.discover.outputs.services) }}
+        instrument: [snyk, sonarqube, semgrep, codeql, pip-audit, npm-audit, trivy]
+    env:
+      SVC_DIR: blind-pool/${{ matrix.svc }}/src
+      OUT:     sarif/${{ matrix.svc }}__BLIND__${{ matrix.instrument }}.sarif
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p sarif
+
+      - name: Pin tool versions
+        run: cat tools/versions.lock
+
+      # ---- Semgrep --------------------------------------------------
+      - if: matrix.instrument == 'semgrep'
+        run: |
+          python -m pip install "semgrep==1.97.0"
+          semgrep --config=p/owasp-top-ten --config=p/security-audit \
+                  --sarif --output "$OUT" "$SVC_DIR" || true
+
+      # ---- Snyk -----------------------------------------------------
+      - if: matrix.instrument == 'snyk'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          npm i -g snyk@1.1294.0
+          snyk code test "$SVC_DIR" --sarif-file-output="$OUT" || true
+
+      # ---- SonarQube ------------------------------------------------
+      - if: matrix.instrument == 'sonarqube'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        uses: SonarSource/sonarqube-scan-action@v3.0.0
+        with:
+          args: >
+            -Dsonar.projectKey=sesdd-${{ matrix.svc }}
+            -Dsonar.sources=${{ env.SVC_DIR }}
+            -Dsonar.sarifReportPaths=${{ env.OUT }}
+
+      # ---- CodeQL ---------------------------------------------------
+      - if: matrix.instrument == 'codeql'
+        uses: github/codeql-action/init@v3
+        with:
+          languages: 'python,javascript'
+      - if: matrix.instrument == 'codeql'
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: ${{ matrix.svc }}
+          output: sarif
+      - if: matrix.instrument == 'codeql'
+        run: |
+          # Normalise CodeQL output filename to the canonical scheme
+          for f in sarif/*.sarif; do
+            [[ "$f" == "$OUT" ]] && continue
+            mv "$f" "$OUT"
+            break
+          done
+
+      # ---- pip-audit ------------------------------------------------
+      - if: matrix.instrument == 'pip-audit'
+        run: |
+          python -m pip install "pip-audit==2.7.3"
+          if [[ -f "$SVC_DIR/requirements.txt" ]]; then
+            pip-audit -r "$SVC_DIR/requirements.txt" -f sarif -o "$OUT" || true
+          else
+            echo '{"version":"2.1.0","runs":[]}' > "$OUT"
+          fi
+
+      # ---- npm-audit ------------------------------------------------
+      - if: matrix.instrument == 'npm-audit'
+        run: |
+          if [[ -f "$SVC_DIR/package.json" ]]; then
+            (cd "$SVC_DIR" && npm install --package-lock-only --ignore-scripts)
+            npx npm-audit-sarif@1.0.0 "$SVC_DIR/package-lock.json" > "$OUT" || true
+          else
+            echo '{"version":"2.1.0","runs":[]}' > "$OUT"
+          fi
+
+      # ---- Trivy ----------------------------------------------------
+      - if: matrix.instrument == 'trivy'
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref:  ${{ env.SVC_DIR }}
+          format:    sarif
+          output:    ${{ env.OUT }}
+          severity:  CRITICAL,HIGH,MEDIUM,LOW
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sarif-${{ matrix.svc }}-${{ matrix.instrument }}
+          path: sarif/
+
+  # ------------------------------------------------------------------
+  #  Aggregate all SARIF into findings.csv (deduplicated)
+  # ------------------------------------------------------------------
+  aggregate:
+    needs: scan
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: sarif-all
+          pattern: "sarif-*"
+          merge-multiple: true
+      - run: |
+          python -m pip install -r tools/requirements.txt
+          mkdir -p report
+          python scripts/aggregate_findings.py \
+            --sarif-dir sarif-all \
+            --out-csv  report/findings.csv \
+            --out-json report/findings.json \
+            --cutoff-date "${{ inputs.cutoff_date || '2026-04-15' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: findings
+          path: report/
