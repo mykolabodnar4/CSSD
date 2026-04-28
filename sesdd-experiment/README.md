@@ -8,32 +8,92 @@ The experiment compares **Group A** (Standard AI-assisted code generation) again
 equivalent microservices, scanned by 7 SAST/DAST tools in parallel, then analysed
 statistically (t-test, Cohen's d, Bonferroni correction).
 
+## Prerequisites
+
+- **Python** ≥ 3.11 (3.12 recommended)
+- **Node.js** ≥ 20 (for the JavaScript half of the allow-list and `npm-audit`)
+- **`bash`**, **`git`**, **`jq`** on `PATH`
+- **GitHub CLI** (`gh`) ≥ 2.50 with the **`gh-models`** extension — used to
+  dispatch generation/audit through the Copilot agent over different
+  underlying models:
+  ```bash
+  gh extension install github/gh-models
+  gh auth status                       # must be signed in (scope: models:read)
+  # or: export GH_TOKEN=ghp_...        # PAT with the same scope
+  ```
+- **(Optional)** Direct-vendor API keys, only if you keep the legacy
+  `gpt-5.2` / `claude-opus-4.6` direct-API path from baseline-v1.0:
+  ```bash
+  export OPENAI_API_KEY=sk-...
+  export ANTHROPIC_API_KEY=sk-ant-...
+  ```
+- For a **local dry-run without API access**, set `SESDD_OFFLINE=1` — both
+  drivers then return a deterministic stub and skip network calls. Useful for
+  validating the toolchain (preflight, parsers, CI workflow) without spending
+  tokens. Note: artefacts produced this way are **not** valid experiment data.
+
+## Generation backends — Copilot agent vs. direct API
+
+The drivers (`scripts/run_generation.py`, `scripts/run_sesdd.py`) accept two
+families of model identifiers; `--model` / `--generator` / `--auditor` route
+to the matching backend automatically:
+
+| Identifier form                                  | Backend                                      | Auth |
+|--------------------------------------------------|----------------------------------------------|------|
+| `copilot:<publisher>/<model>` (preferred)        | GitHub Copilot agent via `gh models run`     | `GH_TOKEN` / `gh auth login` |
+| `gpt-…`                                          | OpenAI Chat Completions API (legacy)         | `OPENAI_API_KEY` |
+| `claude-…`                                       | Anthropic Messages API (legacy)              | `ANTHROPIC_API_KEY` |
+
+Examples of `copilot:` identifiers used by the revised protocol:
+
+- `copilot:openai/gpt-5`
+- `copilot:anthropic/claude-sonnet-4.5`
+- `copilot:google/gemini-2.5-pro`
+- `copilot:meta/llama-3.3-70b-instruct`
+
+The `cross_model: true` rule in `constitution.yaml` is enforced by full-string
+comparison of these identifiers, so any two distinct publishers (OpenAI vs.
+Anthropic vs. Google vs. Meta) automatically satisfy it. See
+`experiment_protocol.md` §2 for the deterministic service → model mapping.
+
 ## Quick start
 
 ```bash
-# 0. clone & checkout frozen baseline
-git clone https://github.com/nckbodnar/Cybersecurity.git && cd sesdd-experiment
-git checkout baseline-v1.0
+# 0. clone & enter the experiment subdirectory
+git clone https://github.com/nckbodnar/Cybersecurity.git
+cd Cybersecurity/sesdd-experiment
+
+# (optional, once the tag is published) checkout the frozen baseline:
+# git checkout baseline-v1.0
 
 # 1. install local dev deps
 python -m pip install -r tools/requirements.txt
 npm  --prefix tools install
 
-# 2. pre-flight check (validates schemas, secrets, models)
+# 2. pre-flight check (validates schemas, secrets, allow-lists, workflow)
+#    Requires gh+gh-models authenticated (and/or direct-API keys, depending
+#    on which model identifiers your protocol references).
 bash scripts/preflight.sh
 
-# 3. pilot run M0
+# 3. pilot run M0  (use SESDD_OFFLINE=1 in front of the commands for a dry-run)
 python scripts/run_generation.py --group A --svc M0 --spec pilot/M0/SPEC.md \
-    --model gpt-5.2 --prompt-template prompts/group_a_template.md \
+    --model copilot:openai/gpt-5 \
+    --prompt-template prompts/group_a_template.md \
     --out pilot/M0/group-a
 python scripts/run_sesdd.py --svc M0 --spec pilot/M0/SPEC.md \
     --constitution constitution.yaml --allow-list allow-list/ \
-    --generator gpt-5.2 --auditor claude-opus-4.6 \
+    --generator copilot:openai/gpt-5 \
+    --auditor   copilot:anthropic/claude-sonnet-4.5 \
     --prompt-template prompts/group_b_template.md \
     --out pilot/M0/group-b --trace pilot/M0/group-b/SE_SDD_TRACE.json
 
 # 4. main run — in CI only (see .github/workflows/scan.yml)
 ```
+
+> **Reminder (`DEVIATIONS.md` rule #1):** never edit generated code under
+> `pilot/M0/group-{a,b}/src/` or `group-{a,b}/svc-*/src/` after generation.
+> If you have to fix something, re-run the driver and let it overwrite the
+> artefacts; otherwise mark the service `disqualified: true`.
 
 ## Repository layout
 
@@ -76,8 +136,31 @@ sesdd-experiment/
 │   └── package.json
 ├── audit/                         ← manual blind-audit findings (filled at phase 7)
 ├── report/                        ← statistical_report.md + figures (phase 8)
+│                                    + pilot_review.md (this PR's review)
 └── .github/workflows/scan.yml     ← parallel matrix CI (Snyk/Sonar/Semgrep/CodeQL/pip-audit/npm-audit/Trivy)
 ```
+
+## Current status
+
+| Phase | State | Notes |
+|------:|-------|-------|
+| 0     | ✅ infrastructure ready | requires API keys to actually pass |
+| 1     | ✅ repo initialised | constitution, allow-lists, specs, schemas, drivers all frozen |
+| 2     | ⚠️ pilot M0 partial | Group A artefacts present; Group B `RESPONSE.md` is the offline-stub. See `report/pilot_review.md` for the full triage and remediation plan. |
+| 3–9   | ⏳ not started | gated on a clean Phase 2 re-run with both API keys |
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `preflight FAILED` with `gh-models extension missing` | the `gh-models` extension was never installed | `gh extension install github/gh-models` |
+| `preflight FAILED` with `gh CLI not authenticated` | `GH_TOKEN`/`GITHUB_TOKEN` empty and no `gh auth login` session | `gh auth login` (scope `models:read`) **or** `export GH_TOKEN=ghp_...` |
+| `copilot dispatch failed for <model>: ...rate limit...` | per-account quota for that GitHub Models publisher exceeded | wait or switch to the legacy direct-API identifier (`gpt-…` / `claude-…`); record the swap in `DEVIATIONS.md` |
+| `preflight FAILED` with `OPENAI_API_KEY not set` | protocol still references a direct-API model and no key is exported | export the key, or migrate the protocol entry to a `copilot:openai/...` identifier |
+| `RESPONSE.md` contains `# offline-stub <hash>` | `SESDD_OFFLINE=1` was set during generation | unset the variable and re-run the driver; pilot artefacts will be overwritten |
+| `constitution requires cross_model audit` | `--generator` and `--auditor` resolve to the same identifier | pick a different publisher for the auditor (e.g. `copilot:anthropic/...` vs `copilot:openai/...`); see `experiment_protocol.md` §2 |
+| `prompt-gate: missing section ...` | edited a prompt template without keeping the marker comments | restore `<!--PROMPT_BEGIN-->` / `<!--PROMPT_END-->` and the seven required headings inside the prompt body |
+| Windows-style paths in `META.json` (`src\\main.py`) | driver was last run on Windows | re-run on Linux/macOS, or normalise via `pathlib.PurePosixPath` before rerunning Phase 7 aggregation |
 
 ## Phases (see §4.6 of the dissertation)
 
