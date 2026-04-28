@@ -117,7 +117,7 @@ jobs:
         run: |
           if [[ -f "$SVC_DIR/package.json" ]]; then
             (cd "$SVC_DIR" && npm install --package-lock-only --ignore-scripts)
-            npx npm-audit-sarif@1.0.0 "$SVC_DIR/package-lock.json" > "$OUT" || true
+            npx npm-audit-sarif@0.0.13 "$SVC_DIR/package-lock.json" > "$OUT" || true
           else
             echo '{"version":"2.1.0","runs":[]}' > "$OUT"
           fi

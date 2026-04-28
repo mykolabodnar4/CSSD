@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Tooling for the SE-SDD + CSDD experiment driver",
   "devDependencies": {
-    "npm-audit-sarif": "1.0.0",
+    "npm-audit-sarif": "0.0.13",
     "snyk":            "1.1294.0"
   }
 }

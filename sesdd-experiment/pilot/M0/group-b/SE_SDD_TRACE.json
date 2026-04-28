@@ -1,0 +1,32 @@
+[
+  {
+    "ts": "2026-04-28T18:11:48.411451+00:00",
+    "step": "constitution-check",
+    "n_rules": 10,
+    "sha256": "83da192510c8887b9f0943038bbacf670a222fd9c79203632feb1f65a03bb34f"
+  },
+  {
+    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "step": "prompt-gate",
+    "sha256": "5822aafa208ef19993ed61218c616b9bf240e2e1aaeb961953f06ce1ce4d12ae"
+  },
+  {
+    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "offline",
+    "latency_ms": 0
+  },
+  {
+    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-28T18:11:48.417854+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "approve",
+    "violations": []
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "M0",
+  "group": "A",
+  "model": "gpt-5.2",
+  "snapshot_id": "gpt-5.2",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-28T17:56:26.612050+00:00",
+  "finished_at": "2026-04-28T17:56:26.612050+00:00",
+  "latency_ms": null,
+  "prompt_sha256": "276200572242a4031578b23bc724f82142447f0616251222c1f6ffecfcd3871b",
+  "files": [
+    "src/main.py",
+    "src/__init__.py",
+    "src/requirements.txt",
+    "src/Dockerfile"
+  ],
+  "retries": 0
+}

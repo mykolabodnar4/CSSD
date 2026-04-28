@@ -12,7 +12,7 @@ statistically (t-test, Cohen's d, Bonferroni correction).
 
 ```bash
 # 0. clone & checkout frozen baseline
-git clone <this-repo> && cd sesdd-experiment
+git clone https://github.com/nckbodnar/Cybersecurity.git && cd sesdd-experiment
 git checkout baseline-v1.0
 
 # 1. install local dev deps

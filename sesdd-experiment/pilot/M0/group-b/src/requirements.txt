@@ -1,0 +1,6 @@
+# SEC-008: exact version pins. Versions are from the allow-list.
+# For production, regenerate with hashes:
+#   pip-compile --generate-hashes requirements.in -o requirements.txt
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+starlette==0.41.3
