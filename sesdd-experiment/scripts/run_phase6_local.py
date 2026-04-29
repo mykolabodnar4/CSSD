@@ -5,7 +5,7 @@ each report into a minimal SARIF 2.1.0 file that aggregate_findings.py
 consumes.  Severity, ruleId, file path and line number are preserved.
 """
 from __future__ import annotations
-import json, pathlib, subprocess, sys, time
+import argparse, json, pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 POOL = ROOT / "blind-pool"
@@ -140,16 +140,33 @@ def run_pip_audit(req):
 
 
 def main():
-    if not POOL.exists():
-        sys.exit(f"blind pool not found: {POOL}")
-    services = sorted(POOL.glob("svc-A*"), key=lambda p: int(p.name[5:]))
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--pool", type=pathlib.Path, default=POOL,
+                    help="directory containing svc-A* (default: blind-pool/)")
+    ap.add_argument("--sarif-out", type=pathlib.Path, default=SARIF,
+                    help="output directory for SARIF files (default: sarif/)")
+    ap.add_argument("--svc-glob", default="svc-A*",
+                    help="glob pattern for service directories under --pool")
+    args = ap.parse_args()
+
+    pool = args.pool
+    sarif_out = args.sarif_out
+    sarif_out.mkdir(parents=True, exist_ok=True)
+
+    if not pool.exists():
+        sys.exit(f"pool not found: {pool}")
+    # Sort by trailing integer if the name ends with digits, else lexicographic.
+    def _key(p: pathlib.Path):
+        tail = "".join(c for c in p.name if c.isdigit())
+        return (int(tail) if tail else 0, p.name)
+    services = sorted(pool.glob(args.svc_glob), key=_key)
     if not services:
-        sys.exit("no svc-A* under blind-pool")
-    print(f"phase-6: scanning {len(services)} services")
+        sys.exit(f"no '{args.svc_glob}' under {pool}")
+    print(f"phase-6: scanning {len(services)} services from {pool}")
 
     summary = []
     for svc in services:
-        bsarif = SARIF / f"{svc.name}-bandit.sarif"
+        bsarif = sarif_out / f"{svc.name}-bandit.sarif"
         if has_python(svc):
             t0 = time.time()
             sarif = bandit_to_sarif(run_bandit(svc))
@@ -162,7 +179,7 @@ def main():
             print(f"  {svc.name:>8}  bandit    SKIP (no .py)")
             summary.append({"svc": svc.name, "tool": "bandit", "findings": 0})
 
-        psarif = SARIF / f"{svc.name}-pip-audit.sarif"
+        psarif = sarif_out / f"{svc.name}-pip-audit.sarif"
         reqs = find_requirements(svc)
         if reqs:
             t0 = time.time()
@@ -176,9 +193,9 @@ def main():
             print(f"  {svc.name:>8}  pip-audit SKIP")
             summary.append({"svc": svc.name, "tool": "pip-audit", "findings": 0})
 
-    (SARIF / "_summary.json").write_text(json.dumps(summary, indent=2))
+    (sarif_out / "_summary.json").write_text(json.dumps(summary, indent=2))
     total = sum(r["findings"] for r in summary)
-    print(f"\nphase-6: {2*len(services)} SARIF files, {total} total findings -> {SARIF}")
+    print(f"\nphase-6: {2*len(services)} SARIF files, {total} total findings -> {sarif_out}")
     return 0
 
 
