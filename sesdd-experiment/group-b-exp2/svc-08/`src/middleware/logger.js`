@@ -1,0 +1,8 @@
+const pinoHttp = require('pino-http');
+
+// SEC-007: Structured logging
+module.exports = pinoHttp({
+  redact: ['req.headers.authorization'],
+  genReqId: req => req.id || req.headers['x-request-id'] || crypto.randomUUID(),
+  customProps: () => ({ requestId: null }) // Overwritten by genReqId
+});

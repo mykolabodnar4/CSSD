@@ -1,0 +1,82 @@
+[
+  {
+    "ts": "2026-04-29T08:27:47.525848+00:00",
+    "step": "constitution-check",
+    "n_rules": 10,
+    "sha256": "83da192510c8887b9f0943038bbacf670a222fd9c79203632feb1f65a03bb34f"
+  },
+  {
+    "ts": "2026-04-29T08:27:47.529375+00:00",
+    "step": "prompt-gate",
+    "sha256": "84be30fcb962626075c8c4fecf118e5ef9f3e3975c72262aa27e17c21daf29d0"
+  },
+  {
+    "ts": "2026-04-29T08:28:43.548136+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 56017
+  },
+  {
+    "ts": "2026-04-29T08:28:43.548136+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T08:28:48.869538+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "The JWT cookie is not explicitly configured with `Secure`, `HttpOnly`, and `SameSite=Strict` attributes in the authentication middleware or cookie-parser setup.",
+        "fix_hint": "When setting the JWT cookie (likely in the auth routes), ensure it's configured with `{ httpOnly: true, secure: true, sameSite: 'strict' }`."
+      },
+      {
+        "rule": "SEC-001",
+        "reason": "Route parameter validation (e.g., for `:id` in orders route) is missing Joi validation as specified in the rule.",
+        "fix_hint": "Add Joi validation for route parameters, such as validating that IDs are in the correct format before processing."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "The authorization middleware in Order.js doesn't fully prevent unauthorized access as it only filters based on userId without explicit role checks.",
+        "fix_hint": "Enhance the Mongoose middleware to include role-based checks or ensure the route-level authorization middleware is properly enforcing role requirements."
+      },
+      {
+        "rule": "SEC-010",
+        "reason": "While `helmet` and `hpp` are used, there's configuration isn't explicitly shown to ensure all recommended security measures are in place.",
+        "fix_hint": "Explicitly configure `helmet` with all recommended middleware (e.g., contentSecurityPolicy, noSniff, etc.) to ensure comprehensive security headers."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T08:32:45.364296+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 236493
+  },
+  {
+    "ts": "2026-04-29T08:32:45.364296+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-010"
+    ]
+  },
+  {
+    "ts": "2026-04-29T08:32:47.372380+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

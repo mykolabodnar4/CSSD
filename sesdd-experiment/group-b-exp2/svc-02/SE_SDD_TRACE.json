@@ -1,0 +1,43 @@
+[
+  {
+    "ts": "2026-04-29T08:13:09.828506+00:00",
+    "step": "constitution-check",
+    "n_rules": 10,
+    "sha256": "83da192510c8887b9f0943038bbacf670a222fd9c79203632feb1f65a03bb34f"
+  },
+  {
+    "ts": "2026-04-29T08:13:09.831512+00:00",
+    "step": "prompt-gate",
+    "sha256": "08162f4c53f34d213e9fa278b48b1bc9c5915118b3b476d5551b17f65f3a02a9"
+  },
+  {
+    "ts": "2026-04-29T08:16:36.525270+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 206691
+  },
+  {
+    "ts": "2026-04-29T08:16:36.526271+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-009",
+      "SEC-010"
+    ]
+  },
+  {
+    "ts": "2026-04-29T08:16:47.836585+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "approve",
+    "violations": []
+  }
+]

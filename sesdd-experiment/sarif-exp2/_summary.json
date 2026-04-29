@@ -1,0 +1,202 @@
+[
+  {
+    "svc": "svc-A01",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A01",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B01",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B01",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A02",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A02",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B02",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B02",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A03",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A03",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B03",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B03",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A04",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A04",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B04",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B04",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A05",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A05",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B05",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B05",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A06",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A06",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B06",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B06",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A07",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A07",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B07",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B07",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A08",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A08",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B08",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B08",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A09",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A09",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B09",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B09",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A10",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-A10",
+    "tool": "pip-audit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B10",
+    "tool": "bandit",
+    "findings": 0
+  },
+  {
+    "svc": "svc-B10",
+    "tool": "pip-audit",
+    "findings": 0
+  }
+]

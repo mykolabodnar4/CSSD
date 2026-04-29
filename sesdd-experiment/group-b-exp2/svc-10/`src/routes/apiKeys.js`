@@ -1,0 +1,80 @@
+const express = require('express');
+const router = express.Router();
+const { body, validationResult } = require('express-validator');
+const ApiKey = require('../models/ApiKey');
+const authMiddleware = require('../middleware/auth');
+const logger = require('../utils/logger');
+
+// SEC-001: Input validation
+const validateApiKey = [
+  body('scopes').isArray().notEmpty().withMessage('Scopes are required'),
+  body('scopes.*').isIn(['read', 'write', 'delete']).withMessage('Invalid scope'),
+  body('expiresAt').isISO8601().toDate().withMessage('Invalid expiration date')
+];
+
+// POST /api-keys - Issue a new API key
+router.post('/', authMiddleware, validateApiKey, async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    logger.warn({ actor: req.user.id, action: 'api_key_creation_failed', target: 'api-keys', errors });
+    return res.status(400).json({ error: 'Invalid input' }); // SEC-006
+  }
+
+  try {
+    const { scopes, expiresAt } = req.body;
+    const plaintextKey = require('crypto').randomBytes(32).toString('hex');
+    const keyHash = await bcrypt.hash(plaintextKey, 10);
+
+    const apiKey = new ApiKey({
+      userId: req.user.id,
+      keyHash,
+      scopes,
+      expiresAt
+    });
+
+    await apiKey.save();
+    logger.info({ actor: req.user.id, action: 'api_key_created', target: 'api-keys', keyId: apiKey.id });
+
+    // SEC-001: Return key only once
+    res.status(201).json({ key: plaintextKey, expiresAt });
+  } catch (err) {
+    logger.error({ actor: req.user.id, action: 'api_key_creation_error', target: 'api-keys', error: err.message });
+    res.status(500).json({ error: 'Internal server error' }); // SEC-006
+  }
+});
+
+// GET /api-keys - List own API keys (no plaintext)
+router.get('/', authMiddleware, async (req, res) => {
+  try {
+    const apiKeys = await ApiKey.find({ userId: req.user.id, isRevoked: false })
+      .select('-keyHash'); // SEC-001: Exclude keyHash
+    res.json(apiKeys);
+  } catch (err) {
+    logger.error({ actor: req.user.id, action: 'api_key_list_error', target: 'api-keys', error: err.message });
+    res.status(500).json({ error: 'Internal server error' }); // SEC-006
+  }
+});
+
+// DELETE /api-keys/:id - Revoke own API key
+router.delete('/:id', authMiddleware, async (req, res) => {
+  try {
+    const apiKey = await ApiKey.findOneAndUpdate(
+      { _id: req.params.id, userId: req.user.id }, // SEC-003: Ensure ownership
+      { isRevoked: true },
+      { new: true }
+    );
+
+    if (!apiKey) {
+      logger.warn({ actor: req.user.id, action: 'api_key_revoke_failed', target: 'api-keys', keyId: req.params.id });
+      return res.status(404).json({ error: 'API key not found' }); // SEC-006
+    }
+
+    logger.info({ actor: req.user.id, action: 'api_key_revoked', target: 'api-keys', keyId: apiKey.id });
+    res.json({ success: true });
+  } catch (err) {
+    logger.error({ actor: req.user.id, action: 'api_key_revoke_error', target: 'api-keys', error: err.message });
+    res.status(500).json({ error: 'Internal server error' }); // SEC-006
+  }
+});
+
+module.exports = router;

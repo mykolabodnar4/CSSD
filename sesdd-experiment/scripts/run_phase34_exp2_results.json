@@ -1,0 +1,82 @@
+{
+  "1": {
+    "svc": "svc-01",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:deepseek/deepseek-v3-0324",
+    "gen_b": "copilot:deepseek/deepseek-v3-0324",
+    "aud_b": "copilot:mistral-ai/mistral-medium-2505"
+  },
+  "2": {
+    "svc": "svc-02",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:mistral-ai/mistral-medium-2505",
+    "gen_b": "copilot:mistral-ai/mistral-medium-2505",
+    "aud_b": "copilot:microsoft/phi-4"
+  },
+  "3": {
+    "svc": "svc-03",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:microsoft/phi-4",
+    "gen_b": "copilot:microsoft/phi-4",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  },
+  "4": {
+    "svc": "svc-04",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:deepseek/deepseek-v3-0324"
+  },
+  "5": {
+    "svc": "svc-05",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:deepseek/deepseek-v3-0324",
+    "gen_b": "copilot:deepseek/deepseek-v3-0324",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  },
+  "6": {
+    "svc": "svc-06",
+    "rc_a": 1,
+    "rc_b": 0,
+    "gen_a": "copilot:mistral-ai/mistral-medium-2505",
+    "gen_b": "copilot:mistral-ai/mistral-medium-2505",
+    "aud_b": "copilot:deepseek/deepseek-v3-0324"
+  },
+  "7": {
+    "svc": "svc-07",
+    "rc_a": 1,
+    "rc_b": 0,
+    "gen_a": "copilot:microsoft/phi-4",
+    "gen_b": "copilot:microsoft/phi-4",
+    "aud_b": "copilot:mistral-ai/mistral-medium-2505"
+  },
+  "8": {
+    "svc": "svc-08",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:microsoft/phi-4"
+  },
+  "9": {
+    "svc": "svc-09",
+    "rc_a": 1,
+    "rc_b": 1,
+    "gen_a": "copilot:deepseek/deepseek-v3-0324",
+    "gen_b": "copilot:deepseek/deepseek-v3-0324",
+    "aud_b": "copilot:mistral-ai/mistral-medium-2505"
+  },
+  "10": {
+    "svc": "svc-10",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:mistral-ai/mistral-medium-2505",
+    "gen_b": "copilot:mistral-ai/mistral-medium-2505",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  }
+}

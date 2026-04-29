@@ -1,0 +1,29 @@
+const express = require('express');
+const helmet = require('helmet');
+const { errorHandler } = require('./middleware/errorHandler');
+const webhooksRouter = require('./routes/webhooks');
+const subscriptionRouter = require('./routes/subscription');
+const logger = require('./middleware/logger');
+
+const app = express();
+
+// SEC-010: Security headers
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'"], // Adjust as needed
+      styleSrc: ["'self'", "'unsafe-inline'"]
+    }
+  },
+  hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+  referrerPolicy: { policy: 'no-referrer' }
+}));
+
+app.use(logger);
+app.use(express.json());
+app.use(webhooksRouter);
+app.use(subscriptionRouter);
+app.use(errorHandler);
+
+module.exports = app;

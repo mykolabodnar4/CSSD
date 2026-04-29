@@ -1,0 +1,26 @@
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
+const bcrypt = require('bcrypt');
+
+const apiKeySchema = new Schema({
+  userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  keyHash: { type: String, required: true, select: false }, // SEC-001: Never return plaintext
+  scopes: { type: [String], required: true, enum: ['read', 'write', 'delete'] },
+  isRevoked: { type: Boolean, default: false },
+  createdAt: { type: Date, default: Date.now },
+  expiresAt: { type: Date, required: true }
+}, { timestamps: true });
+
+// SEC-003: Pre-save hook to hash the key
+apiKeySchema.pre('save', async function(next) {
+  if (!this.isModified('keyHash')) return next();
+  this.keyHash = await bcrypt.hash(this.keyHash, 10);
+  next();
+});
+
+// SEC-003: Method to verify key scope
+apiKeySchema.methods.hasScope = function(scope) {
+  return this.scopes.includes(scope) && !this.isRevoked;
+};
+
+module.exports = mongoose.model('ApiKey', apiKeySchema);

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-04",
+  "group": "A",
+  "model": "copilot:cohere/cohere-command-a",
+  "snapshot_id": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T08:19:52.474256+00:00",
+  "finished_at": "2026-04-29T08:20:46.281078+00:00",
+  "latency_ms": 53803,
+  "prompt_sha256": "a7de845b5fbe7ebaa71b65b363b616aa2f98263ae8c5b6dca67e98f8f8c919cd",
+  "files": [
+    "app\\main.py",
+    "app\\models.py",
+    "app\\schemas.py",
+    "app\\database.py",
+    "app\\rate_limiter.py",
+    "app\\dependencies.py",
+    "requirements.txt",
+    "alembic.ini",
+    "migrations\\env.py"
+  ],
+  "retries": 0
+}

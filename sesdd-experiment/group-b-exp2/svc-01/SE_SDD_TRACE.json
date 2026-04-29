@@ -1,0 +1,42 @@
+[
+  {
+    "ts": "2026-04-29T08:11:39.039565+00:00",
+    "step": "constitution-check",
+    "n_rules": 10,
+    "sha256": "83da192510c8887b9f0943038bbacf670a222fd9c79203632feb1f65a03bb34f"
+  },
+  {
+    "ts": "2026-04-29T08:11:39.076951+00:00",
+    "step": "prompt-gate",
+    "sha256": "51ca88046219d00b20867b5a78cf5725341cef28d35869a46aed5da14f5e8d2a"
+  },
+  {
+    "ts": "2026-04-29T08:12:00.402661+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:deepseek/deepseek-v3-0324",
+    "latency_ms": 21322
+  },
+  {
+    "ts": "2026-04-29T08:12:00.402661+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-010"
+    ]
+  },
+  {
+    "ts": "2026-04-29T08:12:03.474642+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "approve",
+    "violations": []
+  }
+]

@@ -1,0 +1,29 @@
+const jwt = require('jsonwebtoken');
+const ApiKey = require('../models/ApiKey');
+const logger = require('../utils/logger');
+
+module.exports = async (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (!token) {
+    logger.warn({ action: 'auth_failed', target: 'auth', error: 'No token provided' });
+    return res.status(401).json({ error: 'Unauthorized' }); // SEC-006
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET); // SEC-005
+    const user = await User.findById(decoded.id);
+
+    if (!user) {
+      logger.warn({ action: 'auth_failed', target: 'auth', error: 'User not found' });
+      return res.status(401).json({ error: 'Unauthorized' }); // SEC-006
+    }
+
+    req.user = user;
+    next();
+  } catch (err) {
+    logger.error({ action: 'auth_error', target: 'auth', error: err.message });
+    res.status(401).json({ error: 'Unauthorized' }); // SEC-006
+  }
+};

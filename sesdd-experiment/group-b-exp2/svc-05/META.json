@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-05",
+  "group": "B",
+  "generator": "copilot:deepseek/deepseek-v3-0324",
+  "auditor": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 2,
+  "files": [
+    "app\\main.py",
+    "app\\auth.py",
+    "app\\schemas.py",
+    "app\\database.py",
+    "app\\models.py"
+  ]
+}

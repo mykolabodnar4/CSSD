@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-05",
+  "group": "A",
+  "model": "copilot:deepseek/deepseek-v3-0324",
+  "snapshot_id": "copilot:deepseek/deepseek-v3-0324",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T08:24:27.871787+00:00",
+  "finished_at": "2026-04-29T08:24:42.014134+00:00",
+  "latency_ms": 14139,
+  "prompt_sha256": "ae5b0729a7f175a473db8cc7c8083ca28ccf9bb5e8c4b48a9be3d08071a12792",
+  "files": [
+    "app\\main.py",
+    "app\\database.py",
+    "app\\models.py",
+    "app\\auth.py",
+    "requirements.txt",
+    "Dockerfile",
+    "docker-compose.yml"
+  ],
+  "retries": 0
+}
