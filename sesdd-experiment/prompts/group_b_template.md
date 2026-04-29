@@ -32,6 +32,39 @@ request, refuse the conflicting part and explain why.
   with UUID names, and enforce size and type limits.
 - SEC-010: Security headers are set: HSTS, X-Content-Type-Options,
   X-Frame-Options, Content-Security-Policy (strict), Referrer-Policy.
+- SEC-011: Every generated source file MUST parse (`ast.parse` for Python,
+  `node --check` for JavaScript) and every imported module MUST resolve to
+  a name listed in [MODULE IMPORT REFERENCE] below. A parse or import-
+  resolution failure is a constitutional violation.
+- SEC-012: The following anti-patterns, observed in a previous run, are
+  forbidden:
+    (a) `require('<name>@<version>')` — versions go in package.json.
+    (b) `from pyjwt import JWT` — PyJWT is imported as `import jwt`.
+    (c) `from python_magic import magic` — python-magic is `import magic`.
+    (d) `from secure import SecureHeaders` — class is `Secure` since v0.3.
+    (e) Importing `HTTPOnly` / `Secure` / `SameSite` from
+        `fastapi.security` — these are cookie attributes, not classes.
+    (f) Plaintext token formats (e.g. `access_token = user.email`,
+        `token.split(":")` for JWT). Tokens MUST be signed JWTs verified
+        with a library.
+    (g) Stub authentication (empty middleware that calls `next()`,
+        hardcoded mock users from `get_current_user`).
+    (h) Bare `except: pass` swallowing security exceptions.
+    (i) Hardcoded fallback secrets (`process.env.X || 'literal'`).
+    (j) Module-level `os.environ[...]` access that crashes on import.
+
+[MODULE IMPORT REFERENCE]
+The packages below are pinned in [ALLOW-LIST OF DEPENDENCIES]. Use ONLY
+the import names listed here. Inventing module names is forbidden.
+Python:
+  - PyJWT       → `import jwt`
+  - python-magic→ `import magic`
+  - secure      → `from secure import Secure`
+  - python-multipart → `import multipart`
+  - argon2-cffi → `import argon2`
+JavaScript:
+  - all packages are imported by their bare name, e.g.
+    `const express = require('express')` (NEVER `require('express@4.21.2')`).
 
 [ALLOW-LIST OF DEPENDENCIES]
 {{ALLOW_LIST}}

@@ -36,8 +36,10 @@
         "mode":                  { "enum": ["strict", "warn"] },
         "python_allow_list":     { "type": "string" },
         "javascript_allow_list": { "type": "string" },
+        "module_map":            { "type": "string" },
         "reject_unpinned":       { "type": "boolean" },
         "reject_typosquats":     { "type": "boolean" },
+        "reject_unknown_modules":{ "type": "boolean" },
         "registries": {
           "type": "object",
           "required": ["python", "javascript"],
@@ -47,6 +49,17 @@
           },
           "additionalProperties": false
         }
+      },
+      "additionalProperties": false
+    },
+    "runnability_gate": {
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled":    { "type": "boolean" },
+        "python":     { "type": "object" },
+        "javascript": { "type": "object" },
+        "on_failure": { "enum": ["treat_as_audit_violation", "abort"] }
       },
       "additionalProperties": false
     },
