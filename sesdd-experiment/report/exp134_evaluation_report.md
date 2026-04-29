@@ -136,7 +136,7 @@ EXP-3 і EXP-4 — два найбільш зрілих прогони, що п�
    OAuth2 token-exchange, signed-URL, webhook SSRF, TOTP enrolment —
    нові threat-surfaces, на яких раніше моделі не тестувалися.
 3. **Дві репліки одного спеку** (svc-01..15 vs svc-16..30) → перша
-   внутрішньоексперементальна оцінка **generation-noise** під фіксованим
+   внутрішньоекспериментальна оцінка **generation-noise** під фіксованим
    `{spec, model, constitution}`. EXP-3 такої можливості не мав.
 4. **Стабільний CWE-pattern.** B105 домінує і в EXP-3, і в EXP-4 саме у
    Group A — підтверджує, що SE-SDD послідовно видавлює один і той самий

@@ -110,7 +110,7 @@ DATA = {
         "Розширена база загроз (M11–M15): password-recovery, OAuth2 "
         "token-exchange, signed-URL, webhook SSRF, TOTP enrolment.",
         "Дві репліки одного спека (svc-01..15 vs svc-16..30) → перша "
-        "внутрішньоексперементальна оцінка generation-noise під фіксованим "
+        "внутрішньоекспериментальна оцінка generation-noise під фіксованим "
         "{spec, model, constitution}.",
         "Стабільний CWE-pattern: B105 (hardcoded password) домінує і в EXP-3, "
         "і в EXP-4 саме у Group A — SE-SDD послідовно видавлює один і той "
