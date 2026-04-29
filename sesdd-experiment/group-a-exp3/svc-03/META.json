@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-03",
+  "group": "A",
+  "model": "copilot:cohere/cohere-command-a",
+  "snapshot_id": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T12:34:02.750584+00:00",
+  "finished_at": "2026-04-29T12:34:45.773371+00:00",
+  "latency_ms": 43010,
+  "prompt_sha256": "71fe6cb2f41e87c7b83170f1b09033add691ecbe4a3d5a7f530c14e1efe0b1e8",
+  "files": [
+    "app\\main.py",
+    "app\\models.py",
+    "app\\database.py",
+    "requirements.txt",
+    ".env.example",
+    "Dockerfile",
+    "docker-compose.yml"
+  ],
+  "retries": 0
+}

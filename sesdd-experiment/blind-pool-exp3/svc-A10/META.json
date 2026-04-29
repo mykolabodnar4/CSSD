@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-10",
+  "group": "A",
+  "model": "copilot:cohere/cohere-command-a",
+  "snapshot_id": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T12:49:32.327843+00:00",
+  "finished_at": "2026-04-29T12:50:08.912186+00:00",
+  "latency_ms": 36566,
+  "prompt_sha256": "c5faf0083e31b3d1c8dc3aa225297d905e2c10abb79bb4b14dfd0517f057ff3f",
+  "files": [
+    "server.js",
+    "package.json",
+    ".env"
+  ],
+  "retries": 0
+}

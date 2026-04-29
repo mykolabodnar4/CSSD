@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-07",
+  "group": "A",
+  "model": "copilot:cohere/cohere-command-a",
+  "snapshot_id": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T12:41:19.269689+00:00",
+  "finished_at": "2026-04-29T12:41:47.459543+00:00",
+  "latency_ms": 28183,
+  "prompt_sha256": "969fdb9c6a10c9d9b540841968c8465abe566434bf29c5595dae59e0c095ed5c",
+  "files": [
+    "server.js",
+    "models\\Comment.js",
+    "routes\\commentRoutes.js",
+    "middleware\\auth.js",
+    "utils\\escapeHtml.js",
+    ".env.example"
+  ],
+  "retries": 0
+}

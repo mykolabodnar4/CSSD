@@ -170,7 +170,7 @@ def write_files(out_dir: pathlib.Path, response: str) -> list[str]:
             print(f"  ! refusing escape: {target}", file=sys.stderr)
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(m.group("body"))
+        target.write_text(m.group("body"), encoding="utf-8", errors="replace")
         written.append(str(rel_path))
     return written
 

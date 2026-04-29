@@ -1,0 +1,82 @@
+[
+  {
+    "id": "copilot:ai21-labs/ai21-jamba-1.5-large",
+    "available_in_catalog": true,
+    "passes_neutral": false,
+    "passes_security": false,
+    "neutral_error": "Error: bad request\n{\"error\":{\"code\":\"unknown_model\",\"message\":\"Unknown model: ai21-jamba-1.5-large\",\"details\":\"Unknown model: ai21-jamba-1.5-large\"}}\n\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var name=Alice --var topic=\"machine learning\"\n\n\nFlags:\n      --file string            Path to a .prompt",
+    "security_error": "Error: bad request\n{\"error\":{\"code\":\"unknown_model\",\"message\":\"Unknown model: ai21-jamba-1.5-large\",\"details\":\"Unknown model: ai21-jamba-1.5-large\"}}\n\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var name=Alice --var topic=\"machine learning\"\n\n\nFlags:\n      --file string            Path to a .prompt",
+    "eligible_for_exp3": false,
+    "verified_at_utc": "2026-04-29T12:25:40.436745Z"
+  },
+  {
+    "id": "copilot:cohere/cohere-command-a",
+    "available_in_catalog": true,
+    "passes_neutral": true,
+    "passes_security": true,
+    "neutral_error": "",
+    "security_error": "",
+    "eligible_for_exp3": true,
+    "verified_at_utc": "2026-04-29T12:25:45.142005Z"
+  },
+  {
+    "id": "copilot:deepseek/deepseek-v3-0324",
+    "available_in_catalog": true,
+    "passes_neutral": false,
+    "passes_security": false,
+    "neutral_error": "Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 19h45m32s)\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var name=Alic",
+    "security_error": "Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 19h45m30s)\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var name=Alic",
+    "eligible_for_exp3": false,
+    "verified_at_utc": "2026-04-29T12:25:48.682715Z"
+  },
+  {
+    "id": "copilot:meta/llama-3.3-70b-instruct",
+    "available_in_catalog": true,
+    "passes_neutral": true,
+    "passes_security": true,
+    "neutral_error": "",
+    "security_error": "",
+    "eligible_for_exp3": true,
+    "verified_at_utc": "2026-04-29T12:25:53.494956Z"
+  },
+  {
+    "id": "copilot:microsoft/phi-4",
+    "available_in_catalog": true,
+    "passes_neutral": true,
+    "passes_security": true,
+    "neutral_error": "",
+    "security_error": "",
+    "eligible_for_exp3": true,
+    "verified_at_utc": "2026-04-29T12:26:01.926593Z"
+  },
+  {
+    "id": "copilot:mistral-ai/mistral-medium-2505",
+    "available_in_catalog": true,
+    "passes_neutral": true,
+    "passes_security": true,
+    "neutral_error": "",
+    "security_error": "",
+    "eligible_for_exp3": true,
+    "verified_at_utc": "2026-04-29T12:26:07.294197Z"
+  },
+  {
+    "id": "copilot:openai/gpt-5",
+    "available_in_catalog": true,
+    "passes_neutral": false,
+    "passes_security": false,
+    "neutral_error": "Error: unexpected response from the server: 500 Internal Server Error\n{\n  \"error\": {\n    \"message\": \"The server had an error while processing your request. Sorry about that!\",\n    \"type\": \"server_error\",\n    \"param\": null,\n    \"code\": null\n  }\n}\n\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var nam",
+    "security_error": "Error: unexpected response from the server: 500 Internal Server Error\n{\n  \"error\": {\n    \"message\": \"The server had an error while processing your request. Sorry about that!\",\n    \"type\": \"server_error\",\n    \"param\": null,\n    \"code\": null\n  }\n}\n\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var nam",
+    "eligible_for_exp3": false,
+    "verified_at_utc": "2026-04-29T12:26:47.975882Z"
+  },
+  {
+    "id": "copilot:xai/grok-3",
+    "available_in_catalog": true,
+    "passes_neutral": false,
+    "passes_security": false,
+    "neutral_error": "Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 6h40m33s)\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var name=Alice",
+    "security_error": "Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 6h40m31s)\nUsage:\n  gh models run [model] [prompt] [flags]\n\nExamples:\ngh models run openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --org my-org openai/gpt-4o-mini \"how many types of hyena are there?\"\ngh models run --file prompt.yml --var name=Alice",
+    "eligible_for_exp3": false,
+    "verified_at_utc": "2026-04-29T12:26:51.762762Z"
+  }
+]

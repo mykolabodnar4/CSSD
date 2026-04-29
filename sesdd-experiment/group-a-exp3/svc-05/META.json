@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-05",
+  "group": "A",
+  "model": "copilot:microsoft/phi-4",
+  "snapshot_id": "copilot:microsoft/phi-4",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T12:37:38.042961+00:00",
+  "finished_at": "2026-04-29T12:38:26.246830+00:00",
+  "latency_ms": 48203,
+  "prompt_sha256": "ae5b0729a7f175a473db8cc7c8083ca28ccf9bb5e8c4b48a9be3d08071a12792",
+  "files": [],
+  "retries": 0
+}

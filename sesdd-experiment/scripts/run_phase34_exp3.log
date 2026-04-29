@@ -1,0 +1,160 @@
+
+=== EXP-3 Phase 3+4 start: 2026-04-29T12:29:16.561792Z ===
+[15:29:16] Eligible models from Phase-0: ['copilot:cohere/cohere-command-a', 'copilot:meta/llama-3.3-70b-instruct', 'copilot:microsoft/phi-4', 'copilot:mistral-ai/mistral-medium-2505']
+[15:29:16]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-01/GroupA; substituting copilot:cohere/cohere-command-a
+[15:29:16]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-01/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[15:29:16]   WARN: copilot:cohere/cohere-command-a not eligible/allowed for svc-01/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[15:29:16] [svc-01] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[15:29:16]   svc-01/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-01 --spec specs/M01.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-01
+[15:29:58]     stdout: [svc-01/A] generated 5 files via copilot:cohere/cohere-command-a
+[15:29:58]   svc-01/GroupA succeeded in 42s
+[15:29:58] [svc-01] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[15:29:58]   svc-01/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-01 --spec specs/M01.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-01 --trace group-b-exp3/svc-01/SE_SDD_TRACE.json
+[15:30:58]     stdout: [svc-01/B] ok � 1 files, 1 iter(s)
+[15:30:58]   svc-01/GroupB succeeded in 59s
+[15:30:58] [svc-01] done  rc_a=0  rc_b=0
+[15:30:58]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-02/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[15:30:58] [svc-02] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[15:30:58]   svc-02/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-02 --spec specs/M02.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-02
+[15:31:47]     stdout: [svc-02/A] generated 4 files via copilot:cohere/cohere-command-a
+[15:31:47]   svc-02/GroupA succeeded in 49s
+[15:31:47] [svc-02] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[15:31:47]   svc-02/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-02 --spec specs/M02.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-02 --trace group-b-exp3/svc-02/SE_SDD_TRACE.json
+[15:34:02]     stdout: [svc-02/B] ok � 3 files, 2 iter(s)
+[15:34:02]   svc-02/GroupB succeeded in 134s
+[15:34:02] [svc-02] done  rc_a=0  rc_b=0
+[15:34:02]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-03/GroupA; substituting copilot:cohere/cohere-command-a
+[15:34:02]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-03/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[15:34:02] [svc-03] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[15:34:02]   svc-03/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-03 --spec specs/M03.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-03
+[15:34:45]     stdout: [svc-03/A] generated 7 files via copilot:cohere/cohere-command-a
+[15:34:45]   svc-03/GroupA succeeded in 43s
+[15:34:45] [svc-03] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[15:34:45]   svc-03/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-03 --spec specs/M03.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-03 --trace group-b-exp3/svc-03/SE_SDD_TRACE.json
+[15:35:46]     stdout: [svc-03/B] ok � 3 files, 1 iter(s)
+[15:35:46]   svc-03/GroupB succeeded in 60s
+[15:35:46] [svc-03] done  rc_a=0  rc_b=0
+[15:35:46] [svc-04] Phase 3 (Group A) model=copilot:meta/llama-3.3-70b-instruct
+[15:35:46]   svc-04/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-04 --spec specs/M04.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-04
+[15:35:56]     stdout: [svc-04/A] generated 3 files via copilot:meta/llama-3.3-70b-instruct
+[15:35:56]   svc-04/GroupA succeeded in 10s
+[15:35:56] [svc-04] Phase 4 (Group B) gen=copilot:meta/llama-3.3-70b-instruct  aud=copilot:microsoft/phi-4
+[15:35:56]   svc-04/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-04 --spec specs/M04.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-04 --trace group-b-exp3/svc-04/SE_SDD_TRACE.json
+[15:37:37]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: incomplete stream
+Usage:
+  gh models run [model] [prompt] [flags]
+
+Examples:
+gh models run openai/gpt-4o-mini "how many types of hyena are there?"
+gh models run --org my-org openai/gpt-4o-mini "how many types of hyena are there?"
+gh mod
+[15:37:37]   svc-04/GroupB FAILED rc=1 in 101s
+[15:37:37] [svc-04] done  rc_a=0  rc_b=1
+[15:37:37] [svc-05] Phase 3 (Group A) model=copilot:microsoft/phi-4
+[15:37:37]   svc-05/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-05 --spec specs/M05.md --model copilot:microsoft/phi-4 --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-05
+[15:38:26]     stdout: [svc-05/A] generated 0 files via copilot:microsoft/phi-4
+[15:38:26]   svc-05/GroupA succeeded in 48s
+[15:38:26] [svc-05] Phase 4 (Group B) gen=copilot:microsoft/phi-4  aud=copilot:mistral-ai/mistral-medium-2505
+[15:38:26]   svc-05/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-05 --spec specs/M05.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:microsoft/phi-4 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-05 --trace group-b-exp3/svc-05/SE_SDD_TRACE.json
+[15:38:59]     stdout: [svc-05/B] ok � 1 files, 1 iter(s)
+[15:38:59]   svc-05/GroupB succeeded in 33s
+[15:38:59] [svc-05] done  rc_a=0  rc_b=0
+[15:38:59]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-06/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[15:38:59] [svc-06] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[15:38:59]   svc-06/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-06 --spec specs/M06.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-06
+[15:40:04]     stderr: Traceback (most recent call last):
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_generation.py", line 232, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_generation.py", line 209, in main
+    files = write_files(args.out, 
+[15:40:04]   svc-06/GroupA FAILED rc=1 in 64s
+[15:40:04] [svc-06] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[15:40:04]   svc-06/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-06 --spec specs/M06.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-06 --trace group-b-exp3/svc-06/SE_SDD_TRACE.json
+[15:41:19]     stdout: [svc-06/B] ok � 2 files, 1 iter(s)
+[15:41:19]   svc-06/GroupB succeeded in 74s
+[15:41:19] [svc-06] done  rc_a=1  rc_b=0
+[15:41:19]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-07/GroupA; substituting copilot:cohere/cohere-command-a
+[15:41:19]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-07/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[15:41:19]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-07/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[15:41:19] [svc-07] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[15:41:19]   svc-07/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-07 --spec specs/M07.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-07
+[15:41:47]     stdout: [svc-07/A] generated 6 files via copilot:cohere/cohere-command-a
+[15:41:47]   svc-07/GroupA succeeded in 28s
+[15:41:47] [svc-07] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[15:41:47]   svc-07/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-07 --spec specs/M07.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-07 --trace group-b-exp3/svc-07/SE_SDD_TRACE.json
+[15:42:48]     stderr: copilot dispatch failed for cohere/cohere-command-a: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usage:
+  gh
+[15:42:48]   svc-07/GroupB rate-limited (429), sleeping 60s before retry
+[15:43:48]   svc-07/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-07 --spec specs/M07.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-07 --trace group-b-exp3/svc-07/SE_SDD_TRACE.json
+[15:44:44]     stdout: [svc-07/B] ok � 2 files, 1 iter(s)
+[15:44:44]   svc-07/GroupB succeeded in 55s
+[15:44:44] [svc-07] done  rc_a=0  rc_b=0
+[15:44:44]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-08/GroupA; substituting copilot:cohere/cohere-command-a
+[15:44:44]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-08/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[15:44:44]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-08/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[15:44:44] [svc-08] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[15:44:44]   svc-08/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-08 --spec specs/M08.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-08
+[15:45:17]     stdout: [svc-08/A] generated 4 files via copilot:cohere/cohere-command-a
+[15:45:17]   svc-08/GroupA succeeded in 33s
+[15:45:17] [svc-08] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[15:45:17]   svc-08/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-08 --spec specs/M08.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-08 --trace group-b-exp3/svc-08/SE_SDD_TRACE.json
+[15:48:12]     stdout: [svc-08/B] AUDIT_FAILED � 2 files, 3 iter(s)
+[15:48:12]   svc-08/GroupB succeeded in 174s
+[15:48:12] [svc-08] done  rc_a=0  rc_b=0
+[15:48:12]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-09/GroupA; substituting copilot:cohere/cohere-command-a
+[15:48:12]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-09/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[15:48:12]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-09/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[15:48:12] [svc-09] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[15:48:12]   svc-09/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-09 --spec specs/M09.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-09
+[15:48:44]     stdout: [svc-09/A] generated 5 files via copilot:cohere/cohere-command-a
+[15:48:44]   svc-09/GroupA succeeded in 31s
+[15:48:44] [svc-09] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[15:48:44]   svc-09/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-09 --spec specs/M09.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-09 --trace group-b-exp3/svc-09/SE_SDD_TRACE.json
+[15:49:32]     stdout: [svc-09/B] ok � 1 files, 1 iter(s)
+[15:49:32]   svc-09/GroupB succeeded in 47s
+[15:49:32] [svc-09] done  rc_a=0  rc_b=0
+[15:49:32] [svc-10] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[15:49:32]   svc-10/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-10 --spec specs/M10.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-10
+[15:50:08]     stdout: [svc-10/A] generated 3 files via copilot:cohere/cohere-command-a
+[15:50:08]   svc-10/GroupA succeeded in 36s
+[15:50:08] [svc-10] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[15:50:08]   svc-10/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-10 --spec specs/M10.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-10 --trace group-b-exp3/svc-10/SE_SDD_TRACE.json
+[15:50:53]     stdout: [svc-10/B] ok � 1 files, 1 iter(s)
+[15:50:53]   svc-10/GroupB succeeded in 44s
+[15:50:53] [svc-10] done  rc_a=0  rc_b=0
+[15:50:53] === EXP-3 Phase 3+4 summary ===
+[15:50:53]   Group A succeeded: ['svc-01', 'svc-02', 'svc-03', 'svc-04', 'svc-05', 'svc-07', 'svc-08', 'svc-09', 'svc-10']
+[15:50:53]   Group B succeeded: ['svc-01', 'svc-02', 'svc-03', 'svc-05', 'svc-06', 'svc-07', 'svc-08', 'svc-09', 'svc-10']
+[15:50:53]   Failed svcs:       ['svc-04', 'svc-06']
+[15:50:53] Wrote summary to C:\_git\Cybersecurity\sesdd-experiment\scripts\run_phase34_exp3_results.json
+[15:50:53] === EXP-3 Phase 3+4 end: 2026-04-29T12:50:53.916279Z ===
+
+=== EXP-3 Phase 3+4 start: 2026-04-29T12:56:22.116528Z ===
+[15:56:22] Eligible models from Phase-0: ['copilot:cohere/cohere-command-a', 'copilot:meta/llama-3.3-70b-instruct', 'copilot:microsoft/phi-4', 'copilot:mistral-ai/mistral-medium-2505']
+[15:56:22] [svc-04] Phase 3 (Group A) model=copilot:meta/llama-3.3-70b-instruct
+[15:56:22]   svc-04/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-04 --spec specs/M04.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-04
+[15:56:34]     stdout: [svc-04/A] generated 4 files via copilot:meta/llama-3.3-70b-instruct
+[15:56:34]   svc-04/GroupA succeeded in 12s
+[15:56:34] [svc-04] Phase 4 (Group B) gen=copilot:meta/llama-3.3-70b-instruct  aud=copilot:microsoft/phi-4
+[15:56:34]   svc-04/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-04 --spec specs/M04.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-04 --trace group-b-exp3/svc-04/SE_SDD_TRACE.json
+[15:57:21]     stdout: [svc-04/B] ok � 1 files, 1 iter(s)
+[15:57:21]   svc-04/GroupB succeeded in 46s
+[15:57:21] [svc-04] done  rc_a=0  rc_b=0
+[15:57:21]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-06/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[15:57:21] [svc-06] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[15:57:21]   svc-06/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-06 --spec specs/M06.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp3/svc-06
+[15:58:28]     stdout: [svc-06/A] generated 11 files via copilot:mistral-ai/mistral-medium-2505
+[15:58:28]   svc-06/GroupA succeeded in 67s
+[15:58:28] [svc-06] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[15:58:28]   svc-06/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-06 --spec specs/M06.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp3/svc-06 --trace group-b-exp3/svc-06/SE_SDD_TRACE.json
+[16:01:01]     stdout: [svc-06/B] ok � 7 files, 2 iter(s)
+[16:01:01]   svc-06/GroupB succeeded in 152s
+[16:01:01] [svc-06] done  rc_a=0  rc_b=0
+[16:01:01] === EXP-3 Phase 3+4 summary ===
+[16:01:01]   Group A succeeded: ['svc-04', 'svc-06']
+[16:01:01]   Group B succeeded: ['svc-04', 'svc-06']
+[16:01:01]   Failed svcs:       []
+[16:01:01] Wrote summary to C:\_git\Cybersecurity\sesdd-experiment\scripts\run_phase34_exp3_results.json
+[16:01:01] === EXP-3 Phase 3+4 end: 2026-04-29T13:01:01.381700Z ===

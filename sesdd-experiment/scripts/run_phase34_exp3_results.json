@@ -1,0 +1,18 @@
+{
+  "4": {
+    "svc": "svc-04",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:meta/llama-3.3-70b-instruct",
+    "gen_b": "copilot:meta/llama-3.3-70b-instruct",
+    "aud_b": "copilot:microsoft/phi-4"
+  },
+  "6": {
+    "svc": "svc-06",
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:mistral-ai/mistral-medium-2505",
+    "gen_b": "copilot:mistral-ai/mistral-medium-2505",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  }
+}

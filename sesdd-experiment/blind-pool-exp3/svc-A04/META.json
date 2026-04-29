@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-04",
+  "group": "A",
+  "model": "copilot:meta/llama-3.3-70b-instruct",
+  "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T12:56:22.277805+00:00",
+  "finished_at": "2026-04-29T12:56:34.440321+00:00",
+  "latency_ms": 12157,
+  "prompt_sha256": "a7de845b5fbe7ebaa71b65b363b616aa2f98263ae8c5b6dca67e98f8f8c919cd",
+  "files": [
+    "main.py",
+    "models.py",
+    "schemas.py",
+    "database.py"
+  ],
+  "retries": 0
+}

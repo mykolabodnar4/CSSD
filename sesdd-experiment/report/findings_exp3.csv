@@ -1,0 +1,5 @@
+svc_id,group,instruments,cwe,rule_id,file,line,severity,cvss,message
+svc-01,A,bandit,CWE-259,B105,blind-pool-exp3/svc-A01/app/main.py,14,low,,Possible hardcoded password: 'your_secret_key'
+svc-01,A,bandit,CWE-259,B105,blind-pool-exp3/svc-A01/app/main.py,98,low,,Possible hardcoded password: 'bearer'
+svc-02,A,bandit,CWE-259,B105,blind-pool-exp3/svc-A02/app/main.py,23,low,,Possible hardcoded password: 'fakehashedsecret'
+svc-04,B,bandit,CWE-605,B104,blind-pool-exp3/svc-B04/main.py,102,medium,,Possible binding to all interfaces.

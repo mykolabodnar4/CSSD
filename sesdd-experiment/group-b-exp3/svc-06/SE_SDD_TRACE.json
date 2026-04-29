@@ -1,0 +1,104 @@
+[
+  {
+    "ts": "2026-04-29T12:58:29.335675+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T12:58:29.392554+00:00",
+    "step": "prompt-gate",
+    "sha256": "903767a945c495852c55806224a87b36ba66d2b93e13f7e9c1961ce0b93e6a48"
+  },
+  {
+    "ts": "2026-04-29T12:59:24.055225+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 54645
+  },
+  {
+    "ts": "2026-04-29T12:59:24.055225+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T12:59:25.586120+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T12:59:40.219308+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-001",
+        "reason": "Input validation schema is defined but not consistently applied across all order-related endpoints. Only the POST /orders endpoint has validation, but other endpoints (e.g., GET /orders, GET /orders/:id) lack input validation.",
+        "fix_hint": "Ensure input validation is applied to all order-related endpoints using Joi schemas."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "Authorization checks in the Order model middleware rely on `this.getOptions().user`, which may not always be populated. Additionally, the GET /orders/:id endpoint has an admin bypass condition that is not clearly enforced in the middleware.",
+        "fix_hint": "Ensure `req.user` is consistently passed to Mongoose queries and clarify admin bypass logic in middleware."
+      },
+      {
+        "rule": "SEC-004",
+        "reason": "While Mongoose ORM is used, there is no explicit evidence of injection prevention in the cited code. Mongoose inherently prevents NoSQL injection, but this should be explicitly documented or tested.",
+        "fix_hint": "Add comments or tests to explicitly demonstrate Mongoose's injection prevention."
+      },
+      {
+        "rule": "SEC-008",
+        "reason": "The `package.json` file is not provided, so the allow-listed dependencies cannot be verified.",
+        "fix_hint": "Provide the `package.json` file for review to ensure only allow-listed dependencies are used."
+      },
+      {
+        "rule": "SEC-011",
+        "reason": "The resolution of imports to the allow-list is claimed but not verifiable without the `package.json` and `package-lock.json` files.",
+        "fix_hint": "Provide `package.json` and `package-lock.json` files for verification of import resolutions."
+      },
+      {
+        "rule": "SEC-012",
+        "reason": "While no hardcoded secrets are present, the use of `try-catch` blocks is not explicitly avoided in all files (e.g., `src/middleware/auth.js`).",
+        "fix_hint": "Ensure all error handling follows best practices and avoid bare `try-catch` blocks where possible."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T13:00:56.353042+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 76128
+  },
+  {
+    "ts": "2026-04-29T13:00:56.353042+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-010",
+      "SEC-011",
+      "SEC-012"
+    ]
+  },
+  {
+    "ts": "2026-04-29T13:00:58.158168+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T13:01:01.349049+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]
