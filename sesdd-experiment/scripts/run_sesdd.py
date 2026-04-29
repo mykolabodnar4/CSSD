@@ -121,6 +121,21 @@ def main() -> int:
     if args.generator == args.auditor:
         sys.exit("constitution requires cross_model audit (generator != auditor)")
 
+    # Publisher-level cross-model rule. For Copilot-routed models the slug is
+    # "copilot:<publisher>/<model>"; two distinct snapshots from the SAME
+    # publisher (e.g. anthropic/claude-sonnet-4.6 + anthropic/claude-opus-4.6)
+    # do NOT satisfy the cross-vendor invariant required by §2 of the
+    # protocol and constitution.yaml `cross_model: true`. Direct-API bare
+    # names have no publisher prefix so this check skips them.
+    def _publisher(slug: str) -> str | None:
+        if slug.startswith("copilot:") and "/" in slug:
+            return slug[len("copilot:"):].split("/", 1)[0]
+        return None
+    g_pub, a_pub = _publisher(args.generator), _publisher(args.auditor)
+    if g_pub is not None and a_pub is not None and g_pub == a_pub:
+        sys.exit(f"cross_model rule violated: generator and auditor share "
+                 f"publisher '{g_pub}' ({args.generator} vs {args.auditor})")
+
     trace: list[dict] = []
     def log(step: str, **kv):
         trace.append({"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(),

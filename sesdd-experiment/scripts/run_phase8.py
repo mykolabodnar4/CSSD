@@ -4,7 +4,7 @@ report.  The original stats.py requires non-empty data in each group, which
 is not satisfied by this rate-limited partial run (Group A=7/10, Group B=3/10).
 """
 from __future__ import annotations
-import csv, json, pathlib, statistics, sys
+import argparse, csv, json, pathlib, statistics, sys
 from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -20,9 +20,9 @@ GROUP_B_GENERATED = {"svc-01", "svc-05", "svc-06"}
 PAIRED            = sorted(GROUP_A_GENERATED & GROUP_B_GENERATED)  # 01, 05, 06
 
 
-def load_counts() -> dict[tuple[str, str], int]:
+def load_counts(findings_path: pathlib.Path) -> dict[tuple[str, str], int]:
     counts: dict[tuple[str, str], int] = defaultdict(int)
-    with FINDINGS.open() as fh:
+    with findings_path.open() as fh:
         for row in csv.DictReader(fh):
             grp = row["group"]
             if grp not in ("A", "B"):
@@ -31,11 +31,41 @@ def load_counts() -> dict[tuple[str, str], int]:
     return counts
 
 
-def main():
-    if not FINDINGS.exists():
-        sys.exit("findings.csv missing - run Phase 7 first")
+def _parse_svc_set(arg: str | None) -> set[str] | None:
+    if not arg:
+        return None
+    return {s.strip() for s in arg.split(",") if s.strip()}
 
-    counts = load_counts()
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--findings", type=pathlib.Path, default=FINDINGS,
+                    help="findings.csv input (default: report/findings.csv)")
+    ap.add_argument("--report", type=pathlib.Path, default=REPORT,
+                    help="statistical report markdown output "
+                         "(default: report/statistical_report.md)")
+    ap.add_argument("--group-a-services", default=None,
+                    help="comma-separated svc IDs that were generated for "
+                         "Group A (overrides primary default; required for "
+                         "secondary experiments such as EXP-2)")
+    ap.add_argument("--group-b-services", default=None,
+                    help="comma-separated svc IDs that were generated for "
+                         "Group B (overrides primary default)")
+    ap.add_argument("--label", default="primary",
+                    help="experiment label, e.g. 'primary' or 'EXP-2'; "
+                         "appears in the report header")
+    args = ap.parse_args()
+
+    findings_path = args.findings
+    report_path   = args.report
+
+    if not findings_path.exists():
+        sys.exit(f"{findings_path} missing - run Phase 7 first")
+
+    a_set = _parse_svc_set(args.group_a_services) or GROUP_A_GENERATED
+    b_set = _parse_svc_set(args.group_b_services) or GROUP_B_GENERATED
+
+    counts = load_counts(findings_path)
 
     # Build full per-service density vectors with zeros for services that
     # were generated but had no findings.  Bandit only sees Python content,
@@ -43,25 +73,30 @@ def main():
     PY_STACK = {f"svc-0{i}" for i in range(1, 6)}
     a_vec, b_vec = [], []
     a_detail, b_detail = [], []
-    for svc in sorted(GROUP_A_GENERATED & PY_STACK):
+    for svc in sorted(a_set & PY_STACK):
         n = counts.get((svc, "A"), 0)
         a_vec.append(n);  a_detail.append((svc, n))
-    for svc in sorted(GROUP_B_GENERATED & PY_STACK):
+    for svc in sorted(b_set & PY_STACK):
         n = counts.get((svc, "B"), 0)
         b_vec.append(n);  b_detail.append((svc, n))
 
-    paired_py = sorted((GROUP_A_GENERATED & GROUP_B_GENERATED) & PY_STACK)
+    paired_py = sorted((a_set & b_set) & PY_STACK)
 
     mean_a = statistics.fmean(a_vec) if a_vec else 0.0
     mean_b = statistics.fmean(b_vec) if b_vec else 0.0
     sum_a, sum_b = sum(a_vec), sum(b_vec)
     reduction = (mean_a - mean_b) / mean_a if mean_a else 0.0
 
+    try:
+        src_display = findings_path.resolve().relative_to(ROOT)
+    except ValueError:
+        src_display = findings_path
+
     lines = [
-        "# Statistical report (Phase 8)",
+        f"# Statistical report (Phase 8) — {args.label}",
         "",
         "**Cutoff:** 2026-04-28  ",
-        "**Source:** report/findings.csv (aggregated from 40 SARIF files)  ",
+        f"**Source:** {src_display}  ",
         "**Scanners:** bandit 1.9.4, pip-audit 2.9.0  ",
         "",
         "## Coverage caveat",
@@ -70,8 +105,8 @@ def main():
         "GitHub Models hit a hard daily rate-limit during Phases 3–4, producing a",
         "partial dataset:",
         "",
-        f"- Group A (Vibe Coding) generated services: {sorted(GROUP_A_GENERATED)} (7/10)",
-        f"- Group B (SE-SDD) generated services: {sorted(GROUP_B_GENERATED)} (3/10)",
+        f"- Group A generated services: {sorted(a_set)} ({len(a_set)}/10)",
+        f"- Group B generated services: {sorted(b_set)} ({len(b_set)}/10)",
         f"- Services present in BOTH groups: {paired_py} (paired n={len(paired_py)})",
         "",
         "Local SAST coverage is further restricted to the Python sub-stack",
@@ -117,7 +152,7 @@ def main():
         "## Findings inventory",
         "",
     ]
-    with FINDINGS.open() as fh:
+    with findings_path.open() as fh:
         rows = list(csv.DictReader(fh))
     if rows:
         lines += ["| svc | group | tool | rule | CWE | severity | file | line |",
@@ -152,9 +187,9 @@ def main():
         "",
     ]
 
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"phase-8: descriptive report -> {REPORT}")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"phase-8 [{args.label}]: descriptive report -> {report_path}")
     print(f"  group A: n={len(a_vec)}, total findings={sum_a}, mean={mean_a:.2f}")
     print(f"  group B: n={len(b_vec)}, total findings={sum_b}, mean={mean_b:.2f}")
     return 0
