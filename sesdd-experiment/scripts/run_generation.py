@@ -197,7 +197,7 @@ def main() -> int:
     prompt = render_prompt(code_block.group(1), spec)
 
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "PROMPT.md").write_text(prompt)
+    (args.out / "PROMPT.md").write_text(prompt, encoding="utf-8")
 
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     response, llm_meta = call_llm(args.model, prompt,
@@ -205,7 +205,7 @@ def main() -> int:
                                   seed=args.seed)
     finished = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
-    (args.out / "RESPONSE.md").write_text(response)
+    (args.out / "RESPONSE.md").write_text(response, encoding="utf-8", errors="replace")
     files = write_files(args.out, response)
 
     meta = {

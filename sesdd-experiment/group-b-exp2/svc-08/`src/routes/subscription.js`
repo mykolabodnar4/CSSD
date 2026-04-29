@@ -1,0 +1,30 @@
+const express = require('express');
+const { Subscription } = require('../models/Subscription');
+const { UnauthorizedError } = require('../errors');
+const router = express.Router();
+
+// SEC-003: Enforce authorization
+router.get('/subscription/me', async (req, res) => {
+  if (!req.user) throw new UnauthorizedError();
+  const subscription = await Subscription.findOne({ userId: req.user.id });
+  res.json(subscription);
+});
+
+router.patch('/subscription/cancel', async (req, res) => {
+  if (!req.user) throw new UnauthorizedError();
+  await Subscription.updateOne(
+    { userId: req.user.id },
+    { $set: { status: 'canceled' } }
+  );
+
+  // SEC-007: Log cancellation
+  req.log.info({
+    actor: req.user.id,
+    action: 'subscription_cancel',
+    target: req.user.id
+  });
+
+  res.status(204).send();
+});
+
+module.exports = router;

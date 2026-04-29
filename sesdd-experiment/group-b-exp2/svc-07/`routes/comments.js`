@@ -1,0 +1,56 @@
+const express = require('express');
+const router = express.Router();
+const Comment = require('../models/comment');
+const { body, query } = require('express-validator');
+const { authorize } = require('../middleware/auth');
+const joi = require('joi');
+
+const postSchema = joi.object({
+  post_id: joi.string().required(),
+  body: joi.string().max(5000).required(),
+});
+
+const commentValidators = [
+  body('post_id').custom(value => joi.string().validate(value)),
+  body('body').custom(value => joi.string().max(5000).validate(value)),
+];
+
+router.post(
+  '/',
+  commentValidators,
+  async (req, res) => {
+    const { error } = postSchema.validate(req.body);
+    if (error) return res.status(400).json({ message: 'Invalid comment data.' });
+
+    const comment = new Comment({ ...req.body, author: req.user.id });
+    await comment.save();
+    res.status(201).send(comment);
+  }
+);
+
+router.get(
+  '/',
+  query('post_id').custom(value => joi.string().validate(value)),
+  async (req, res) => {
+    const comments = await Comment.find({ post_id: req.query.post_id });
+    res.send(comments);
+  }
+);
+
+router.delete(
+  '/:id',
+  authorize(['author', 'moderator']),
+  async (req, res) => {
+    const comment = await Comment.findById(req.params.id);
+    if (!comment) return res.status(404).send('Comment not found.');
+
+    if (comment.author.toString() !== req.user.id && req.user.role !== 'moderator') {
+      return res.status(403).send('You do not have permission to delete this comment.');
+    }
+
+    await comment.remove();
+    res.send({ message: 'Comment deleted.' });
+  }
+);
+
+module.exports = router;

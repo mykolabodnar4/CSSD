@@ -1,0 +1,27 @@
+{
+  "group_a_svcs": [
+    "svc-01",
+    "svc-02",
+    "svc-03",
+    "svc-04",
+    "svc-05",
+    "svc-06",
+    "svc-07",
+    "svc-08",
+    "svc-09",
+    "svc-10"
+  ],
+  "group_b_svcs": [
+    "svc-01",
+    "svc-02",
+    "svc-03",
+    "svc-04",
+    "svc-05",
+    "svc-06",
+    "svc-07",
+    "svc-08",
+    "svc-09",
+    "svc-10"
+  ],
+  "pool_dir": "C:\\_git\\Cybersecurity\\sesdd-experiment\\blind-pool-exp2"
+}

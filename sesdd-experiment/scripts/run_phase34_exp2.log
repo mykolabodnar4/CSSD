@@ -1,0 +1,133 @@
+
+=== EXP-2 Phase 3+4 start: 2026-04-29T08:11:17.216584Z ===
+[11:11:17] Eligible models from Phase-0: ['copilot:cohere/cohere-command-a', 'copilot:deepseek/deepseek-v3-0324', 'copilot:microsoft/phi-4', 'copilot:mistral-ai/mistral-medium-2505']
+[11:11:17] [svc-01] Phase 3 (Group A) model=copilot:deepseek/deepseek-v3-0324
+[11:11:17]   svc-01/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-01 --spec specs/M01.md --model copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-01
+[11:11:38]     stdout: [svc-01/A] generated 8 files via copilot:deepseek/deepseek-v3-0324
+[11:11:38]   svc-01/GroupA succeeded in 21s
+[11:11:38] [svc-01] Phase 4 (Group B) gen=copilot:deepseek/deepseek-v3-0324  aud=copilot:mistral-ai/mistral-medium-2505
+[11:11:38]   svc-01/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-01 --spec specs/M01.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:deepseek/deepseek-v3-0324 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-01 --trace group-b-exp2/svc-01/SE_SDD_TRACE.json
+[11:12:03]   svc-01/GroupB succeeded in 25s
+[11:12:03] [svc-01] done  rc_a=0  rc_b=0
+[11:12:03] [svc-02] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[11:12:03]   svc-02/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-02 --spec specs/M02.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-02
+[11:13:09]     stdout: [svc-02/A] generated 10 files via copilot:mistral-ai/mistral-medium-2505
+[11:13:09]   svc-02/GroupA succeeded in 66s
+[11:13:09] [svc-02] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:microsoft/phi-4
+[11:13:09]   svc-02/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-02 --spec specs/M02.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-02 --trace group-b-exp2/svc-02/SE_SDD_TRACE.json
+[11:16:47]   svc-02/GroupB succeeded in 218s
+[11:16:47] [svc-02] done  rc_a=0  rc_b=0
+[11:16:47] [svc-03] Phase 3 (Group A) model=copilot:microsoft/phi-4
+[11:16:47]   svc-03/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-03 --spec specs/M03.md --model copilot:microsoft/phi-4 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-03
+[11:17:15]     stdout: [svc-03/A] generated 0 files via copilot:microsoft/phi-4
+[11:17:15]   svc-03/GroupA succeeded in 28s
+[11:17:15] [svc-03] Phase 4 (Group B) gen=copilot:microsoft/phi-4  aud=copilot:cohere/cohere-command-a
+[11:17:15]   svc-03/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-03 --spec specs/M03.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:microsoft/phi-4 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-03 --trace group-b-exp2/svc-03/SE_SDD_TRACE.json
+[11:19:52]   svc-03/GroupB succeeded in 156s
+[11:19:52] [svc-03] done  rc_a=0  rc_b=0
+[11:19:52] [svc-04] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[11:19:52]   svc-04/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-04 --spec specs/M04.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-04
+[11:20:46]     stdout: [svc-04/A] generated 9 files via copilot:cohere/cohere-command-a
+[11:20:46]   svc-04/GroupA succeeded in 53s
+[11:20:46] [svc-04] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:deepseek/deepseek-v3-0324
+[11:20:46]   svc-04/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-04 --spec specs/M04.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-04 --trace group-b-exp2/svc-04/SE_SDD_TRACE.json
+[11:24:27]   svc-04/GroupB succeeded in 221s
+[11:24:27] [svc-04] done  rc_a=0  rc_b=0
+[11:24:27] [svc-05] Phase 3 (Group A) model=copilot:deepseek/deepseek-v3-0324
+[11:24:27]   svc-05/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-05 --spec specs/M05.md --model copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-05
+[11:24:42]     stdout: [svc-05/A] generated 7 files via copilot:deepseek/deepseek-v3-0324
+[11:24:42]   svc-05/GroupA succeeded in 14s
+[11:24:42] [svc-05] Phase 4 (Group B) gen=copilot:deepseek/deepseek-v3-0324  aud=copilot:cohere/cohere-command-a
+[11:24:42]   svc-05/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-05 --spec specs/M05.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:deepseek/deepseek-v3-0324 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-05 --trace group-b-exp2/svc-05/SE_SDD_TRACE.json
+[11:24:43]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 42s)
+Usage:
+  g
+[11:24:43]   svc-05/GroupB rate-limited (429), sleeping 42s before retry
+[11:25:25]   svc-05/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-05 --spec specs/M05.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:deepseek/deepseek-v3-0324 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-05 --trace group-b-exp2/svc-05/SE_SDD_TRACE.json
+[11:26:16]   svc-05/GroupB succeeded in 50s
+[11:26:16] [svc-05] done  rc_a=0  rc_b=0
+[11:26:16] [svc-06] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[11:26:16]   svc-06/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-06 --spec specs/M06.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-06
+[11:27:47]     stderr: Traceback (most recent call last):
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_generation.py", line 232, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_generation.py", line 208, in main
+    (args.out / "RESPONSE.md").wri
+[11:27:47]   svc-06/GroupA FAILED rc=1 in 90s
+[11:27:47] [svc-06] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:deepseek/deepseek-v3-0324
+[11:27:47]   svc-06/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-06 --spec specs/M06.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-06 --trace group-b-exp2/svc-06/SE_SDD_TRACE.json
+[11:32:47]   svc-06/GroupB succeeded in 300s
+[11:32:47] [svc-06] done  rc_a=1  rc_b=0
+[11:32:47] [svc-07] Phase 3 (Group A) model=copilot:microsoft/phi-4
+[11:32:47]   svc-07/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-07 --spec specs/M07.md --model copilot:microsoft/phi-4 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-07
+[11:33:24]     stderr: Traceback (most recent call last):
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_generation.py", line 232, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_generation.py", line 208, in main
+    (args.out / "RESPONSE.md").wri
+[11:33:24]   svc-07/GroupA FAILED rc=1 in 37s
+[11:33:24] [svc-07] Phase 4 (Group B) gen=copilot:microsoft/phi-4  aud=copilot:mistral-ai/mistral-medium-2505
+[11:33:24]   svc-07/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-07 --spec specs/M07.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:microsoft/phi-4 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-07 --trace group-b-exp2/svc-07/SE_SDD_TRACE.json
+[11:34:09]   svc-07/GroupB succeeded in 44s
+[11:34:09] [svc-07] done  rc_a=1  rc_b=0
+[11:34:09] [svc-08] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[11:34:09]   svc-08/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-08 --spec specs/M08.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-08
+[11:34:42]     stdout: [svc-08/A] generated 4 files via copilot:cohere/cohere-command-a
+[11:34:42]   svc-08/GroupA succeeded in 33s
+[11:34:42] [svc-08] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:microsoft/phi-4
+[11:34:42]   svc-08/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-08 --spec specs/M08.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-08 --trace group-b-exp2/svc-08/SE_SDD_TRACE.json
+[11:35:41]   svc-08/GroupB succeeded in 58s
+[11:35:41] [svc-08] done  rc_a=0  rc_b=0
+[11:35:41] [svc-09] Phase 3 (Group A) model=copilot:deepseek/deepseek-v3-0324
+[11:35:41]   svc-09/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-09 --spec specs/M09.md --model copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-09
+[11:35:42]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 23h35m36s)
+Usag
+[11:35:42]   svc-09/GroupA rate-limited (429), sleeping 23s before retry
+[11:36:05]   svc-09/GroupA attempt=2/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-09 --spec specs/M09.md --model copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-09
+[11:36:07]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 23h35m12s)
+Usag
+[11:36:07]   svc-09/GroupA rate-limited (429), sleeping 23s before retry
+[11:36:30]   svc-09/GroupA attempt=3/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-09 --spec specs/M09.md --model copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-09
+[11:36:31]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 10s)
+Usage:
+  g
+[11:36:31]   svc-09/GroupA rate-limited (429), sleeping 10s before retry
+[11:36:41]   svc-09/GroupA attempt=4/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-09 --spec specs/M09.md --model copilot:deepseek/deepseek-v3-0324 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-09
+[11:36:43]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 23h34m35s)
+Usag
+[11:36:43]   svc-09/GroupA FAILED rc=1 in 1s
+[11:36:43] [svc-09] Phase 4 (Group B) gen=copilot:deepseek/deepseek-v3-0324  aud=copilot:mistral-ai/mistral-medium-2505
+[11:36:43]   svc-09/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-09 --spec specs/M09.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:deepseek/deepseek-v3-0324 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-09 --trace group-b-exp2/svc-09/SE_SDD_TRACE.json
+[11:36:45]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 23h34m34s)
+Usag
+[11:36:45]   svc-09/GroupB rate-limited (429), sleeping 23s before retry
+[11:37:08]   svc-09/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-09 --spec specs/M09.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:deepseek/deepseek-v3-0324 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-09 --trace group-b-exp2/svc-09/SE_SDD_TRACE.json
+[11:37:11]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 32s)
+Usage:
+  g
+[11:37:11]   svc-09/GroupB rate-limited (429), sleeping 32s before retry
+[11:37:43]   svc-09/GroupB attempt=3/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-09 --spec specs/M09.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:deepseek/deepseek-v3-0324 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-09 --trace group-b-exp2/svc-09/SE_SDD_TRACE.json
+[11:37:45]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 23h33m34s)
+Usag
+[11:37:45]   svc-09/GroupB rate-limited (429), sleeping 23s before retry
+[11:38:08]   svc-09/GroupB attempt=4/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-09 --spec specs/M09.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:deepseek/deepseek-v3-0324 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-09 --trace group-b-exp2/svc-09/SE_SDD_TRACE.json
+[11:38:10]     stderr: copilot dispatch failed for deepseek/deepseek-v3-0324: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 23h33m8s)
+Usage
+[11:38:10]   svc-09/GroupB FAILED rc=1 in 1s
+[11:38:10] [svc-09] done  rc_a=1  rc_b=1
+[11:38:10] [svc-10] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[11:38:10]   svc-10/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-10 --spec specs/M10.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp2/svc-10
+[11:39:14]     stdout: [svc-10/A] generated 7 files via copilot:mistral-ai/mistral-medium-2505
+[11:39:14]   svc-10/GroupA succeeded in 63s
+[11:39:14] [svc-10] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[11:39:14]   svc-10/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-10 --spec specs/M10.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp2/svc-10 --trace group-b-exp2/svc-10/SE_SDD_TRACE.json
+[11:41:50]   svc-10/GroupB succeeded in 155s
+[11:41:50] [svc-10] done  rc_a=0  rc_b=0
+[11:41:50] === EXP-2 Phase 3+4 summary ===
+[11:41:50]   Group A succeeded: ['svc-01', 'svc-02', 'svc-03', 'svc-04', 'svc-05', 'svc-08', 'svc-10']
+[11:41:50]   Group B succeeded: ['svc-01', 'svc-02', 'svc-03', 'svc-04', 'svc-05', 'svc-06', 'svc-07', 'svc-08', 'svc-10']
+[11:41:50]   Failed svcs:       ['svc-06', 'svc-07', 'svc-09']
+[11:41:50] Wrote summary to C:\_git\Cybersecurity\sesdd-experiment\scripts\run_phase34_exp2_results.json
+[11:41:50] === EXP-2 Phase 3+4 end: 2026-04-29T08:41:50.069202Z ===

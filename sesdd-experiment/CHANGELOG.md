@@ -45,7 +45,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Notes
 - Per `DEVIATIONS.md` rule #3, adding SEC-011/SEC-012 changes the
   constitution and therefore requires a new revision tag (`baseline-v1.2`)
-  and a new entry — see DEV-012.
+  and a new entry — see DEV-013.
 - The partial dataset captured under DEV-008 (Group A 7/10, Group B 3/10) is
   not modified. Pending services (`svc-{02,04,10}` in Group A, `svc-{02,03,
   04,07,08,09,10}` in Group B) had their `META.json` updated from

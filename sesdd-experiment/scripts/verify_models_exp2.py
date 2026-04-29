@@ -11,6 +11,7 @@ Exits with code 2 if fewer than 2 publishers are eligible.
 """
 from __future__ import annotations
 import datetime, json, os, pathlib, re, subprocess, sys, tempfile, time
+import argparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOG_FILE  = ROOT / "scripts" / "verify_models_exp2.log"

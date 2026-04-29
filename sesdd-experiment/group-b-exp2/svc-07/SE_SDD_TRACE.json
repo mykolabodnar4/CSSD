@@ -1,0 +1,32 @@
+[
+  {
+    "ts": "2026-04-29T08:33:24.898436+00:00",
+    "step": "constitution-check",
+    "n_rules": 10,
+    "sha256": "83da192510c8887b9f0943038bbacf670a222fd9c79203632feb1f65a03bb34f"
+  },
+  {
+    "ts": "2026-04-29T08:33:24.902430+00:00",
+    "step": "prompt-gate",
+    "sha256": "57c12256fa65398759b2bf1b59c07c8bedf8c5b9a1c9fb9522d03132365e901d"
+  },
+  {
+    "ts": "2026-04-29T08:34:06.389639+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:microsoft/phi-4",
+    "latency_ms": 41485
+  },
+  {
+    "ts": "2026-04-29T08:34:06.389639+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T08:34:09.309498+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "approve",
+    "violations": []
+  }
+]

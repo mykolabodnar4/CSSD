@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-07",
+  "group": "B",
+  "generator": "copilot:microsoft/phi-4",
+  "auditor": "copilot:mistral-ai/mistral-medium-2505",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 1,
+  "files": [
+    "`server.js`",
+    "`middleware\\auth.js`",
+    "`routes\\comments.js`",
+    "`models\\comment.js`",
+    "`rateLimiter.js`"
+  ]
+}

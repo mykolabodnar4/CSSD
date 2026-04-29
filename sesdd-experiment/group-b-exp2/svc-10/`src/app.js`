@@ -1,0 +1,22 @@
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const apiKeysRouter = require('./routes/apiKeys');
+const authMiddleware = require('./middleware/auth');
+const logger = require('./utils/logger');
+
+const app = express();
+
+// SEC-010: Security headers
+app.use(helmet());
+app.use(cors({ origin: process.env.ALLOWED_ORIGINS.split(',') }));
+
+// SEC-007: Request logging
+app.use((req, res, next) => {
+  logger.info({ actor: req.user?.id || 'anonymous', action: 'request_received', target: req.path, method: req.method });
+  next();
+});
+
+app.use('/api-keys', authMiddleware, apiKeysRouter);
+
+module.exports = app;

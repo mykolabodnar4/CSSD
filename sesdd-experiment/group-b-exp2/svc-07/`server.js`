@@ -1,0 +1,33 @@
+const express = require('express');
+const helmet = require('helmet');
+const cookieParser = require('cookie-parser');
+const mongoose = require('mongoose');
+const bodyParser = require('body-parser');
+const jwt = require('jsonwebtoken');
+const { rateLimit } = require('./rateLimiter');
+const { authenticate, authorize } = require('./middleware/auth');
+const commentsRoutes = require('./routes/comments');
+
+require('dotenv').config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Database connection
+mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true });
+
+app.use(helmet());
+app.use(cookieParser());
+app.use(bodyParser.json({ limit: '5kb' }));
+
+// Rate limiting
+app.use(rateLimit);
+
+// Routes
+app.use('/comments', authenticate, commentsRoutes);
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+module.exports = app;

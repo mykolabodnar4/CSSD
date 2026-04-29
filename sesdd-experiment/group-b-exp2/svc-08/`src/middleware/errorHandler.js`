@@ -1,0 +1,8 @@
+// SEC-006: Generic error responses
+module.exports = (err, req, res, next) => {
+  if (err.name === 'WebhookSignatureError' || err.name === 'IdempotencyError') {
+    return res.status(400).send('Invalid request');
+  }
+  req.log.error({ err: err.message, stack: err.stack });
+  res.status(500).send('Internal Server Error');
+};

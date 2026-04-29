@@ -90,7 +90,7 @@ def run_with_retry(cmd: list[str], *, label: str) -> tuple[int, str]:
         t0 = time.time()
         proc = subprocess.run(
             cmd,
-            capture_output=True, text=True, encoding="utf-8",
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
             cwd=str(ROOT),
         )
         dur = int(time.time() - t0)
@@ -160,6 +160,13 @@ def substitute_fallback(model: str, eligible: set[str], role: str,
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="EXP-2 Phase 3+4 orchestrator")
+    ap.add_argument("--svcs", metavar="N", nargs="+", type=int,
+                    help="Run only these service numbers (1-10). Default: all.")
+    args = ap.parse_args()
+    svc_filter = set(args.svcs) if args.svcs else set(range(1, 11))
+
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
     with LOG_FILE.open("a", encoding="utf-8") as fh:
         fh.write(f"\n=== EXP-2 Phase 3+4 start: {datetime.datetime.utcnow().isoformat()}Z ===\n")
@@ -169,6 +176,8 @@ def main() -> int:
     results: dict[int, dict] = {}
 
     for i in range(1, 11):
+        if i not in svc_filter:
+            continue
         svc   = f"svc-{i:02d}"
         spec  = f"specs/M{i:02d}.md"
         gen_a_orig, gen_b_orig, aud_b_orig = ROTATION[i]

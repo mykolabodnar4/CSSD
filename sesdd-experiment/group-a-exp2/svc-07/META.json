@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-07",
+  "group": "A",
+  "model": "copilot:microsoft/phi-4",
+  "temperature": 0.2,
+  "seed": 42,
+  "offline": true,
+  "files": [
+    "src/main.py"
+  ]
+}

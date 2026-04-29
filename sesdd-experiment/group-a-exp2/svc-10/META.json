@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-10",
+  "group": "A",
+  "model": "copilot:mistral-ai/mistral-medium-2505",
+  "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T08:38:11.071484+00:00",
+  "finished_at": "2026-04-29T08:39:14.134947+00:00",
+  "latency_ms": 63060,
+  "prompt_sha256": "c5faf0083e31b3d1c8dc3aa225297d905e2c10abb79bb4b14dfd0517f057ff3f",
+  "files": [
+    "package.json",
+    "server.js",
+    "middleware\\authMiddleware.js",
+    "models\\ApiKey.js",
+    "routes\\apiKeyRoutes.js",
+    ".env",
+    "tests\\apiKey.test.js"
+  ],
+  "retries": 0
+}

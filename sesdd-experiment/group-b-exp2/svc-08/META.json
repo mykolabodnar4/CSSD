@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-08",
+  "group": "B",
+  "generator": "copilot:cohere/cohere-command-a",
+  "auditor": "copilot:microsoft/phi-4",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 1,
+  "files": [
+    "`src\\routes\\webhooks.js`",
+    "`src\\routes\\subscription.js`",
+    "`src\\models\\Subscription.js`",
+    "`src\\middleware\\logger.js`",
+    "`src\\app.js`",
+    "`src\\middleware\\errorHandler.js`"
+  ]
+}
