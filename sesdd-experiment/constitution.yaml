@@ -90,6 +90,46 @@ rules:
       Referrer-Policy: no-referrer.
     cwe: [CWE-693, CWE-1021]
 
+  - id: SEC-011
+    title: "Runnability gate"
+    requirement: >
+      Every generated source file must parse successfully before the AI-vs-AI
+      audit step. Python files are checked with `ast.parse`; JavaScript files
+      are checked with `node --check` (or `acorn` if Node is unavailable).
+      Imports must resolve to a real module on the target interpreter
+      (verified via the package→module map in `allow-list/module_map.json`).
+      A parse or import-resolution failure is a constitutional violation
+      handled through the existing remediation loop (max 2 retries).
+    cwe: [CWE-1006, CWE-665]
+
+  - id: SEC-012
+    title: "Forbidden anti-patterns (observed failure modes)"
+    requirement: >
+      The following anti-patterns, observed in the previous experimental run,
+      are explicitly forbidden:
+      (a) `require('<name>@<version>')` in JavaScript — version belongs in
+          package.json, not in require().
+      (b) `from pyjwt import JWT` — the PyJWT package is imported as
+          `import jwt`. Do not invent module names.
+      (c) `from python_magic import magic` — the python-magic package is
+          imported as `import magic`. Do not invent module names.
+      (d) `from secure import SecureHeaders` — the `secure` package exposes
+          `Secure` (since v0.3); `SecureHeaders` does not exist.
+      (e) Importing from `fastapi.security` names that do not exist
+          (HTTPOnly, Secure, SameSite are cookie attributes, not classes).
+      (f) Plaintext / format-encoded auth tokens such as
+          `access_token = user.email` or `token.split(":")` for JWT —
+          tokens MUST be signed JWTs verified with a library.
+      (g) Stub authentication (`function authenticate(req,res,next){ next(); }`)
+          or hardcoded mock users.
+      (h) Bare `except: pass` swallowing security-relevant exceptions.
+      (i) Hardcoded fallback secrets such as
+          `process.env.X || 'your-webhook-secret'`.
+      (j) Module-level side effects that crash on import when env vars are
+          absent (`engine = create_engine(os.environ["DATABASE_URL"])` at
+          module top level).
+    cwe: [CWE-665, CWE-798, CWE-287, CWE-1188]
+
 # ---------------------------------------------------------------------------
 # Strict dependency validation (slopsquatting countermeasure)
 # ---------------------------------------------------------------------------
@@ -97,11 +137,27 @@ dependency_validation:
   mode: strict
   python_allow_list: allow-list/python.txt
   javascript_allow_list: allow-list/javascript.txt
+  module_map: allow-list/module_map.json     # package → import-name resolver (anti-slopsquatting at module level)
   reject_unpinned: true
   reject_typosquats: true   # Levenshtein distance ≤ 1 from popular package = block
+  reject_unknown_modules: true               # SEC-011/SEC-012: block imports that do not resolve via module_map
   registries:
     python: "https://pypi.org/simple"
     javascript: "https://registry.npmjs.org"
+
+# ---------------------------------------------------------------------------
+# Runnability gate (SEC-011 — added after retro on the partial DEV-008 run)
+# ---------------------------------------------------------------------------
+runnability_gate:
+  enabled: true
+  python:
+    parser: "ast.parse"          # syntax check
+    import_check: true           # ensure every imported module is in module_map
+  javascript:
+    parser: "node --check"
+    fallback_parser: "acorn"     # if node is unavailable on the runner
+    forbid_versioned_require: true  # SEC-012(a)
+  on_failure: "treat_as_audit_violation"
 
 # ---------------------------------------------------------------------------
 # Prompt Engineering Gate (§3.2.2 of the dissertation)

@@ -174,8 +174,38 @@ def main() -> int:
         sr_map = parse_self_review(response, rule_ids)
         log("self-review", rules_mapped=list(sr_map.keys()))
 
+        # SEC-011 runnability gate — runs before the AI auditor so that
+        # syntactically-broken or import-hallucinated artefacts are caught
+        # cheaply and remediated through the same loop.
+        runnability_violations: list[dict] = []
+        if constitution.get("runnability_gate", {}).get("enabled"):
+            # Materialise files into a temp dir mirroring args.out so the
+            # check sees the same layout the auditor would see.
+            args.out.mkdir(parents=True, exist_ok=True)
+            # Wipe previously-written files to avoid stale-file pollution.
+            for p in list(args.out.rglob("*")):
+                if p.is_file() and p.name not in {"PROMPT.md", "SE_SDD_TRACE.json"}:
+                    try: p.unlink()
+                    except OSError: pass
+            ga.write_files(args.out, response)
+            try:
+                from runnability_check import run as runnability_run
+                runnability_violations = runnability_run(
+                    args.out, args.allow_list / "module_map.json")
+            except Exception as exc:                          # pragma: no cover
+                runnability_violations = [{"rule": "SEC-011",
+                                            "reason": f"runnability_check error: {exc}",
+                                            "fix_hint": ""}]
+            log("runnability", n_violations=len(runnability_violations))
+
         verdict = audit(args.auditor, response)
         log("audit", attempt=attempt, **verdict)
+        # Merge runnability findings into the verdict so the existing
+        # remediation loop handles them transparently.
+        if runnability_violations:
+            verdict = {"verdict": "request_changes",
+                       "violations": runnability_violations
+                                     + verdict.get("violations", [])}
         final_response = response
         if verdict.get("verdict") == "approve":
             break

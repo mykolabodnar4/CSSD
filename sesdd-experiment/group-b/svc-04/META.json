@@ -1,6 +1,7 @@
 {
   "svc_id": "svc-04",
   "group": "B",
-  "status": "pending",
+  "status": "skipped:rate-limit",
+  "reason": "DEV-008 \u2014 GitHub Models hit hard rate-limit during Phase 3-4. Re-run via scripts/rerun_phase34.py once quota resets.",
   "_comment": "Filled by generation driver. DO NOT edit manually."
 }
