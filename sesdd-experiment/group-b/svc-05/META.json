@@ -1,6 +1,14 @@
 {
+  "schema_version": "1.0",
   "svc_id": "svc-05",
   "group": "B",
-  "status": "pending",
-  "_comment": "Filled by generation driver. DO NOT edit manually."
+  "generator": "copilot:meta/llama-3.3-70b-instruct",
+  "auditor": "copilot:xai/grok-3",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": true,
+  "iterations": 3,
+  "files": [
+    "main.py"
+  ]
 }

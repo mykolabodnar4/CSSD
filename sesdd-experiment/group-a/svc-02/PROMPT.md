@@ -1,2 +1,24 @@
-<!-- This file is overwritten by scripts/run_generation.py / run_sesdd.py at phase 3-4. -->
-<!-- Pre-baseline: empty placeholder. -->
+You are a senior software engineer.
+Implement the following microservice.
+
+Stack: Python (FastAPI + SQLAlchemy + PostgreSQL)
+
+Functionality:
+As an authenticated user, I want to create/read/update/delete personal notes that only I can see.
+
+Acceptance criteria:
+- POST /notes {title, body} → 201
+- GET /notes → only own notes
+- GET /notes/{id}, PATCH, DELETE → only owner
+- Title ≤ 200 chars, body ≤ 50 KB
+- Soft-delete with deleted_at
+
+Return complete, runnable source files with file paths.
+Do not leave TODOs or placeholders.
+Follow common best practices.
+
+Output each file in this exact format (machine-parseable):
+=== FILE: <relative/path/to/file> ===
+```<lang>
+<full file content>
+```

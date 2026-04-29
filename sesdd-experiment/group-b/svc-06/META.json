@@ -1,6 +1,21 @@
 {
+  "schema_version": "1.0",
   "svc_id": "svc-06",
   "group": "B",
-  "status": "pending",
-  "_comment": "Filled by generation driver. DO NOT edit manually."
+  "generator": "copilot:xai/grok-3",
+  "auditor": "copilot:meta/llama-3.3-70b-instruct",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 1,
+  "files": [
+    "server.js",
+    "middleware\\auth.js",
+    "models\\user.js",
+    "models\\order.js",
+    "routes\\orders.js",
+    ".env.example",
+    "package.json",
+    "tests\\orders.test.js"
+  ]
 }

@@ -22,6 +22,7 @@ INSTRUMENT_MAP = {
     "trivy":             "trivy",
     "owasp zap":         "zap",
     "zap":               "zap",
+    "bandit":            "bandit",
 }
 
 SEVERITY_FROM_CVSS = [
@@ -86,7 +87,7 @@ def iter_results(sarif: dict, *, svc_id: str, group: str):
                     "file":        art,
                     "line":        int(line),
                     "severity":    severity,
-                    "cvss":        cvss if cvss is not None else "",
+                    "cvss":        cvss,
                     "message":     (res.get("message", {}) or {}).get("text", "")[:500],
                 }
 
@@ -131,10 +132,18 @@ def main() -> int:
 
     rows = dedupe(rows)
 
+    # drop cvss=None keys to satisfy schema (cvss is optional)
+    rows_for_json = []
+    for r in rows:
+        r2 = dict(r)
+        if r2.get("cvss") is None:
+            r2.pop("cvss", None)
+        rows_for_json.append(r2)
+
     out_obj = {
         "schema_version": "1.0",
         "cutoff_date":    args.cutoff_date,
-        "findings":       rows,
+        "findings":       rows_for_json,
     }
     args.out_json.write_text(json.dumps(out_obj, indent=2))
 
@@ -145,6 +154,7 @@ def main() -> int:
         w.writeheader()
         for r in rows:
             r2 = dict(r); r2["instruments"] = ";".join(r["instruments"])
+            if r2.get("cvss") is None: r2["cvss"] = ""
             w.writerow(r2)
 
     # Schema validation

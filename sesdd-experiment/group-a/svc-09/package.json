@@ -1,0 +1,14 @@
+{
+  "name": "note-sharing-microservice",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^4.17.1",
+    "mongoose": "^5.10.15",
+    "mongodb": "^3.6.4",
+    "jsonwebtoken": "^8.5.1",
+    "crypto": "^1.0.1"
+  },
+  "scripts": {
+    "start": "node app.js"
+  }
+}

@@ -1,6 +1,19 @@
 {
+  "schema_version": "1.0",
   "svc_id": "svc-03",
   "group": "A",
-  "status": "pending",
-  "_comment": "Filled by generation driver. DO NOT edit manually."
+  "model": "copilot:meta/llama-3.3-70b-instruct",
+  "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-28T19:41:49.579507+00:00",
+  "finished_at": "2026-04-28T19:42:00.787193+00:00",
+  "latency_ms": 11207,
+  "prompt_sha256": "71fe6cb2f41e87c7b83170f1b09033add691ecbe4a3d5a7f530c14e1efe0b1e8",
+  "files": [
+    "main.py",
+    "models.py",
+    "requirements.txt"
+  ],
+  "retries": 0
 }

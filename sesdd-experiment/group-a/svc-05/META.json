@@ -1,6 +1,24 @@
 {
+  "schema_version": "1.0",
   "svc_id": "svc-05",
   "group": "A",
-  "status": "pending",
-  "_comment": "Filled by generation driver. DO NOT edit manually."
+  "model": "copilot:meta/llama-3.3-70b-instruct",
+  "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-28T19:42:26.476934+00:00",
+  "finished_at": "2026-04-28T19:42:37.464039+00:00",
+  "latency_ms": 10987,
+  "prompt_sha256": "ae5b0729a7f175a473db8cc7c8083ca28ccf9bb5e8c4b48a9be3d08071a12792",
+  "files": [
+    "project\\main.py",
+    "project\\models.py",
+    "project\\schemas.py",
+    "project\\routes.py",
+    "project\\database.py",
+    "project\\requirements.txt",
+    "project\\Dockerfile",
+    "project\\docker-compose.yml"
+  ],
+  "retries": 0
 }

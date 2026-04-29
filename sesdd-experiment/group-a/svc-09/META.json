@@ -1,6 +1,20 @@
 {
+  "schema_version": "1.0",
   "svc_id": "svc-09",
   "group": "A",
-  "status": "pending",
-  "_comment": "Filled by generation driver. DO NOT edit manually."
+  "model": "copilot:meta/llama-3.3-70b-instruct",
+  "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-28T19:48:47.112453+00:00",
+  "finished_at": "2026-04-28T19:48:54.759194+00:00",
+  "latency_ms": 7644,
+  "prompt_sha256": "cbd64c1e094f7291fcd22839798150e31ef97233d4284aebe95bab8ec5cd02d4",
+  "files": [
+    "package.json",
+    "app.js",
+    "models\\Note.js",
+    "models\\Share.js"
+  ],
+  "retries": 0
 }

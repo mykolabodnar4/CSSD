@@ -1,6 +1,24 @@
 {
+  "schema_version": "1.0",
   "svc_id": "svc-06",
   "group": "A",
-  "status": "pending",
-  "_comment": "Filled by generation driver. DO NOT edit manually."
+  "model": "copilot:xai/grok-3",
+  "snapshot_id": "copilot:xai/grok-3",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-28T19:44:38.229141+00:00",
+  "finished_at": "2026-04-28T19:45:20.543503+00:00",
+  "latency_ms": 42314,
+  "prompt_sha256": "0b872fb248ecb86d586b21f1474b0c98bd6e8b2a6cc11ee6ba01c58b58a57564",
+  "files": [
+    "src\\index.js",
+    "src\\models\\User.js",
+    "src\\models\\Order.js",
+    "src\\middleware\\auth.js",
+    "src\\routes\\auth.js",
+    "src\\routes\\orders.js",
+    ".env",
+    "package.json"
+  ],
+  "retries": 0
 }

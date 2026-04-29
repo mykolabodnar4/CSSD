@@ -18,7 +18,7 @@
           "instruments": {
             "type": "array",
             "minItems": 1,
-            "items": { "enum": ["snyk","sonarqube","semgrep","codeql","pip-audit","npm-audit","trivy","zap","manual"] }
+            "items": { "enum": ["snyk","sonarqube","semgrep","codeql","pip-audit","npm-audit","trivy","zap","manual","bandit"] }
           },
           "cwe":         { "type": "string", "pattern": "^CWE-[0-9]+$" },
           "owasp":       { "type": "string" },

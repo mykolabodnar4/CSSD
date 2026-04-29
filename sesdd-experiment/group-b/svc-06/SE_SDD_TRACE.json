@@ -1,0 +1,43 @@
+[
+  {
+    "ts": "2026-04-28T19:45:20.773130+00:00",
+    "step": "constitution-check",
+    "n_rules": 10,
+    "sha256": "83da192510c8887b9f0943038bbacf670a222fd9c79203632feb1f65a03bb34f"
+  },
+  {
+    "ts": "2026-04-28T19:45:20.773130+00:00",
+    "step": "prompt-gate",
+    "sha256": "84be30fcb962626075c8c4fecf118e5ef9f3e3975c72262aa27e17c21daf29d0"
+  },
+  {
+    "ts": "2026-04-28T19:47:01.825665+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:xai/grok-3",
+    "latency_ms": 101052
+  },
+  {
+    "ts": "2026-04-28T19:47:01.825665+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-009",
+      "SEC-010"
+    ]
+  },
+  {
+    "ts": "2026-04-28T19:47:05.108958+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "approve",
+    "violations": []
+  }
+]
