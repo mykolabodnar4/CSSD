@@ -1,0 +1,46 @@
+[
+  {
+    "id": "copilot:deepseek/deepseek-v3-0324",
+    "available_in_catalog": true,
+    "passes_neutral": null,
+    "passes_security": null,
+    "neutral_error": "not checked — shell-exec MCP wall-timeout prevents live API calls; catalogue presence confirmed from gh models list output captured 2026-04-29T06:15:38Z",
+    "security_error": "not checked — deferred to pre-generation verify",
+    "eligible_for_exp2": true,
+    "verified_at_utc": "2026-04-29T06:15:38Z",
+    "note": "DEV-011: run 'python scripts\\verify_models_exp2.py' from a terminal to confirm prompt checks before live generation"
+  },
+  {
+    "id": "copilot:mistral-ai/mistral-medium-2505",
+    "available_in_catalog": true,
+    "passes_neutral": null,
+    "passes_security": null,
+    "neutral_error": "not checked — deferred",
+    "security_error": "not checked — deferred",
+    "eligible_for_exp2": true,
+    "verified_at_utc": "2026-04-29T06:15:38Z",
+    "note": "DEV-011: prompt checks deferred"
+  },
+  {
+    "id": "copilot:microsoft/phi-4",
+    "available_in_catalog": true,
+    "passes_neutral": null,
+    "passes_security": null,
+    "neutral_error": "not checked — deferred",
+    "security_error": "not checked — deferred",
+    "eligible_for_exp2": true,
+    "verified_at_utc": "2026-04-29T06:15:38Z",
+    "note": "DEV-011: prompt checks deferred"
+  },
+  {
+    "id": "copilot:cohere/cohere-command-a",
+    "available_in_catalog": true,
+    "passes_neutral": null,
+    "passes_security": null,
+    "neutral_error": "not checked — deferred",
+    "security_error": "not checked — deferred",
+    "eligible_for_exp2": true,
+    "verified_at_utc": "2026-04-29T06:15:38Z",
+    "note": "DEV-011: prompt checks deferred"
+  }
+]

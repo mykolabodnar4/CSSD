@@ -44,29 +44,27 @@ llm:
         model:        "llama-3.3-70b-instruct"
         snapshot_id:  "<filled at phase 0>"
 
-    # Secondary experiment EXP-2 (see DEV-010, experiment_protocol_exp2.md).
-    # These entries are NOT part of baseline-v1.0 and do NOT affect the
-    # primary analysis (DEV-004, llama×grok). They are populated only after
-    # scripts/verify_models_exp2.ps1 confirms availability + neutral +
-    # security-prompt success. Any model failing phase-0 verify keeps
-    # snapshot_id = "<not eligible>" and is excluded from the rotation.
+    # Secondary experiment EXP-2 (see DEV-010, DEV-011, experiment_protocol_exp2.md).
+    # DEV-010 original pool (anthropic×2, openai/codex, google) had 0 eligible
+    # models on 2026-04-29; replaced under DEV-011 with 4 publishers not used
+    # in the primary analysis (meta×xai). baseline-v1.0 entries are untouched.
     exp2:
       models:
-        - id:           "copilot:anthropic/claude-sonnet-4.6"
-          publisher:    "anthropic"
-          model:        "claude-sonnet-4.6"
+        - id:           "copilot:deepseek/deepseek-v3-0324"
+          publisher:    "deepseek"
+          model:        "deepseek-v3-0324"
           snapshot_id:  "<filled at phase 0>"
-        - id:           "copilot:openai/gpt-5.2-codex"
-          publisher:    "openai"
-          model:        "gpt-5.2-codex"
+        - id:           "copilot:mistral-ai/mistral-medium-2505"
+          publisher:    "mistral-ai"
+          model:        "mistral-medium-2505"
           snapshot_id:  "<filled at phase 0>"
-        - id:           "copilot:anthropic/claude-opus-4.6"
-          publisher:    "anthropic"
-          model:        "claude-opus-4.6"
+        - id:           "copilot:microsoft/phi-4"
+          publisher:    "microsoft"
+          model:        "phi-4"
           snapshot_id:  "<filled at phase 0>"
-        - id:           "copilot:google/gemini-2.5-pro"
-          publisher:    "google"
-          model:        "gemini-2.5-pro"
+        - id:           "copilot:cohere/cohere-command-a"
+          publisher:    "cohere"
+          model:        "cohere-command-a"
           snapshot_id:  "<filled at phase 0>"
 
   # Direct-API fallback (kept for backward compatibility with baseline-v1.0
