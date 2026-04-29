@@ -67,6 +67,45 @@ llm:
           model:        "cohere-command-a"
           snapshot_id:  "<filled at phase 0>"
 
+    # Quaternary experiment EXP-4 (see DEV-015, experiment_protocol_exp4.md).
+    # Holds the EXP-3 model pool and baseline-v1.2 constitution constant;
+    # varies only the test base (15 specs M01-M15 vs. EXP-3's 10 specs).
+    # baseline-v1.0 entries and the EXP-2 block are untouched.
+    exp4:
+      models:
+        - id:           "copilot:ai21-labs/ai21-jamba-1.5-large"
+          publisher:    "ai21-labs"
+          model:        "ai21-jamba-1.5-large"
+          snapshot_id:  "<filled at phase 0>"
+        - id:           "copilot:cohere/cohere-command-a"
+          publisher:    "cohere"
+          model:        "cohere-command-a"
+          snapshot_id:  "<filled at phase 0>"
+        - id:           "copilot:deepseek/deepseek-v3-0324"
+          publisher:    "deepseek"
+          model:        "deepseek-v3-0324"
+          snapshot_id:  "<filled at phase 0>"
+        - id:           "copilot:meta/llama-3.3-70b-instruct"
+          publisher:    "meta"
+          model:        "llama-3.3-70b-instruct"
+          snapshot_id:  "<filled at phase 0>"
+        - id:           "copilot:microsoft/phi-4"
+          publisher:    "microsoft"
+          model:        "phi-4"
+          snapshot_id:  "<filled at phase 0>"
+        - id:           "copilot:mistral-ai/mistral-medium-2505"
+          publisher:    "mistral-ai"
+          model:        "mistral-medium-2505"
+          snapshot_id:  "<filled at phase 0>"
+        - id:           "copilot:openai/gpt-5"
+          publisher:    "openai"
+          model:        "gpt-5"
+          snapshot_id:  "<filled at phase 0>"
+        - id:           "copilot:xai/grok-3"
+          publisher:    "xai"
+          model:        "grok-3"
+          snapshot_id:  "<filled at phase 0>"
+
   # Direct-API fallback (kept for backward compatibility with baseline-v1.0
   # artefacts; not used by the revised model→service mapping).
   direct_api:

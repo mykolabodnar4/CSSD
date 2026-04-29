@@ -111,6 +111,9 @@ sesdd-experiment/
 │   └── javascript.txt             ← pinned npm  allow-list
 ├── specs/
 │   └── M01.md … M10.md            ← user-stories + acceptance criteria + STRIDE
+│   └── M11.md … M15.md            ← EXP-4 extended test base (DEV-015): password
+│                                    reset, OAuth2 token-exchange, file-share signed-URL,
+│                                    webhook dispatcher (SSRF), TOTP enrolment
 ├── prompts/
 │   ├── group_a_template.md
 │   └── group_b_template.md
@@ -118,6 +121,10 @@ sesdd-experiment/
 │   └── {PROMPT.md, RESPONSE.md, META.json, src/}
 ├── group-b/svc-01 … svc-10/       ← SE-SDD + CSDD artefacts
 │   └── {PROMPT.md, RESPONSE.md, META.json, src/, SE_SDD_TRACE.json}
+├── group-a-exp4/svc-01 … svc-30/  ← EXP-4 Group A (15 specs × 2 replicas, see DEV-015)
+├── group-b-exp4/svc-01 … svc-30/  ← EXP-4 Group B (15 specs × 2 replicas, see DEV-015)
+├── blind-pool-exp4/               ← EXP-4 blinded pool (svc-A01..A30, svc-B01..B30)
+├── sarif-exp4/, sarif-exp4-agg/   ← EXP-4 SARIF outputs (raw + renamed for aggregator)
 ├── pilot/M0/                      ← pilot run (not part of primary analysis)
 ├── schemas/
 │   ├── findings.schema.json
@@ -150,6 +157,7 @@ sesdd-experiment/
 | 1     | ✅ repo initialised | constitution, allow-lists, specs, schemas, drivers all frozen |
 | 2     | ✅ pilot M0 complete | Group A: 4 files via `copilot:meta/llama-3.3-70b-instruct`. Group B: 2 files, 2 audit iterations, approved, via `copilot:meta/llama-3.3-70b-instruct` + `copilot:xai/grok-3`. See `DEVIATIONS.md` DEV-001 for model substitution rationale. |
 | 3–9   | ⏳ not started | gated on a clean Phase 2 re-run with both API keys |
+| EXP-4 | 🟡 prepared (DEV-015) | scaffolding only — `experiment_protocol_exp4.md`, `scripts/{verify_models,run_phase34,setup_blind_pool,rename_sarif}_exp4.py`, `run_exp4.cmd`, specs M11–M15, empty output dirs. Phase 0+ requires `gh-models` + GH_TOKEN. |
 
 ## Troubleshooting
 

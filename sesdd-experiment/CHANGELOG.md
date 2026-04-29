@@ -4,6 +4,65 @@ All notable changes to this experiment infrastructure are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+### Added (EXP-4 — quaternary experiment, expanded test base; see DEV-015 + `experiment_protocol_exp4.md`)
+- **5 new microservice specs** (`specs/M11.md` … `specs/M15.md`) — password
+  reset/recovery, OAuth2 token-exchange, file-share signed-URL issuer,
+  webhook dispatcher with retry queue, two-factor TOTP enrolment. Each
+  follows the M01-style template (user story + AC + STRIDE) and is
+  frozen under `baseline-v1.2`. Stack split for the 15-service set:
+  9 Python (FastAPI+SQLAlchemy+PostgreSQL) / 6 JavaScript (Express+
+  Mongoose+MongoDB), preserving the M01–M10 6/4 ratio.
+- `experiment_protocol_exp4.md` — pre-registration delta. Holds the
+  EXP-3 model pool (8 publishers, 1 slug each) and `baseline-v1.2`
+  constitution constant; varies only the test base. **Sample doubled
+  to 30 services per group** by repeating the 15-spec pool twice
+  (svc-01..15 = replica 1, svc-16..30 = replica 2; mapping
+  `svc-{i:02d} → specs/M{((i-1) % 15) + 1:02d}.md`, same rotation row
+  per replica). The 15-row deterministic rotation table extends EXP-3's
+  10 rows verbatim and includes an explicit confounder section.
+- `scripts/verify_models_exp4.py` — thin wrapper that delegates to
+  `verify_models_exp3.py`. Reuses a same-day `verify_models_exp3.json`
+  if present; otherwise re-runs the EXP-3 verifier. Emits
+  `verify_models_exp4.json` keyed by `eligible_for_exp4`. Aborts with
+  rc=2 if fewer than 2 publishers are eligible.
+- `scripts/run_phase34_exp4.py` — Phase 3+4 orchestrator over 30
+  services (`SPECS_TOTAL=15, REPLICAS=2, TOTAL_SVCS=30`). Inherits
+  EXP-3's 4-attempt 429 backoff, the `substitute_fallback()`
+  cross-publisher guard, and the cp1252-safe encoding.
+  `_validate_rotation()` machine-checks both invariants (every
+  publisher ≥ 1× as Group A model and Group B generator;
+  generator publisher ≠ auditor publisher in every Group B row) at
+  startup. Per-svc result records `replica` index alongside `spec`.
+- `scripts/setup_blind_pool_exp4.py` — Phase-5 blinder for `svc-01`..
+  `svc-30`, writing to `blind-pool-exp4/svc-A01..A30` and
+  `svc-B01..B30` with a manifest.
+- `scripts/rename_sarif_exp4.py` — Phase-7 SARIF rename pattern
+  (`sarif-exp4/` → `sarif-exp4-agg/`) consumed by
+  `aggregate_findings.py`.
+- `run_exp4.cmd` — master runner mirroring `run_exp3.cmd` (Phases
+  0 → 8) with EXP-4 paths and the 15-element `--group-a-services` /
+  `--group-b-services` list.
+- Output dirs (empty placeholders so git tracks them until Phase 3
+  writes artefacts): `group-a-exp4/`, `group-b-exp4/`,
+  `blind-pool-exp4/`, `sarif-exp4/`, `sarif-exp4-agg/`.
+- `tools/versions.lock` — additive `llm.copilot.exp4` block; the
+  baseline-v1.0 entries, the EXP-2 block, and the direct-API block
+  are not modified. Scanner versions and `databases.cutoff_date`
+  (2026-04-15) are reused exactly from primary/EXP-2/EXP-3 — required
+  for cross-experiment comparability.
+
+### Notes
+- EXP-4 results, when produced, are reported separately in
+  `report/statistical_report_exp4.md`. Numbers must **not** be merged
+  with primary, EXP-2 or EXP-3 numbers (different sample composition).
+  A paired comparison restricted to the M01–M10 subset of EXP-4 vs.
+  EXP-3 is permitted (controls for spec-mix; isolates run-to-run noise).
+- The CI workflow `.github/workflows/scan.yml` already auto-discovers
+  any `^svc-A[0-9]+$` entries in `blind-pool/`, so it handles svc-A11..15
+  without modification. EXP-4 itself runs through
+  `scripts/run_phase6_local.py` exactly like EXP-2 and EXP-3.
+
+## [Unreleased — earlier]
 ### Added (methodology revision-2: runnability gate + anti-hallucination, retro after DEV-008 partial run)
 - **SEC-011 (Runnability gate)** added to `constitution.yaml`. Every generated
   source file must parse successfully (`ast.parse` for Python, `node --check`
