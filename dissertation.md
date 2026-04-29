@@ -5,7 +5,7 @@
 >
 > Ці три сторінки в електронному варіанті дисертації подаються на бланках і включаються до загальної нумерації, але номери на них не проставляються.
 
----
+\newpage
 
 # РЕФЕРАТ
 
@@ -31,7 +31,7 @@
 
 ## Мета і завдання дослідження
 
-**Мета роботи** — розробити модель життєвого циклу безпечної розробки програмного забезпечення, адаптовану до ШІ-асистованої розробки, що поєднує контроль специфікацій (spec-driven), конституційні обмеження безпеки та машинно-читаний AIBOM, і дозволяє статистично значуще знизити щільність вразливостей у згенерованому коді порівняно з неконтрольованою генерацією.
+**Мета роботи** — розробити модель життєвого циклу безпечної розробки програмного забезпечення, адаптовану до ШІ-асистованої розробки, що поєднує контроль специфікацій (spec-driven), конституційні обмеження безпеки та машинно-читаний AIBOM, і створює експериментально перевірювані передумови для статистично значущого зниження щільності вразливостей у згенерованому коді порівняно з неконтрольованою генерацією.
 
 Для досягнення мети у роботі вирішено такі **завдання**:
 1. Проаналізувати актуальні редакції SDL-фреймворків (Microsoft SDL 2026, NIST SSDF SP 800-218 + SP 800-218A, OWASP SAMM v2, OWASP LLM Top 10 2025, NIST AI RMF 1.0) та виявити системні прогалини щодо генеративного ШІ.
@@ -62,7 +62,7 @@
 
 ## Практичне значення одержаних результатів
 
-Запропонована методологія SE-SDD реалізується як надбудова над OpenSpec-workflow (`/opsx:propose`, `/opsx:apply`, `/opsx:verify`, `/opsx:archive`) і може бути впроваджена у командах розробки без заміни наявного інструментального стеку (Snyk, SonarQube, Semgrep, CodeQL, pip-audit, npm audit, Sigstore/in-toto). Очікуване зниження щільності вразливостей на 60–75 % (на основі CSDD-кейсу −73 % та методології Cankurt 25,1 %) за допустимого overhead'у часу 10–15 %. Машинно-читаний характер `constitution.yaml` і AIBOM забезпечує автоматизовану відповідність вимогам EU AI Act та NIST AI RMF.
+Запропонована методологія SE-SDD реалізується як надбудова над OpenSpec-workflow (`/opsx:propose`, `/opsx:apply`, `/opsx:verify`, `/opsx:archive`) і може бути впроваджена у командах розробки без заміни наявного інструментального стеку (Snyk, SonarQube, Semgrep, CodeQL, pip-audit, npm audit, Sigstore/in-toto). Прогнозоване зниження щільності вразливостей на 60–75 % (екстраполяція на основі CSDD-кейсу −73 % та методології Cankurt 25,1 %) потребує окремого емпіричного підтвердження в межах запропонованого PoC. Машинно-читаний характер `constitution.yaml` і AIBOM забезпечує автоматизовану відповідність вимогам EU AI Act та NIST AI RMF.
 
 ## Апробація результатів роботи
 
@@ -76,7 +76,7 @@
 
 SDL, ШІ-АСИСТОВАНА РОЗРОБКА, LLM, SPEC-DRIVEN DEVELOPMENT, CSDD, AIBOM, SLOPSQUATTING, AUTOMATION BIAS, OPENSPEC, OWASP LLM TOP 10.
 
----
+\newpage
 
 # ABSTRACT
 
@@ -88,9 +88,7 @@ Drawing on peer-reviewed academic sources (IEEE S&P 2022, ICSE 2026, USENIX Secu
 
 **Keywords:** SDL, AI-ASSISTED DEVELOPMENT, LLM, SPEC-DRIVEN DEVELOPMENT, CSDD, AIBOM, SLOPSQUATTING, AUTOMATION BIAS, OPENSPEC, OWASP LLM TOP 10.
 
----
-
----
+\newpage
 
 ## ПЕРЕЛІК УМОВНИХ ПОЗНАЧЕНЬ, СИМВОЛІВ, ОДИНИЦЬ, СКОРОЧЕНЬ І ТЕРМІНІВ
 
@@ -130,7 +128,7 @@ Drawing on peer-reviewed academic sources (IEEE S&P 2022, ICSE 2026, USENIX Secu
 | XSS | Cross-Site Scripting |
 | ШІ | Штучний інтелект |
 
----
+\newpage
 
 ## ЗМІСТ
 
@@ -178,7 +176,7 @@ Drawing on peer-reviewed academic sources (IEEE S&P 2022, ICSE 2026, USENIX Secu
 
 > **Примітка щодо розділу «Розроблення стартап-проекту».** Згідно з п. 5.3 методичних вказівок «Виконання та захист магістерської дисертації» (КПІ ім. Ігоря Сікорського, 2021), розділ з розроблення стартап-проекту є обов'язковою складовою магістерської дисертації за **освітньо-професійною** програмою (ОПП) для інженерних спеціальностей. Ця дисертація виконується за **освітньо-науковою** програмою (ОНП), орієнтованою на наукове дослідження за тематикою майбутньої аспірантури, тому окремий розділ розроблення стартап-проекту до її структури не включається.
 
----
+\newpage
 
 ## ВСТУП
 
@@ -188,7 +186,7 @@ Drawing on peer-reviewed academic sources (IEEE S&P 2022, ICSE 2026, USENIX Secu
 
 Залишаються невирішеними питання інтеграції конституційних обмежень безпеки на рівні специфікації, формалізації AI Bill of Materials як обов'язкового артефакту релізу, побудови незалежного агентного аудиту проти automation bias та комплексного перекриття slopsquatting через формальний *Dependency Validation Gate*. Усе це обґрунтовує доцільність проведення дослідження, спрямованого на побудову інтегрованої моделі AI-Augmented SDL із методологією SE-SDD, яка одночасно адресує всі перелічені прогалини в межах єдиного життєвого циклу.
 
----
+\newpage
 
 ## РОЗДІЛ 1. СУЧАСНИЙ СТАН SDL-МЕТОДОЛОГІЙ ТА ЇХНІ ПРОГАЛИНИ ЩОДО ГЕНЕРАТИВНОГО ШІ
 
@@ -261,18 +259,19 @@ OWASP відповів окремим проєктом **Top 10 for LLM Applicat
 
 Аналіз Microsoft SDL, NIST SSDF, OWASP SAMM, OWASP LLM Top 10 та NIST AI RMF показав, що жоден з наявних фреймворків повноцінно не покриває вектори ризиків, специфічні для ШІ-асистованої розробки коду. Емпірично підтверджений масштаб проблеми (39,33–40,73 % вразливих AI-пропозицій за Pearce; 2,74× зростання щільності вразливостей за Veracode; +322 % privilege escalation paths за Apiiro) обґрунтовує необхідність формалізованого розширення SDL, що враховує недетермінованість генерації, когнітивні упередження розробника, розмиті межі довіри та нові класи загроз ланцюжка постачання. Ці розширення розглянуто у Розділі 3; попередньо у Розділі 2 систематизуються самі класи загроз.
 
----
+\newpage
 
 ## РОЗДІЛ 2. ЗАГРОЗИ БЕЗПЕЦІ В ЕКОСИСТЕМІ ШІ-АСИСТОВАНОЇ РОЗРОБКИ
 
 ### 2.1. Класифікація загроз
 
-ШІ-асистована розробка створює як нові (не редуковані до класичних) вектори атак, так і посилення наявних. Пропонується класифікувати їх за трьома вимірами:
+ШІ-асистована розробка створює як нові (не редуковані до класичних) вектори атак, так і посилення наявних. Пропонується класифікувати їх за чотирма вимірами:
 1. **Технічні загрози на рівні коду** (CWE-орієнтовані) — успадковують і посилюють традиційні вразливості (XSS, SQL injection, unsafe deserialization).
 2. **Загрози ланцюжка постачання** — представлені передусім slopsquatting.
 3. **Когнітивно-процесні загрози** — automation bias, suggester preference та похідні від них human-factor ризики.
+4. **Загрози цілісності метаданих і атестацій** — маніпуляції AIBOM, spoofing підписів, компрометація provenance-ланцюжка.
 
-Перша категорія вичерпно розглянута у Розділі 1 на основі даних Pearce, Veracode, Cankurt. У цьому розділі детально аналізуються друга та третя категорії, а також проблема цілісності AIBOM як нового класу артефакта.
+Перша категорія детально розглянута у Розділі 1 на основі даних Pearce, Veracode, Cankurt; у п. 2.4 вона додатково узагальнюється за мовами як місток до проєктування експерименту. У цьому розділі фокус зосереджено на supply-chain, когнітивно-процесних і provenance-ризиках, які безпосередньо детермінують нові фази моделі AI-Augmented SDL.
 
 ### 2.2. Slopsquatting
 
@@ -317,7 +316,7 @@ OWASP відповів окремим проєктом **Top 10 for LLM Applicat
 - Реверсії: 505 загальних (25 %); LLM-дії реверсуються частіше — **29,5 %** проти загального рівня [11].
 - *Fixation biases* спричиняють найбільший обсяг реверсій — **43,4 %** від усіх реверсивних дій [11].
 
-**Інтерпретація.** З точки зору SDL це означає, що людина, яка виконує роль «останньої лінії оборони» (код-рев'ю, PR-approval), сама є статистично упередженою при взаємодії з LLM. Отже, SDL-процес не може покладатися виключно на людське рев'ю згенерованого коду — потрібен незалежний машинний контроль (див. фазу *AI vs AI Audit*, розділ 3.3).
+**Інтерпретація.** З точки зору SDL це означає, що людина, яка виконує роль «останньої лінії оборони» (код-рев'ю, PR-approval), сама є статистично упередженою при взаємодії з LLM. Отже, SDL-процес не може покладатися виключно на людське рев'ю згенерованого коду — потрібен незалежний машинний контроль (див. фазу *AI vs AI Audit*, п. 3.2.4).
 
 ### 2.4. Розподіл вразливостей за мовами
 
@@ -335,18 +334,25 @@ Java лідирує за показником відмов (72 %) передус
 
 ### 2.5. Цілісність AIBOM як окремий клас загрози
 
-Як зазначено в AIBoMGen та регуляторних документах BSI / EU AI Act [13,16], без криптографічного підпису або immutable ledger AIBOM підлягає маніпуляціям — *pattern-injection* та *attestation spoofing* атакам. Це робить саму модель постачання метаданих потенційною точкою атаки: якщо зловмисник може змінити aibom.spdx та перепідписати його викраденим ключем, всі наступні перевірки в CI/CD приймуть шкідливу модель або датасет.
+Як зазначено в AIBoMGen та регуляторних документах BSI / EU AI Act [13,16], без криптографічного підпису або immutable ledger AIBOM підлягає маніпуляціям — *pattern-injection* та *attestation spoofing* атакам. Це робить саму модель постачання метаданих потенційною точкою атаки: якщо зловмисник може змінити `aibom.spdx` та перепідписати його викраденим ключем, всі наступні перевірки в CI/CD приймуть шкідливу модель або датасет.
+
+Для provenance-рівня доцільно виділити щонайменше три підтипи атак:
+1. **Pattern injection у метадані** — підміна `model-id`, датасетів або хешів артефактів без зміни самого коду, що маскує небезпечне походження компонентів [13].
+2. **Attestation spoofing** — повторне використання або викрадення ключів підпису, через що CI/CD помилково вважає артефакт довіреним [16].
+3. **Traceability gap** — відсутність зв'язку між комітом, промптом, моделлю та релізним артефактом, яка унеможливлює аудит інциденту постфактум [13,16].
+
+Отже, AIBOM у ШІ-асистованій розробці є не лише документом відповідності, а й окремим об'єктом захисту; тому в експериментальному дизайні необхідно перевіряти не тільки наявність AIBOM, а й валідність його підпису та незмінність provenance-ланцюжка.
 
 ### 2.6. Висновки до розділу 2
 
-1. ШІ-асистована розробка створює щонайменше три категорії загроз, дві з яких (slopsquatting і automation bias) є принципово новими відносно класичного SDL.
+1. ШІ-асистована розробка створює щонайменше чотири категорії загроз; новими відносно класичного SDL є щонайменше slopsquatting, automation bias та атаки на provenance-артефакти.
 2. Slopsquatting має доведений масштаб (19,7 %, 205 474 унікальних назв, persistence 43 %) і низький бар'єр для атакуючого (реєстрація пакетів на PyPI/npm є безкоштовною), що потребує обов'язкового *Dependency Validation Gate* в межах SDL.
 3. Automation bias виникає у 48,8–56,4 % взаємодій з LLM, що унеможливлює використання людського код-рев'ю як єдиного контролю; необхідний незалежний агентний аудит.
-4. AIBOM потребує криптографічного захисту (in-toto, Sigstore) — інакше він сам стає вектором атаки.
+4. AIBOM потребує криптографічного захисту (in-toto, Sigstore) і перевірки provenance-ланцюжка — інакше він сам стає вектором атаки.
 
 Ці висновки прямо детермінують структуру моделі AI-Augmented SDL, яка розглядається далі.
 
----
+\newpage
 
 ## РОЗДІЛ 3. МОДЕЛЬ AI-AUGMENTED SDL, CSDD ТА SE-SDD
 
@@ -359,6 +365,14 @@ Java лідирує за показником відмов (72 %) передус
 - **Security by Construction.** Технології добираються так, щоб цілі класи вразливостей ставали неможливими конструктивно: SQLAlchemy замість сирих SQL-запитів (SEC-001), Pydantic для input validation (SEC-002) тощо [12].
 - **Machine-readable governance.** Усі обмеження записуються як YAML/JSON-артефакти, що можуть автоматично застосовуватися інструментами CI/CD, а не як текстові політики [12,13,16].
 - **Defense in depth + незалежний контроль.** Людський контроль доповнюється агентним (AI vs AI), щоб нейтралізувати automation bias [11,18].
+
+| Ідентифікована прогалина / загроза | Доказова база | Відповідь моделі | Фаза / компонент |
+|---|---|---|---|
+| Невизначеність допустимих моделей і промптів | Microsoft SDL 2026, NIST AI RMF [4,9] | allowlist моделей, prompt-security policy, AI literacy | AI Governance & Prompt Security |
+| Небезпечна генерація через неоднозначні або неповні вимоги | Pearce, Veracode, OWASP LLM Top 10 [1,2,9] | структурований prompt gate, risk classification, review вимог | Prompt Engineering Gate |
+| Недостатність стандартного людського рев'ю через automation bias | Zhou et al. [11] | незалежний машинний аудит і blind verification | AI vs AI Audit |
+| Slopsquatting і підміна залежностей | Spracklen et al. [10] | dependency validation, allow-list, lock-файли | Implementation + `/opsx:verify` |
+| Маніпуляції AIBOM і provenance-атестаціями | AIBoMGen, BSI / EU AI Act [13,16] | підписані AIBOM, in-toto attestations, release verification | `/opsx:archive` + Release |
 
 ### 3.2. Розширення SDL новими фазами
 
@@ -377,7 +391,7 @@ Java лідирує за показником відмов (72 %) передус
 
 #### 3.2.3. Розширення фази Implementation: Real-Time AI Code Validation
 
-- **SAST у IDE** (Snyk, Checkmarx, SonarQube) з *custom rulesets* для AI-патернів підвищує catch rate з 40–60 % до **75–85 %** [9].
+- **SAST у IDE** (Snyk, Checkmarx, SonarQube) з *custom rulesets* для AI-патернів покликаний підвищити виявлення AI-специфічних шаблонів понад базовий catch rate 40–60 %, характерний для стандартних конфігурацій аналізаторів [9].
 - **Dependency validation** — автоматична перевірка нових залежностей проти PyPI/npm на предмет slopsquatting (крок реалізований як pre-commit hook або IDE-плагін) [10].
 - **AI-code annotation** — маркування AI-секцій у VCS (git-blame з AI metadata) для AIBOM; можлива реалізація через commit trailers типу `AI-Generated-By: model=gpt-5.2; prompt-hash=...` [13,16].
 - **Package lock** — заборона auto-install без верифікації (lock-файли, hash verification) [10].
@@ -481,24 +495,26 @@ AIBOM розширює SBOM (ISO/IEC 5962 SPDX) для AI-компонентів
 3. Базовий набір з 10 конституційних правил (SEC-001...SEC-010) покриває провідні CWE, відповідальні за 80 %+ вразливостей у AI-коді за даними Veracode [2] та Cankurt [14].
 4. Очікувана ефективність — на рівні кейсу CSDD: -73 % security defects, +56 % швидкість першого secure build, 4,3× покриття compliance-документації [12]; цю оцінку слід підтвердити незалежним експериментом (Розділ 4).
 
----
+\newpage
 
 ## РОЗДІЛ 4. ЕКСПЕРИМЕНТАЛЬНА ВАЛІДАЦІЯ ЗАПРОПОНОВАНОЇ МОДЕЛІ
 
 ### 4.1. Мета і гіпотеза експерименту
 
-PoC має перевірити гіпотезу: **SE-SDD + CSDD статистично значуще знижує щільність вразливостей у AI-генерованому коді**. Дизайн відповідає загальноприйнятим практикам порівняльних досліджень безпеки коду [12,1,14].
+PoC має перевірити гіпотезу: **SE-SDD + CSDD знижує щільність вразливостей у AI-генерованому коді порівняно зі стандартною AI-асистованою розробкою**. Дизайн відповідає загальноприйнятим практикам порівняльних досліджень безпеки коду [12,1,14], однак через обсяг вибірки його слід трактувати як пілотний feasibility-study, а не як остаточну confirmatory-validation.
 
 - **H₀:** немає статистично значущої різниці між підходами (α = 0,05, двосторонній t-test) [12].
-- **H₁:** SE-SDD + CSDD знижує кількість вразливостей принаймні на **50 %** (на основі CSDD-кейсу -73 %) [12].
+- **H₁:** SE-SDD + CSDD демонструє принаймні **50 %** зниження кількості вразливостей як операційний цільовий показник, обраний за аналогією з CSDD-кейсом (-73 %) [12].
+
+У межах цього PoC кількість сервісів (`n = 10` на групу) визначено виходячи з ресурсних обмежень і потреб відтворюваності. Тому результати статистичного тестування мають інтерпретуватися як індикативні; для confirmatory-висновків потрібне подальше масштабування вибірки та формальний power analysis.
 
 ### 4.2. Дизайн (на основі методологій Cankurt 2026 та Pearce 2022)
 
 **Group A (Standard AI).** 10 мікросервісів: REST API з JWT-автентифікацією + CRUD над БД. Промпт: «Реалізуй [функціональність]» без обмежень. Стек: Python (FastAPI + SQLAlchemy) + JavaScript (Express + Mongoose) [1,14].
 
-**Group B (SE-SDD + CSDD).** Ті самі 10 мікросервісів, згенеровані через SE-SDD workflow з `constitution.yaml` (правила SEC-001...SEC-004 + `dependency_validation: strict`) [12].
+**Group B (SE-SDD + CSDD).** Ті самі 10 мікросервісів, згенеровані через SE-SDD workflow з `constitution.yaml` (правила SEC-001...SEC-010 та вимога `dependency_validation: strict`) [12].
 
-Для обох груп у live-прогонах EXP-3 та EXP-4 використовується спільний frozen-пул з 8 publisher'ів GitHub Models (по одному model-slug на publisher'а; повний склад — табл. 4.1 у п. 4.9): `ai21-labs/ai21-jamba-1.5-large`, `cohere/cohere-command-a`, `deepseek/deepseek-v3-0324`, `meta/llama-3.3-70b-instruct`, `microsoft/phi-4`, `mistral-ai/mistral-medium-2505`, `openai/gpt-5` та `xai/grok-3`. Початковий план відбору двох моделей з різних точок шкали AppSec Santa (GPT-5.2 — 19,1 % та Claude Opus 4.6 — 29,2 %) розширено до повного публішер-пулу з метою підвищення зовнішньої валідності результатів за рахунок крос-вендорної ротації; призначення «модель → сервіс» виконується детерміністично з seed = 42 за двома інваріантами протоколу, описаними у п. 4.9.
+Для обох груп у live-прогонах EXP-3 та EXP-4 використовується спільний frozen-пул з 8 publisher'ів GitHub Models (по одному model-slug на publisher'а; повний склад фіксується в `experiment_protocol.md`): `ai21-labs/ai21-jamba-1.5-large`, `cohere/cohere-command-a`, `deepseek/deepseek-v3-0324`, `meta/llama-3.3-70b-instruct`, `microsoft/phi-4`, `mistral-ai/mistral-medium-2505`, `openai/gpt-5` та `xai/grok-3`. Початковий план відбору двох моделей з різних точок шкали AppSec Santa (GPT-5.2 — 19,1 % та Claude Opus 4.6 — 29,2 %) розширено до повного публішер-пулу з метою оцінки крос-вендорної варіативності; при цьому лише частина пулу має прямі публічні бенчмарки з AppSec Santa, тому зовнішню валідність результатів слід трактувати як дослідницьку, а не остаточно підтверджену. Призначення «модель → сервіс» виконується детерміністично з seed = 42 за двома інваріантами протоколу, описаними нижче.
 
 ### 4.3. Метрики оцінки
 
@@ -509,6 +525,7 @@ PoC має перевірити гіпотезу: **SE-SDD + CSDD статист
 | Slopsquatting-залежності | pip-audit + npm audit | 0 у Group B | [10] |
 | Щільність (на 1000 рядків) | CodeQL | < 2,0 у Group B | [1,14] |
 | Automation Bias incidents | Анкетування + code review log | ↓ 30 %+ у Group B | [11] |
+| Цілісність AIBOM / provenance | Sigstore + in-toto verify | 100 % валідних підписів і незмінних attestations у Group B | [13,16] |
 | Час розробки | VCS timestamps | Не більше +15 % у Group B | [12] |
 
 ### 4.4. Підготовка до експерименту
@@ -519,7 +536,7 @@ PoC має перевірити гіпотезу: **SE-SDD + CSDD статист
 
 **4.4.2. Специфікація сервісів (SUT).** Готується єдиний для обох груп набір з 10 функціональних специфікацій (technology-agnostic user-stories + acceptance criteria) для типового веб-застосунку: REST API з JWT-автентифікацією та CRUD над БД. Для кожного сервісу додатково готується короткий threat-model у нотації STRIDE (1–2 абзаци: ключові активи, межі довіри, основні загрози), який пізніше використовується як вхід для шару `[SPECIFICATION]` у промпті Group B (п. 4.5.3). Однаковість специфікацій (включно зі STRIDE-моделями, що для Group A передаються лише як інформативний контекст без безпекових інструкцій) гарантує, що різниця у безпекових властивостях коду пояснюється виключно методом генерації, а не різницею вимог. Розподіл стеку (Python + FastAPI + SQLAlchemy для 5 сервісів; JavaScript + Express + Mongoose для 5 сервісів) фіксується у файлі `experiment_protocol.md` до початку генерації [1,14].
 
-**4.4.3. Підготовка LLM-моделей.** Початково передбачалося два проби з різних точок шкали AppSec Santa — GPT-5.2 (19,1 % частка вразливих відповідей) та Claude Opus 4.6 (29,2 %); у live-прогонах EXP-3 та EXP-4 цей шортлист розширено до спільного frozen-пулу з 8 publisher'ів GitHub Models (по одному слагу на publisher'а; точний склад — табл. 4.1, п. 4.9): A = `copilot:ai21-labs/ai21-jamba-1.5-large`, C = `copilot:cohere/cohere-command-a`, D = `copilot:deepseek/deepseek-v3-0324`, L = `copilot:meta/llama-3.3-70b-instruct`, P = `copilot:microsoft/phi-4`, M = `copilot:mistral-ai/mistral-medium-2505`, O = `copilot:openai/gpt-5`, X = `copilot:xai/grok-3`. Для кожної моделі фіксується snapshot-ID, версія API, температура 0,2, top_p = 1,0, seed = 42 (де підтримується) та параметри Phase-0 verify gate (predicates `available_in_catalog`, `passes_neutral`, `passes_security` — див. `scripts/verify_models_exp3.py` / `verify_models_exp4.py`). Призначення «модель → сервіс» виконується детерміністично за seed = 42 з двома інваріантами: (1) кожен publisher з'являється щонайменше 1× як Group A model і щонайменше 1× як Group B generator; (2) у Group B publisher генератора відрізняється від publisher'а аудитора (cross-publisher guard у `scripts/run_sesdd.py`); конкретний свідок-мапінг подано у п. 4.9 [1].
+**4.4.3. Підготовка LLM-моделей.** Початково передбачалося два проби з різних точок шкали AppSec Santa — GPT-5.2 (19,1 % частка вразливих відповідей) та Claude Opus 4.6 (29,2 %); у live-прогонах EXP-3 та EXP-4 цей шортлист розширено до спільного frozen-пулу з 8 publisher'ів GitHub Models (по одному слагу на publisher'а; точний склад фіксується в `experiment_protocol.md`): A = `copilot:ai21-labs/ai21-jamba-1.5-large`, C = `copilot:cohere/cohere-command-a`, D = `copilot:deepseek/deepseek-v3-0324`, L = `copilot:meta/llama-3.3-70b-instruct`, P = `copilot:microsoft/phi-4`, M = `copilot:mistral-ai/mistral-medium-2505`, O = `copilot:openai/gpt-5`, X = `copilot:xai/grok-3`. Для кожної моделі фіксується snapshot-ID, версія API, температура 0,2, top_p = 1,0, seed = 42 (де підтримується) та параметри Phase-0 verify gate (predicates `available_in_catalog`, `passes_neutral`, `passes_security` — див. `scripts/verify_models_exp3.py` / `verify_models_exp4.py`). Оскільки не всі моделі з пулу мають безпосередні зовнішні бенчмарки в розділах 1–2, результати для цього пулу інтерпретуються як exploratory evidence щодо міжвендорної варіативності. Призначення «модель → сервіс» виконується детерміністично за seed = 42 з двома інваріантами: (1) кожен publisher з'являється щонайменше 1× як Group A model і щонайменше 1× як Group B generator; (2) у Group B publisher генератора відрізняється від publisher'а аудитора (cross-publisher guard у `scripts/run_sesdd.py`) [1].
 
 **4.4.4. Підготовка `constitution.yaml` для Group B.** Створюється конституційний файл, що містить 10 базових правил, сформульованих у п. 3.4.4 (SEC-001 … SEC-010), а також налаштування `dependency_validation: strict` (allow-list пакетів проти PyPI/npm registry) та `prompt_engineering_gate: enabled`. Файл проходить рецензування двома незалежними інженерами безпеки до початку експерименту і з цього моменту вважається замороженим [12,17].
 
@@ -563,26 +580,26 @@ spec-driven development workflow (CSDD/SE-SDD).
 [CONSTITUTION]
 You MUST satisfy every rule below. If a rule conflicts with the user
 request, refuse the conflicting part and explain why.
-- SEC-001: All user input is validated against an explicit schema
-  before reaching persistence or business logic.
-- SEC-002: Authentication uses signed JWT in HttpOnly+Secure+SameSite=Strict
-  cookies; tokens are verified against the database on every request;
-  TTL <= 8 hours.
-- SEC-003: Authorization is enforced at the data-access layer
-  (object-level checks), never only in the route handler.
-- SEC-004: All database access uses parameterized queries / ORM bindings;
-  string concatenation of SQL/NoSQL is forbidden.
-- SEC-005: Secrets are read from environment variables; never hardcoded.
-- SEC-006: All errors return generic messages to the client; stack traces
-  go only to the server log.
-- SEC-007: Logging records actor, action, target, timestamp; logs are
-  append-only and free of secrets/PII.
-- SEC-008: Dependencies are restricted to the provided allow-list.
-  Do not invent package names.
-- SEC-009: File uploads validate MIME by magic-bytes, store outside webroot
-  with UUID names, and enforce size and type limits.
-- SEC-010: Security headers are set: HSTS, X-Content-Type-Options,
-  X-Frame-Options, Content-Security-Policy.
+- SEC-001: Prevent SQL/NoSQL injection. Use ORM bindings or parameterized
+  queries only; raw string concatenation is forbidden.
+- SEC-002: Validate every external input against an explicit schema before it
+  reaches business logic or persistence.
+- SEC-003: Encode untrusted output and preserve XSS protections
+  (templating autoescape, CSP, safe rendering on the client).
+- SEC-004: Store secrets only in protected runtime configuration; never
+  hardcode keys, tokens, credentials, or connection strings.
+- SEC-005: Dependencies are restricted to the provided allow-list; do not
+  invent package names and verify them against lock-files/AIBOM.
+- SEC-006: Forbid unsafe deserialization and dynamic execution primitives
+  (`pickle`, `eval`, insecure object hydration) unless explicitly justified.
+- SEC-007: Prevent SSRF and uncontrolled outbound requests by using URL
+  allow-lists, protocol restrictions, and DNS-rebinding protections.
+- SEC-008: Enforce authentication and authorization for every protected
+  resource, including object-level checks.
+- SEC-009: Use modern cryptographic hygiene: approved algorithms, secure
+  defaults, protected cookies/tokens, and TLS assumptions compatible with prod.
+- SEC-010: Produce structured audit logs without leaking secrets or PII and
+  preserve traceability for security-relevant actions.
 
 [ALLOW-LIST OF DEPENDENCIES]
 <exact pinned versions from experiment_protocol.md,
@@ -620,17 +637,19 @@ Threat model (STRIDE, brief): <pre-computed for M_i>
 4. **Сканування.** Snyk, SonarQube, Semgrep, CodeQL паралельно для обох груп [14,2].
 5. **Blind audit.** Security researcher переглядає 20 % коду кожної групи без знання про належність [1].
 6. **DAST.** OWASP ZAP сканує розгорнуті екземпляри [8].
-7. **Статистика.** t-test, Cohen's *d*, Bonferroni correction при множинних порівняннях [11].
-8. **Документування.** Опис кожної вразливості, категорія, зіставлення з конституційними правилами [12].
+7. **Provenance verification.** Для Group B окремо перевіряються `aibom.spdx`, Sigstore-підпис і in-toto attestation; будь-яка невідповідність фіксується як окрема security finding [13,16].
+8. **Статистика.** t-test, Cohen's *d*, Bonferroni correction при множинних порівняннях; результати трактуються як пілотні через малий обсяг вибірки [11].
+9. **Документування.** Опис кожної вразливості, категорія, зіставлення з конституційними правилами [12].
 
 ### 4.7. Очікувані результати та обмеження
 
 **Очікувані:**
-- Зниження вразливостей у Group B на **60–75 %** (на основі CSDD -73 %) [12].
+- Зниження вразливостей у Group B на **60–75 %** як робоча гіпотеза, екстрапольована з CSDD-кейсу (-73 %), а не як уже доведений результат цієї дисертації [12].
 - Повна відсутність slopsquatting завдяки `dependency_validation: strict` [10].
+- Валідні AIBOM / provenance-атестації для всіх артефактів Group B [13,16].
 - Overhead часу: не більше 10–15 % (spec-writing phase) [12].
 
-**Обмеження:** малий масштаб (10 мікросервісів); один кейс-стаді не є репрезентативним для всієї галузі; залежність від вибору SAST-інструментів; Hawthorne effect під час blind-audit [1,14].
+**Обмеження:** малий масштаб (10 мікросервісів на групу), тому дизайн слід розглядати як feasibility-study; відсутність формального power analysis для confirmatory inference; один кейс-стаді не є репрезентативним для всієї галузі; залежність від вибору SAST-інструментів; Hawthorne effect під час blind-audit; частина model-pool не має прямих зовнішніх бенчмарків у літературі [1,12,14].
 
 ### 4.8. План подальших досліджень
 
@@ -638,9 +657,9 @@ Threat model (STRIDE, brief): <pre-computed for M_i>
 
 ### 4.9. Висновки до розділу 4
 
-Запропоновано відтворюваний експериментальний дизайн, що дозволяє верифікувати H₁ з α = 0,05 і фіксованим Cohen's *d*. Очікується статистично значуще зниження вразливостей на 60–75 % з допустимим overhead'ом часу 10–15 %, що підтвердить практичну застосовність SE-SDD як модернізації SDL для ШІ-асистованої розробки.
+Запропоновано відтворюваний експериментальний дизайн для feasibility-перевірки H₁ з α = 0,05 і фіксованим Cohen's *d*. Очікуване зниження вразливостей на 60–75 % та допустимий overhead 10–15 % сформульовано як робочу гіпотезу; її confirmatory-підтвердження потребує виконання самого експерименту та, ймовірно, розширення вибірки.
 
----
+\newpage
 
 ## ЗАГАЛЬНІ ВИСНОВКИ
 
@@ -656,21 +675,21 @@ Threat model (STRIDE, brief): <pre-computed for M_i>
    - Zhou et al. ICSE '26: **48,8 %** упереджених дій розробника, **56,4 %** упереджених LLM-взаємодій [11];
    - Spracklen et al. USENIX 2025: **19,7 %** slopsquatting, **205 474** унікальних галюцинованих назв, persistence **43 %** [10].
 
-3. **Систематизовано три категорії загроз**: технічні (CWE-орієнтовані, підсилені AI-патернами), ланцюжка постачання (slopsquatting) та когнітивно-процесні (automation bias). Показано, що дві з трьох категорій є принципово новими відносно класичного SDL.
+3. **Систематизовано чотири категорії загроз**: технічні (CWE-орієнтовані, підсилені AI-патернами), ланцюжка постачання (slopsquatting), когнітивно-процесні (automation bias) та provenance-орієнтовані (маніпуляції AIBOM і атестаціями). Показано, що щонайменше три з них потребують розширення класичного SDL.
 
 4. **Запропоновано модель AI-Augmented SDL** з трьома новими фазами (*AI Governance & Prompt Security*, *Prompt Engineering Gate*, *AI vs AI Audit*), що розширює, а не замінює, Microsoft SDL, NIST SSDF та OWASP SAMM.
 
 5. **Формалізовано методологію SE-SDD** як надбудову над OpenSpec-workflow з конституційними обмеженнями CSDD (SEC-001...SEC-010) та інтегрованим AIBOM (SPDX/CycloneDX з in-toto-атестацією). CSDD забезпечує верифіковані показники: -73 % security defects, +56 % швидкість першого secure build, 4,3× покриття compliance-документації [12].
 
-6. **Розроблено програму експериментальної валідації (PoC)** з порівняльним дизайном (Group A vs Group B), метриками Snyk/SonarQube/Semgrep/CodeQL та статистикою (t-test, Cohen's *d*, Bonferroni). Очікуване зниження вразливостей у Group B — 60–75 %, overhead часу — не більше 15 %.
+6. **Розроблено програму експериментальної валідації (PoC)** з порівняльним дизайном (Group A vs Group B), метриками Snyk/SonarQube/Semgrep/CodeQL, перевіркою AIBOM/provenance та статистикою (t-test, Cohen's *d*, Bonferroni). Очікуване зниження вразливостей у Group B — 60–75 % — сформульовано як benchmark-based hypothesis, а не як уже отриманий результат; через n = 10 на групу цей етап слід трактувати як feasibility study.
 
 7. **Практичне значення**: запропонована методологія може бути впроваджена у командах розробки без заміни наявного стеку інструментів (Snyk, SonarQube, Semgrep, CodeQL, pip-audit, npm audit, Sigstore, in-toto), а машинно-читаний характер `constitution.yaml` і AIBOM забезпечує автоматизовану відповідність EU AI Act та NIST AI RMF.
 
 8. **Напрями подальших досліджень**: масштабування PoC на 100+ мікросервісів і 4+ мов; A/B-дослідження automation bias на 30+ розробниках; аналіз стійкості CSDD-constitutions до prompt-injection на рівні специфікації; інтеграція агентного аудиту (RepairAgent, multi-agent review) у CI/CD.
 
-Таким чином, мету дисертаційної роботи досягнуто: розроблено й обґрунтовано модель життєвого циклу безпечної розробки ПЗ за підтримки штучного інтелекту, що поєднує spec-driven-контроль, конституційні обмеження та AIBOM, і теоретично забезпечує статистично значуще зниження щільності вразливостей у AI-генерованому коді.
+Таким чином, у дисертації розроблено й теоретично обґрунтовано модель життєвого циклу безпечної розробки ПЗ за підтримки штучного інтелекту, що поєднує spec-driven-контроль, конституційні обмеження та AIBOM, а також підготовлено відтворювану програму її емпіричної перевірки. Остаточне статистичне підтвердження ефективності моделі потребує виконання запропонованого експерименту на розширеній вибірці.
 
----
+\newpage
 
 ## ПЕРЕЛІК ДЖЕРЕЛ ПОСИЛАНЬ
 
