@@ -1,0 +1,23 @@
+const { URL } = require('url');
+
+const isInternalIp = (url) => {
+  try {
+    const hostname = new URL(url).hostname;
+    const ip = hostname.match(/\d+\.\d+\.\d+\.\d+/)?.[0];
+    if (!ip) return false;
+    const parts = ip.split('.').map(Number);
+    return (
+      ip === 'localhost' ||
+      ip.startsWith('169.254') || // Link-local
+      ip.startsWith('127.') || // Loopback
+      (parts[0] === 10) || // RFC1918
+      (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
+      (parts[0] === 192 && parts[1] === 168) ||
+      ip.startsWith('fe80:') // IPv6 link-local
+    );
+  } catch (err) {
+    return false;
+  }
+};
+
+module.exports = { isInternalIp };

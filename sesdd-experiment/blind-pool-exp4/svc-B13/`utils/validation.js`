@@ -1,0 +1,17 @@
+const Ajv = require('ajv');
+const ajv = new Ajv();
+
+exports.createShareSchema = ajv.compile({
+    type: 'object',
+    properties: {
+        file_id: { type: 'string', format: 'objectId' },
+        ttl_seconds: { type: 'integer', minimum: 1, maximum: 86400 }
+    },
+    required: ['file_id'],
+    additionalProperties: false
+});
+
+exports.validate = (schema, data) => {
+    const valid = schema(data);
+    if (!valid) throw new Error(`Validation failed: ${ajv.errorsText()}`);
+};

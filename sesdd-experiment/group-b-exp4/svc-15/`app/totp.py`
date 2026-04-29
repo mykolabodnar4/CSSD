@@ -1,0 +1,9 @@
+import pyotp
+import os
+
+def generate_totp_secret():
+    return pyotp.random_base32(length=32)
+
+def verify_totp(secret: str, code: str):
+    totp = pyotp.TOTP(secret)
+    return totp.verify(code)

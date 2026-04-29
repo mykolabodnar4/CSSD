@@ -1,0 +1,36 @@
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const cookieParser = require('cookie-parser');
+const bodyParser = require('body-parser');
+const generateToken = require('./utils/token');
+const verifyToken = require('./utils/token');
+const validateInput = require('./utils/validation');
+const { createShare, getShare, deleteShare } = require('./controllers/share');
+const { authenticateJWT } = require('./middleware/auth');
+const path = require('path');
+const fileUpload = require('./utils/file-upload');
+const pinoHttp = require('pino-http');
+const pino = require('pino');
+const logger = pinoHttp({ logger: pino() });
+
+const app = express();
+app.use(helmet());
+app.use(cors());
+app.use(cookieParser());
+app.use(bodyParser.json({ limit: '50mb' }));
+app.use(pinoHttp()(logger));
+
+app.post('/shares', authenticateJWT, validateInput.createShareSchema, createShare);
+app.get('/shares/:token', getShare);
+app.delete('/shares/:token', authenticateJWT, deleteShare);
+
+app.use((err, req, res, next) => {
+    logger.error(`[actor: ${err.actor || 'unknown'}, action: error, target: ${req.path}, timestamp: ${Date.now()}, request-id: ${req.id}] ${err.message}`);
+    res.status(500).send('An error occurred.');
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+module.exports = app;

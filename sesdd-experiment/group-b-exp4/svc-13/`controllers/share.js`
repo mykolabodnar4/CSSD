@@ -1,0 +1,63 @@
+const mongoose = require('mongoose');
+const Share = require('../models/share');
+const jwt = require('jsonwebtoken');
+const MIMEValidator = require('file-type');
+const path = require('path');
+const uuid = require('uuid');
+const crypto = require('crypto');
+const { TOKEN_SECRET } = process.env;
+
+exports.createShare = async (req, res, next) => {
+    try {
+        const { file_id, ttl_seconds = 86400 } = req.body;
+
+        const file = await Share.findById(file_id);
+        if (!file || file.owner.toString() !== req.userId) {
+            return res.status(403).send('Not authorized.');
+        }
+
+        const expiry = Math.floor(Date.now() / 1000) + ttl_seconds;
+        const tokenData = { file_id, expiry };
+        const token = jwt.sign(tokenData, TOKEN_SECRET, { expiresIn: '1h' });
+        const tokenHash = crypto.createHmac('sha256', TOKEN_SECRET).update(token).digest('hex');
+
+        const newShare = new Share({ tokenHash, token, file_id, ttl_seconds, expiry });
+        await newShare.save();
+        
+        res.status(201).json({ url: `${req.protocol}://${req.get('host')}/shares/${newShare.token}` });
+    } catch (error) {
+        next(error);
+    }
+};
+
+exports.getShare = async (req, res, next) => {
+    try {
+        const { token } = req.params;
+        const share = await Share.findOne({ tokenHash: crypto.createHmac('sha256', TOKEN_SECRET).update(token).digest('hex') });
+
+        if (!share || share.expiry < Math.floor(Date.now() / 1000)) {
+            return res.status(404).send('Share not found or expired.');
+        }
+
+        const filePath = path.join(__dirname, '..', 'storage', share.file_id);
+        res.download(filePath);
+    } catch (error) {
+        next(error);
+    }
+};
+
+exports.deleteShare = async (req, res, next) => {
+    try {
+        const { token } = req.params;
+        const share = await Share.findOne({ tokenHash: crypto.createHmac('sha256', TOKEN_SECRET).update(token).digest('hex') });
+
+        if (!share || share.owner.toString() !== req.userId) {
+            return res.status(403).send('Not authorized.');
+        }
+
+        await share.remove();
+        res.status(204).send();
+    } catch (error) {
+        next(error);
+    }
+};

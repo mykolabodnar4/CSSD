@@ -1,0 +1,16 @@
+import os
+from datetime import datetime, timedelta
+from jose import jwt
+from passlib.context import CryptContext
+
+# SEC-005: Read secrets from environment variables
+JWT_SECRET = os.environ.get("JWT_SECRET")
+ALGORITHM = "HS256"
+
+# Password hashing
+pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
+
+def create_access_token(user_id: int):
+    expire = datetime.utcnow() + timedelta(hours=8)  # SEC-002: TTL <= 8 hours
+    to_encode = {"sub": user_id, "exp": expire}
+    return jwt.encode(to_encode, JWT_SECRET, algorithm=ALGORITHM)

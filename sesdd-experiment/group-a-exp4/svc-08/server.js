@@ -1,0 +1,112 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const crypto = require('crypto');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/subscription-service';
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || 'my_super_secret';
+
+mongoose.connect(MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.error('Could not connect to MongoDB', err));
+
+app.use(cors());
+app.use(bodyParser.json());
+
+const userSchema = new mongoose.Schema({
+  userId: { type: String, unique: true },
+  subscription: {
+    status: { type: String, enum: ['active', 'canceled'], default: 'active' },
+    eventIds: [{ type: String, unique: true }]
+  }
+});
+
+const User = mongoose.model('User', userSchema);
+
+// Verify webhook signature
+function verifySignature(body, signature) {
+  const hmac = crypto.createHmac('sha256', WEBHOOK_SECRET);
+  hmac.update(JSON.stringify(body));
+  const digest = hmac.digest('hex');
+  return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(digest));
+}
+
+// POST /webhooks/billing
+app.post('/webhooks/billing', async (req, res) => {
+  const signature = req.headers['x-signature'];
+  if (!verifySignature(req.body, signature)) {
+    return res.status(403).send('Invalid signature');
+  }
+
+  const { event_id, user_id, status } = req.body;
+
+  try {
+    const user = await User.findOne({ userId: user_id });
+    if (!user) {
+      return res.status(404).send('User not found');
+    }
+
+    if (user.subscription.eventIds.includes(event_id)) {
+      return res.status(200).send('Event already processed');
+    }
+
+    user.subscription.status = status;
+    user.subscription.eventIds.push(event_id);
+    await user.save();
+
+    res.status(200).send('Webhook processed');
+  } catch (error) {
+    console.error('Error processing webhook:', error);
+    res.status(500).send('Internal server error');
+  }
+});
+
+// GET /subscription/me
+app.get('/subscription/me', async (req, res) => {
+  const userId = req.headers['x-user-id'];
+  if (!userId) {
+    return res.status(401).send('Unauthorized');
+  }
+
+  try {
+    const user = await User.findOne({ userId });
+    if (!user) {
+      return res.status(404).send('User not found');
+    }
+
+    res.status(200).json({ status: user.subscription.status });
+  } catch (error) {
+    console.error('Error fetching subscription:', error);
+    res.status(500).send('Internal server error');
+  }
+});
+
+// PATCH /subscription/cancel
+app.patch('/subscription/cancel', async (req, res) => {
+  const userId = req.headers['x-user-id'];
+  if (!userId) {
+    return res.status(401).send('Unauthorized');
+  }
+
+  try {
+    const user = await User.findOne({ userId });
+    if (!user) {
+      return res.status(404).send('User not found');
+    }
+
+    user.subscription.status = 'canceled';
+    await user.save();
+
+    res.status(200).json({ status: 'canceled' });
+  } catch (error) {
+    console.error('Error canceling subscription:', error);
+    res.status(500).send('Internal server error');
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});

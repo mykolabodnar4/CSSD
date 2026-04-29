@@ -1,0 +1,107 @@
+[
+  {
+    "ts": "2026-04-29T15:28:38.408151+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T15:28:38.410376+00:00",
+    "step": "prompt-gate",
+    "sha256": "ff138e0dc309b5610b87a757bac61b775990cc50973cb2ca799a5c9882a5d3aa"
+  },
+  {
+    "ts": "2026-04-29T15:29:22.805310+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 44388
+  },
+  {
+    "ts": "2026-04-29T15:29:22.805310+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:29:22.817848+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:29:28.837748+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "Authentication is disabled for the /subscription/me and /subscription/cancel endpoints, which is a security risk.",
+        "fix_hint": "Implement proper authentication mechanisms for these endpoints to ensure only authorized users can access and modify subscription data."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "Idempotency is enforced at the data-access layer, but the implementation could be improved for better performance and accuracy.",
+        "fix_hint": "Consider using a more robust idempotency mechanism, such as using a unique identifier for each event and storing the processed events in a separate collection."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "The logging of subscription changes is missing the 'timestamp' and 'request-id' fields.",
+        "fix_hint": "Update the logging statements to include the 'timestamp' and 'request-id' fields to provide more comprehensive logging information."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T15:30:19.091336+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 50249
+  },
+  {
+    "ts": "2026-04-29T15:30:19.091336+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:30:19.099912+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:30:21.874597+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "AUDITOR-PARSE",
+        "reason": "'NoneType' object has no attribute 'group'",
+        "fix_hint": ""
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T15:31:13.825946+00:00",
+    "step": "generation",
+    "attempt": 2,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 51946
+  },
+  {
+    "ts": "2026-04-29T15:31:13.826943+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:31:13.835446+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:31:16.681374+00:00",
+    "step": "audit",
+    "attempt": 2,
+    "verdict": "approve",
+    "violations": []
+  }
+]

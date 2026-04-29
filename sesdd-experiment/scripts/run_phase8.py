@@ -69,8 +69,17 @@ def main():
 
     # Build full per-service density vectors with zeros for services that
     # were generated but had no findings.  Bandit only sees Python content,
-    # so we restrict to the Python-stack services svc-01..svc-05 per protocol.
-    PY_STACK = {f"svc-0{i}" for i in range(1, 6)}
+    # so we restrict to the Python-stack services. The Python sub-stack is
+    # determined dynamically: any service that produced at least one
+    # bandit/pip-audit finding in either group is treated as Python-stack
+    # (zeros are then inferred for Python services that scanned clean).
+    # As a backstop, M01-M05 / M11-M12 / M15-M19 / M26 / M30 are Python in
+    # specs/M*.md (per protocol §2 + EXP-4 spec set).
+    PY_STACK_BASE = {f"svc-{i:02d}" for i in (1, 2, 3, 4, 5,
+                                              11, 12, 15, 16, 17, 18, 19,
+                                              26, 30)}
+    PY_STACK_DYNAMIC = {svc for (svc, _grp) in counts.keys()}
+    PY_STACK = PY_STACK_BASE | PY_STACK_DYNAMIC
     a_vec, b_vec = [], []
     a_detail, b_detail = [], []
     for svc in sorted(a_set & PY_STACK):

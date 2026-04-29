@@ -1,0 +1,82 @@
+[
+  {
+    "ts": "2026-04-29T15:09:16.651701+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T15:09:16.655679+00:00",
+    "step": "prompt-gate",
+    "sha256": "9ee04045b53c2bc9db0ea9a7ebf66d37b66a1d7e0e7a2a8b7f7cb14c6af897f2"
+  },
+  {
+    "ts": "2026-04-29T15:10:25.224624+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 68562
+  },
+  {
+    "ts": "2026-04-29T15:10:25.224624+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:10:25.238449+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:10:33.922334+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "The code does not explicitly set the HttpOnly, Secure, and SameSite=Strict flags for the JWT cookie.",
+        "fix_hint": "Use the `Set-Cookie` header with the `HttpOnly`, `Secure`, and `SameSite=Strict` flags when setting the JWT cookie."
+      },
+      {
+        "rule": "SEC-006",
+        "reason": "The code does not log stack traces server-side for all error cases.",
+        "fix_hint": "Use a logging mechanism to log stack traces server-side for all error cases, not just specific ones."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "The code does not log security-relevant actions with all required fields (actor, action, target, timestamp, and request-id).",
+        "fix_hint": "Use a logging mechanism to log security-relevant actions with all required fields."
+      },
+      {
+        "rule": "SEC-012",
+        "reason": "The code uses the `aesgcm.decrypt` method without proper error handling, which could lead to potential security issues.",
+        "fix_hint": "Use proper error handling when decrypting data using the `aesgcm.decrypt` method."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T15:12:08.287961+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 94358
+  },
+  {
+    "ts": "2026-04-29T15:12:08.290042+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:12:08.301619+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:12:11.391117+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

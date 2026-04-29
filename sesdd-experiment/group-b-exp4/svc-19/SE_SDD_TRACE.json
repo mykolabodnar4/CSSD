@@ -1,0 +1,37 @@
+[
+  {
+    "ts": "2026-04-29T15:23:47.606145+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T15:23:47.610127+00:00",
+    "step": "prompt-gate",
+    "sha256": "132f8c0fface52efcef81e999b5406adc7a0eceb066e4ddb0bf7622cb1c79a30"
+  },
+  {
+    "ts": "2026-04-29T15:23:51.483608+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+    "latency_ms": 3866
+  },
+  {
+    "ts": "2026-04-29T15:23:51.483608+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:23:51.493116+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:23:56.116146+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "approve",
+    "violations": []
+  }
+]

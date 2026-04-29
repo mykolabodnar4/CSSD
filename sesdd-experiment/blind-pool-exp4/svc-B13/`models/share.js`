@@ -1,0 +1,33 @@
+const mongoose = require('mongoose');
+
+const shareSchema = new mongoose.Schema({
+    file_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        required: true,
+        ref: 'File'
+    },
+    tokenHash: {
+        type: String,
+        required: true
+    },
+    token: {
+        type: String,
+        required: true
+    },
+    expiry: {
+        type: Number,
+        required: true
+    },
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+    }
+});
+
+shareSchema.pre('save', async function () {
+    this.tokenHash = crypto.createHmac('sha256', process.env.TOKEN_SECRET).update(this.token).digest('hex');
+});
+
+const Share = mongoose.model('Share', shareSchema);
+
+module.exports = Share;

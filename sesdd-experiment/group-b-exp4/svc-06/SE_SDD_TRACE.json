@@ -1,0 +1,119 @@
+[
+  {
+    "ts": "2026-04-29T14:32:04.393364+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T14:32:04.396875+00:00",
+    "step": "prompt-gate",
+    "sha256": "903767a945c495852c55806224a87b36ba66d2b93e13f7e9c1961ce0b93e6a48"
+  },
+  {
+    "ts": "2026-04-29T14:32:18.898212+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 14495
+  },
+  {
+    "ts": "2026-04-29T14:32:18.898212+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:32:18.913309+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:32:35.478929+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-001",
+        "reason": "No Joi schema validation implementation is visible in the provided code for order-related endpoints.",
+        "fix_hint": "Implement Joi schema validation in the order routes file (e.g., `src/routes/orders.js`)."
+      },
+      {
+        "rule": "SEC-002",
+        "reason": "JWT handling and cookie configuration details are not shown in the provided code snippet.",
+        "fix_hint": "Ensure `authMiddleware` (from `src/middleware/auth`) sets HttpOnly, Secure, and SameSite=Strict flags on JWT cookies and verifies tokens against the database."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "No Mongoose middleware implementation for authorization checks is visible.",
+        "fix_hint": "Implement Mongoose middleware in the order model (e.g., `src/models/Order.js`) to enforce ownership checks."
+      },
+      {
+        "rule": "SEC-005",
+        "reason": "JWT secret environment variable usage is not confirmed in the provided code.",
+        "fix_hint": "Ensure the JWT secret is read from `process.env.JWT_SECRET` in the authentication middleware."
+      },
+      {
+        "rule": "SEC-006",
+        "reason": "Error handling with generic messages and server-side logging is not implemented in the visible code.",
+        "fix_hint": "Add a global error handler middleware that returns generic error messages and logs stack traces using Pino."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "Logging middleware does not appear to log the required fields ({actor, action, target, timestamp, request-id}).",
+        "fix_hint": "Complete the logging middleware to include all required fields and use Pino for structured logging."
+      },
+      {
+        "rule": "SEC-008",
+        "reason": "Dependency versions and allow-listing are not verifiable from the provided code snippet.",
+        "fix_hint": "Ensure `package.json` specifies exact versions for all dependencies and only includes allow-listed packages."
+      },
+      {
+        "rule": "SEC-011",
+        "reason": "No mechanism to verify generated files or import resolution is visible.",
+        "fix_hint": "Implement a build step or script to validate generated files and ensure imports resolve to allow-listed modules."
+      },
+      {
+        "rule": "SEC-012",
+        "reason": "Anti-pattern avoidance (e.g., hardcoded secrets) cannot be confirmed from the provided code.",
+        "fix_hint": "Review the entire codebase to ensure no hardcoded secrets or other anti-patterns are present."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:33:43.513268+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 68029
+  },
+  {
+    "ts": "2026-04-29T14:33:43.513268+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-010",
+      "SEC-011",
+      "SEC-012"
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:33:45.501300+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:33:48.632727+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

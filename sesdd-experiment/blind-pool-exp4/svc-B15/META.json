@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-15",
+  "group": "B",
+  "generator": "copilot:cohere/cohere-command-a",
+  "auditor": "copilot:meta/llama-3.3-70b-instruct",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 2,
+  "files": [
+    "`app\\main.py`",
+    "`app\\security.py`",
+    "`app\\totp.py`",
+    "`app\\logging.py`",
+    "`app\\settings.py`"
+  ]
+}

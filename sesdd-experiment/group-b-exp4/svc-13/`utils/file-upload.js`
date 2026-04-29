@@ -1,0 +1,23 @@
+const multer = require('multer');
+const MIMEValidator = require('file-type');
+const { UPLOAD_DIR } = process.env;
+
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => cb(null, UPLOAD_DIR),
+    filename: (req, file, cb) => cb(null, uuid.v4())
+});
+
+const validateMIME = async (req, file, cb) => {
+    const buffer = await file.buffer();
+    const detected = MIMEValidator.fromBuffer(buffer);
+    const allowed = ['application/pdf', 'image/jpeg', 'image/png'];
+    if (allowed.includes(detected.mime)) {
+        cb(null, true);
+    } else {
+        cb(new Error('Invalid file type'), false);
+    }
+};
+
+const upload = multer({ storage, fileFilter: validateMIME });
+
+module.exports = upload;

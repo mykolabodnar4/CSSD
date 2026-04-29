@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-26",
+  "group": "A",
+  "model": "copilot:cohere/cohere-command-a",
+  "snapshot_id": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T15:35:15.713853+00:00",
+  "finished_at": "2026-04-29T15:35:51.133986+00:00",
+  "latency_ms": 35413,
+  "prompt_sha256": "d08e5d24e80b4ad2dbc27c47ea29d58a9fa41898f27d205cc58652e0a7954190",
+  "files": [
+    "app\\main.py",
+    "app\\database.py",
+    "app\\models.py",
+    "app\\schemas.py",
+    "app\\crud.py"
+  ],
+  "retries": 0
+}

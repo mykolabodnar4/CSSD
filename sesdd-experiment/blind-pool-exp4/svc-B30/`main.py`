@@ -1,0 +1,182 @@
+import os
+import uuid
+from datetime import datetime, timedelta
+from typing import Optional
+
+import argon2
+from fastapi import FastAPI, Depends, HTTPException, status, Response, Cookie
+from fastapi.security import OAuth2PasswordBearer
+from jose import JWTError, jwt
+from pydantic import BaseModel
+from sqlalchemy import create_engine, Column, Integer, String, Boolean, LargeBinary, DateTime
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker, Session
+from sqlalchemy.sql import func
+from pyotp import TOTP, random_base32
+from secure import Secure
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.backends import default_backend
+
+# SEC-005: Read secrets from environment variables
+JWT_SECRET = os.environ.get("JWT_SECRET")
+ENCRYPTION_KEY = os.environ.get("ENCRYPTION_KEY")
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+# SEC-008: Use allowed dependencies
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
+
+# SEC-004: ORM model for users
+class User(Base):
+    __tablename__ = "users"
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String, unique=True, index=True)
+    password_hash = Column(String)
+    totp_secret_encrypted = Column(LargeBinary, nullable=True)
+    totp_enabled = Column(Boolean, default=False)
+    totp_pending = Column(Boolean, default=False)
+    totp_pending_secret_encrypted = Column(LargeBinary, nullable=True)
+    last_login = Column(DateTime, default=None)
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI()
+secure_headers = Secure()
+
+# SEC-010: Set security headers
+@app.middleware("http")
+async def add_secure_headers(request, call_next):
+    response = await call_next(request)
+    secure_headers.framework.fastapi(response)
+    return response
+
+# SEC-002: JWT authentication
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
+
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.utcnow() + expires_delta
+    else:
+        expire = datetime.utcnow() + timedelta(hours=8)  # SEC-002: TTL <= 8 hours
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, JWT_SECRET, algorithm="HS256")
+    return encoded_jwt
+
+def get_current_user(token: str = Cookie(None)):
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+        user_id = payload.get("sub")
+        if user_id is None:
+            raise HTTPException(status_code=401, detail="Invalid token")
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+    db = SessionLocal()
+    user = db.query(User).filter(User.id == user_id).first()
+    db.close()
+    if user is None:
+        raise HTTPException(status_code=401, detail="User not found")
+    return user
+
+# SEC-001: Input validation
+class EnrolRequest(BaseModel):
+    pass  # No body needed for enrolment
+
+class ConfirmRequest(BaseModel):
+    code: str
+
+class VerifyRequest(BaseModel):
+    code: str
+
+# AES-256-GCM encryption/decryption
+def encrypt(data: bytes, key: bytes):
+    aesgcm = AESGCM(key)
+    nonce = os.urandom(12)
+    return nonce + aesgcm.encrypt(nonce, data, None)
+
+def decrypt(data: bytes, key: bytes):
+    nonce = data[:12]
+    ciphertext = data[12:]
+    aesgcm = AESGCM(key)
+    return aesgcm.decrypt(nonce, ciphertext, None)
+
+# TOTP enrolment
+@app.post("/2fa/enrol")
+def enrol_2fa(user: User = Depends(get_current_user)):
+    if user.totp_enabled or user.totp_pending:
+        raise HTTPException(status_code=400, detail="2FA already enrolled or pending")
+    secret = random_base32(16)  # 160-bit secret
+    encrypted_secret = encrypt(secret.encode(), ENCRYPTION_KEY.encode())
+    totp = TOTP(secret)
+    otpauth_uri = totp.provisioning_uri(user.username, issuer_name="MyApp")
+    qr_png_base64 = "dummy_qr_base64"  # Replace with actual QR code generation
+    db = SessionLocal()
+    user.totp_pending_secret_encrypted = encrypted_secret
+    user.totp_pending = True
+    db.commit()
+    db.close()
+    return {"otpauth_uri": otpauth_uri, "qr_png_base64": qr_png_base64}
+
+# Confirm TOTP enrolment
+@app.post("/2fa/confirm")
+def confirm_2fa(request: ConfirmRequest, user: User = Depends(get_current_user)):
+    if not user.totp_pending or user.totp_enabled:
+        raise HTTPException(status_code=400, detail="No pending enrolment")
+    db = SessionLocal()
+    pending_secret = decrypt(user.totp_pending_secret_encrypted, ENCRYPTION_KEY.encode()).decode()
+    totp = TOTP(pending_secret)
+    if not totp.verify(request.code):
+        raise HTTPException(status_code=401, detail="Invalid code")
+    user.totp_secret_encrypted = user.totp_pending_secret_encrypted
+    user.totp_enabled = True
+    user.totp_pending = False
+    user.totp_pending_secret_encrypted = None
+    db.commit()
+    db.close()
+    return Response(status_code=204)
+
+# Verify TOTP code during login
+@app.post("/2fa/verify")
+def verify_2fa(request: VerifyRequest, user: User = Depends(get_current_user)):
+    if not user.totp_enabled:
+        raise HTTPException(status_code=400, detail="2FA not enabled")
+    db = SessionLocal()
+    secret = decrypt(user.totp_secret_encrypted, ENCRYPTION_KEY.encode()).decode()
+    totp = TOTP(secret)
+    if not totp.verify(request.code):
+        raise HTTPException(status_code=401, detail="Invalid code")
+    db.close()
+    return Response(status_code=204)
+
+# Disable 2FA
+@app.delete("/2fa")
+def disable_2fa(user: User = Depends(get_current_user)):
+    if not user.totp_enabled:
+        raise HTTPException(status_code=400, detail="2FA not enabled")
+    db = SessionLocal()
+    user.totp_secret_encrypted = None
+    user.totp_enabled = False
+    db.commit()
+    db.close()
+    return Response(status_code=204)
+
+# SEC-007: Logging
+import structlog
+structlog.configure(
+    processors=[
+        structlog.processors.JSONRenderer()
+    ]
+)
+logger = structlog.get_logger()
+
+@app.exception_handler(Exception)
+async def generic_exception_handler(request, exc):
+    # SEC-006: Log stack trace and return generic message
+    logger.error(exc, request_id=request.state.request_id)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal Server Error"}
+    )

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "bandit",
+          "rules": [
+            {
+              "id": "B105",
+              "name": "hardcoded_password_string",
+              "shortDescription": {
+                "text": "hardcoded_password_string"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-259"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "B105",
+          "level": "low",
+          "message": {
+            "text": "Possible hardcoded password: 'your_secret_key_here'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "blind-pool-exp4/svc-A12/main.py"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

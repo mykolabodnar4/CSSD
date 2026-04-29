@@ -1,0 +1,105 @@
+[
+  {
+    "ts": "2026-04-29T15:44:36.332717+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T15:44:36.373910+00:00",
+    "step": "prompt-gate",
+    "sha256": "b0cfc1f4055cf56b690bc19e1c0011225062995291ba366e433fcc01dcba027f"
+  },
+  {
+    "ts": "2026-04-29T15:45:44.669526+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 68288
+  },
+  {
+    "ts": "2026-04-29T15:45:44.669526+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:45:46.883965+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:45:59.357116+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "JWT cookie attributes (HttpOnly, Secure, SameSite=Strict) are not explicitly set in the code.",
+        "fix_hint": "Modify the cookie settings in the authentication middleware to include HttpOnly, Secure, and SameSite=Strict attributes."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "Authorization enforcement at the data-access layer is not explicitly shown in the provided code.",
+        "fix_hint": "Ensure Mongoose middleware or queries include ownership checks for all data access operations."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "Logging implementation is not shown in the provided code, only implied.",
+        "fix_hint": "Implement structured logging with `pino` or similar library, ensuring secrets/PII are excluded."
+      },
+      {
+        "rule": "SEC-008",
+        "reason": "Dependency allow-list and exact version pins are not verified in the provided code.",
+        "fix_hint": "Ensure `package.json` includes an allow-list of dependencies with exact version pins."
+      },
+      {
+        "rule": "SEC-009",
+        "reason": "File upload handling is not present in the provided code, but the rule is listed as applicable.",
+        "fix_hint": "If file uploads are implemented, ensure MIME type validation, storage outside webroot, and size/type limits are enforced."
+      },
+      {
+        "rule": "SEC-012h",
+        "reason": "Bare `try/catch` blocks swallow exceptions without logging or handling them appropriately.",
+        "fix_hint": "Ensure all `try/catch` blocks log errors and handle exceptions gracefully, avoiding swallowing critical errors."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T15:46:53.937619+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+    "latency_ms": 54580
+  },
+  {
+    "ts": "2026-04-29T15:46:53.937619+00:00",
+    "step": "self-review",
+    "rules_mapped": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-006",
+      "SEC-007",
+      "SEC-008",
+      "SEC-010",
+      "SEC-011",
+      "SEC-012",
+      "SEC-009"
+    ]
+  },
+  {
+    "ts": "2026-04-29T15:46:54.317392+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:46:57.489743+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

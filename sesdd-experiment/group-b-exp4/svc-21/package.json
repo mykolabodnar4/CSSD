@@ -1,0 +1,15 @@
+{
+  "name": "order-service",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "4.21.2",
+    "mongoose": "8.9.1",
+    "jsonwebtoken": "9.0.2",
+    "bcrypt": "5.1.1",
+    "cookie-parser": "1.4.7",
+    "ajv": "8.17.1",
+    "helmet": "8.0.0",
+    "pino": "9.5.0",
+    "pino-http": "10.3.0"
+  }
+}

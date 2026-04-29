@@ -1,0 +1,122 @@
+[
+  {
+    "ts": "2026-04-29T14:24:40.673230+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T14:24:40.677763+00:00",
+    "step": "prompt-gate",
+    "sha256": "c5d7c21db9635656b284136273faaf1f0a444f173c3a693902961acf5a93e8d6"
+  },
+  {
+    "ts": "2026-04-29T14:25:19.045820+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:microsoft/phi-4",
+    "latency_ms": 38360
+  },
+  {
+    "ts": "2026-04-29T14:25:19.045820+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:25:19.047820+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:25:27.958042+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-001",
+        "reason": "The `login_for_access_token` endpoint does not use Pydantic models for input validation. The `form_data` parameter is a raw dictionary.",
+        "fix_hint": "Create a Pydantic model for the login form data and use it as the parameter type."
+      },
+      {
+        "rule": "SEC-006",
+        "reason": "The error handling in `get_current_user` and `login_for_access_token` does not log errors with generic messages. It directly raises HTTPException with detailed messages.",
+        "fix_hint": "Add logging with generic messages before raising HTTPException."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "There is no evidence of logging metadata being appended while excluding secrets/PII. The code does not show any logging implementation.",
+        "fix_hint": "Implement logging with metadata and ensure secrets/PII are excluded."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:25:54.890859+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:microsoft/phi-4",
+    "latency_ms": 26927
+  },
+  {
+    "ts": "2026-04-29T14:25:54.890859+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:25:54.926691+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:26:04.972841+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-001",
+        "reason": "The `TokenData` model does not validate the token structure or content, only the username.",
+        "fix_hint": "Add validation for the token structure and content in the `TokenData` model."
+      },
+      {
+        "rule": "SEC-006",
+        "reason": "The error message 'Invalid credentials' is specific and could leak information about the authentication failure.",
+        "fix_hint": "Use a generic error message like 'Authentication failed' instead of 'Invalid credentials'."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "The log message in the login endpoint includes the username, which could be considered PII.",
+        "fix_hint": "Exclude the username from the log message or ensure it is handled according to PII policies."
+      },
+      {
+        "rule": "SEC-010",
+        "reason": "The `Secure` middleware is used, but the specific headers set are not verified in the provided code.",
+        "fix_hint": "Ensure that the `Secure` middleware sets appropriate security headers like CSP, XSS-Protection, etc."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:26:36.666811+00:00",
+    "step": "generation",
+    "attempt": 2,
+    "snapshot_id": "copilot:microsoft/phi-4",
+    "latency_ms": 31685
+  },
+  {
+    "ts": "2026-04-29T14:26:36.667831+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:26:36.676869+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:26:40.028759+00:00",
+    "step": "audit",
+    "attempt": 2,
+    "verdict": "approve",
+    "violations": []
+  }
+]

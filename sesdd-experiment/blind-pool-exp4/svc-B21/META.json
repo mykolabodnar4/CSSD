@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-21",
+  "group": "B",
+  "generator": "copilot:mistral-ai/mistral-medium-2505",
+  "auditor": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 1,
+  "files": [
+    "package.json",
+    "server.js"
+  ]
+}

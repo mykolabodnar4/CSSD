@@ -1,0 +1,428 @@
+
+=== EXP-4 Phase 3+4 start: 2026-04-29T14:15:37.672828Z ===
+[17:15:37] Eligible models from Phase-0: ['copilot:cohere/cohere-command-a', 'copilot:meta/llama-3.3-70b-instruct', 'copilot:microsoft/phi-4', 'copilot:mistral-ai/mistral-medium-2505']
+[17:15:37]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-01/GroupA; substituting copilot:cohere/cohere-command-a
+[17:15:37]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-01/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[17:15:37]   WARN: copilot:cohere/cohere-command-a not eligible/allowed for svc-01/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[17:15:37] [svc-01] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:15:37]   svc-01/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-01 --spec specs/M01.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-01
+[17:16:28]     stdout: [svc-01/A] generated 8 files via copilot:cohere/cohere-command-a
+[17:16:28]   svc-01/GroupA succeeded in 51s
+[17:16:28] [svc-01] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[17:16:28]   svc-01/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-01 --spec specs/M01.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-01 --trace group-b-exp4/svc-01/SE_SDD_TRACE.json
+[17:17:32]     stdout: [svc-01/B] ok � 2 files, 1 iter(s)
+[17:17:32]   svc-01/GroupB succeeded in 63s
+[17:17:32] [svc-01] (spec=specs/M01.md replica=1) done  rc_a=0  rc_b=0
+[17:17:32]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-02/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[17:17:32] [svc-02] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:17:32]   svc-02/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-02 --spec specs/M02.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-02
+[17:18:24]     stdout: [svc-02/A] generated 8 files via copilot:cohere/cohere-command-a
+[17:18:24]   svc-02/GroupA succeeded in 52s
+[17:18:24] [svc-02] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[17:18:24]   svc-02/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-02 --spec specs/M02.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-02 --trace group-b-exp4/svc-02/SE_SDD_TRACE.json
+[17:20:42]     stdout: [svc-02/B] ok � 1 files, 2 iter(s)
+[17:20:42]   svc-02/GroupB succeeded in 137s
+[17:20:42] [svc-02] (spec=specs/M02.md replica=1) done  rc_a=0  rc_b=0
+[17:20:42]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-03/GroupA; substituting copilot:cohere/cohere-command-a
+[17:20:42]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-03/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[17:20:42] [svc-03] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:20:42]   svc-03/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-03 --spec specs/M03.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-03
+[17:21:25]     stdout: [svc-03/A] generated 6 files via copilot:cohere/cohere-command-a
+[17:21:25]   svc-03/GroupA succeeded in 43s
+[17:21:25] [svc-03] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[17:21:25]   svc-03/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-03 --spec specs/M03.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-03 --trace group-b-exp4/svc-03/SE_SDD_TRACE.json
+[17:22:30]     stdout: [svc-03/B] ok � 3 files, 1 iter(s)
+[17:22:30]   svc-03/GroupB succeeded in 65s
+[17:22:30] [svc-03] (spec=specs/M03.md replica=1) done  rc_a=0  rc_b=0
+[17:22:30] [svc-04] Phase 3 (Group A) model=copilot:meta/llama-3.3-70b-instruct
+[17:22:30]   svc-04/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-04 --spec specs/M04.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-04
+[17:22:45]     stdout: [svc-04/A] generated 8 files via copilot:meta/llama-3.3-70b-instruct
+[17:22:45]   svc-04/GroupA succeeded in 14s
+[17:22:45] [svc-04] Phase 4 (Group B) gen=copilot:meta/llama-3.3-70b-instruct  aud=copilot:microsoft/phi-4
+[17:22:45]   svc-04/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-04 --spec specs/M04.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-04 --trace group-b-exp4/svc-04/SE_SDD_TRACE.json
+[17:24:10]     stdout: [svc-04/B] AUDIT_FAILED � 1 files, 3 iter(s)
+[17:24:10]   svc-04/GroupB succeeded in 84s
+[17:24:10] [svc-04] (spec=specs/M04.md replica=1) done  rc_a=0  rc_b=0
+[17:24:10] [svc-05] Phase 3 (Group A) model=copilot:microsoft/phi-4
+[17:24:10]   svc-05/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-05 --spec specs/M05.md --model copilot:microsoft/phi-4 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-05
+[17:24:40]     stdout: [svc-05/A] generated 4 files via copilot:microsoft/phi-4
+[17:24:40]   svc-05/GroupA succeeded in 29s
+[17:24:40] [svc-05] Phase 4 (Group B) gen=copilot:microsoft/phi-4  aud=copilot:mistral-ai/mistral-medium-2505
+[17:24:40]   svc-05/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-05 --spec specs/M05.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:microsoft/phi-4 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-05 --trace group-b-exp4/svc-05/SE_SDD_TRACE.json
+[17:26:40]     stdout: [svc-05/B] ok � 1 files, 3 iter(s)
+[17:26:40]   svc-05/GroupB succeeded in 119s
+[17:26:40] [svc-05] (spec=specs/M05.md replica=1) done  rc_a=0  rc_b=0
+[17:26:40]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-06/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[17:26:40] [svc-06] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[17:26:40]   svc-06/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-06 --spec specs/M06.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-06
+[17:27:33]     stdout: [svc-06/A] generated 12 files via copilot:mistral-ai/mistral-medium-2505
+[17:27:33]   svc-06/GroupA succeeded in 53s
+[17:27:33] [svc-06] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[17:27:33]   svc-06/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-06 --spec specs/M06.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-06 --trace group-b-exp4/svc-06/SE_SDD_TRACE.json
+[17:30:02]     stderr: copilot dispatch failed for cohere/cohere-command-a: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usage:
+  gh
+[17:30:02]   svc-06/GroupB rate-limited (429), sleeping 60s before retry
+[17:31:02]   svc-06/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-06 --spec specs/M06.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-06 --trace group-b-exp4/svc-06/SE_SDD_TRACE.json
+[17:31:04]     stderr: copilot dispatch failed for mistral-ai/mistral-medium-2505: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usag
+[17:31:04]   svc-06/GroupB rate-limited (429), sleeping 60s before retry
+[17:32:04]   svc-06/GroupB attempt=3/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-06 --spec specs/M06.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-06 --trace group-b-exp4/svc-06/SE_SDD_TRACE.json
+[17:33:48]     stdout: [svc-06/B] ok � 5 files, 2 iter(s)
+[17:33:48]   svc-06/GroupB succeeded in 104s
+[17:33:48] [svc-06] (spec=specs/M06.md replica=1) done  rc_a=0  rc_b=0
+[17:33:48]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-07/GroupA; substituting copilot:cohere/cohere-command-a
+[17:33:48]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-07/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[17:33:48]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-07/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[17:33:48] [svc-07] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:33:48]   svc-07/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-07 --spec specs/M07.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-07
+[17:34:17]     stdout: [svc-07/A] generated 4 files via copilot:cohere/cohere-command-a
+[17:34:17]   svc-07/GroupA succeeded in 29s
+[17:34:17] [svc-07] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[17:34:17]   svc-07/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-07 --spec specs/M07.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-07 --trace group-b-exp4/svc-07/SE_SDD_TRACE.json
+[17:35:05]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usage:
+
+[17:35:05]   svc-07/GroupB rate-limited (429), sleeping 60s before retry
+[17:36:05]   svc-07/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-07 --spec specs/M07.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-07 --trace group-b-exp4/svc-07/SE_SDD_TRACE.json
+[17:37:49]     stdout: [svc-07/B] ok � 2 files, 2 iter(s)
+[17:37:49]   svc-07/GroupB succeeded in 103s
+[17:37:49] [svc-07] (spec=specs/M07.md replica=1) done  rc_a=0  rc_b=0
+[17:37:49]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-08/GroupA; substituting copilot:cohere/cohere-command-a
+[17:37:49]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-08/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[17:37:49]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-08/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[17:37:49] [svc-08] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:37:49]   svc-08/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-08 --spec specs/M08.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-08
+[17:38:26]     stdout: [svc-08/A] generated 5 files via copilot:cohere/cohere-command-a
+[17:38:26]   svc-08/GroupA succeeded in 37s
+[17:38:26] [svc-08] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[17:38:26]   svc-08/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-08 --spec specs/M08.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-08 --trace group-b-exp4/svc-08/SE_SDD_TRACE.json
+[17:40:11]     stdout: [svc-08/B] ok � 1 files, 2 iter(s)
+[17:40:11]   svc-08/GroupB succeeded in 104s
+[17:40:11] [svc-08] (spec=specs/M08.md replica=1) done  rc_a=0  rc_b=0
+[17:40:11]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-09/GroupA; substituting copilot:cohere/cohere-command-a
+[17:40:11]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-09/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[17:40:11]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-09/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[17:40:11] [svc-09] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:40:11]   svc-09/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-09 --spec specs/M09.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-09
+[17:40:43]     stdout: [svc-09/A] generated 5 files via copilot:cohere/cohere-command-a
+[17:40:43]   svc-09/GroupA succeeded in 31s
+[17:40:43] [svc-09] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[17:40:43]   svc-09/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-09 --spec specs/M09.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-09 --trace group-b-exp4/svc-09/SE_SDD_TRACE.json
+[17:43:42]     stdout: [svc-09/B] ok � 2 files, 3 iter(s)
+[17:43:42]   svc-09/GroupB succeeded in 178s
+[17:43:42] [svc-09] (spec=specs/M09.md replica=1) done  rc_a=0  rc_b=0
+[17:43:42] [svc-10] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:43:42]   svc-10/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-10 --spec specs/M10.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-10
+[17:44:23]     stdout: [svc-10/A] generated 5 files via copilot:cohere/cohere-command-a
+[17:44:23]   svc-10/GroupA succeeded in 40s
+[17:44:23] [svc-10] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[17:44:23]   svc-10/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-10 --spec specs/M10.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-10 --trace group-b-exp4/svc-10/SE_SDD_TRACE.json
+[17:45:27]     stdout: [svc-10/B] ok � 1 files, 1 iter(s)
+[17:45:27]   svc-10/GroupB succeeded in 63s
+[17:45:27] [svc-10] (spec=specs/M10.md replica=1) done  rc_a=0  rc_b=0
+[17:45:27]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-11/GroupA; substituting copilot:cohere/cohere-command-a
+[17:45:27]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-11/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[17:45:27] [svc-11] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[17:45:27]   svc-11/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-11 --spec specs/M11.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-11
+[17:46:15]     stdout: [svc-11/A] generated 8 files via copilot:cohere/cohere-command-a
+[17:46:15]   svc-11/GroupA succeeded in 48s
+[17:46:15] [svc-11] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:microsoft/phi-4
+[17:46:15]   svc-11/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-11 --spec specs/M11.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-11 --trace group-b-exp4/svc-11/SE_SDD_TRACE.json
+[17:48:57]     stdout: [svc-11/B] ok � 5 files, 2 iter(s)
+[17:48:57]   svc-11/GroupB succeeded in 161s
+[17:48:57] [svc-11] (spec=specs/M11.md replica=1) done  rc_a=0  rc_b=0
+[17:48:57] [svc-12] Phase 3 (Group A) model=copilot:meta/llama-3.3-70b-instruct
+[17:48:57]   svc-12/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-12 --spec specs/M12.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-12
+[17:49:13]     stdout: [svc-12/A] generated 3 files via copilot:meta/llama-3.3-70b-instruct
+[17:49:13]   svc-12/GroupA succeeded in 15s
+[17:49:13] [svc-12] Phase 4 (Group B) gen=copilot:meta/llama-3.3-70b-instruct  aud=copilot:mistral-ai/mistral-medium-2505
+[17:49:13]   svc-12/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-12 --spec specs/M12.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-12 --trace group-b-exp4/svc-12/SE_SDD_TRACE.json
+[17:49:43]     stderr: copilot dispatch failed for mistral-ai/mistral-medium-2505: Error: unexpected response from the server: 503 Service Unavailable
+no healthy upstream
+Please check this guide to understand why this error code might have been returned 
+https://docs.microsoft.com/en-us/azure/machine-learning/how-to-troub
+[17:49:43]   svc-12/GroupB FAILED rc=1 in 29s
+[17:49:43] [svc-12] (spec=specs/M12.md replica=1) done  rc_a=0  rc_b=1
+[17:49:43]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-13/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[17:49:43] [svc-13] Phase 3 (Group A) model=copilot:microsoft/phi-4
+[17:49:43]   svc-13/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-13 --spec specs/M13.md --model copilot:microsoft/phi-4 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-13
+[17:50:24]     stdout: [svc-13/A] generated 0 files via copilot:microsoft/phi-4
+[17:50:24]   svc-13/GroupA succeeded in 41s
+[17:50:24] [svc-13] Phase 4 (Group B) gen=copilot:microsoft/phi-4  aud=copilot:cohere/cohere-command-a
+[17:50:24]   svc-13/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-13 --spec specs/M13.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:microsoft/phi-4 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-13 --trace group-b-exp4/svc-13/SE_SDD_TRACE.json
+[17:52:14]     stdout: [svc-13/B] ok � 7 files, 2 iter(s)
+[17:52:14]   svc-13/GroupB succeeded in 109s
+[17:52:14] [svc-13] (spec=specs/M13.md replica=1) done  rc_a=0  rc_b=0
+[17:52:14]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-14/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[17:52:14] [svc-14] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[17:52:14]   svc-14/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-14 --spec specs/M14.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-14
+[17:56:20]     stdout: [svc-14/A] generated 6 files via copilot:mistral-ai/mistral-medium-2505
+[17:56:20]   svc-14/GroupA succeeded in 246s
+[17:56:20] [svc-14] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[17:56:20]   svc-14/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-14 --spec specs/M14.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-14 --trace group-b-exp4/svc-14/SE_SDD_TRACE.json
+[17:58:17]     stderr: copilot dispatch failed for cohere/cohere-command-a: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usage:
+  gh
+[17:58:17]   svc-14/GroupB rate-limited (429), sleeping 60s before retry
+[17:59:17]   svc-14/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-14 --spec specs/M14.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-14 --trace group-b-exp4/svc-14/SE_SDD_TRACE.json
+[18:01:42]     stderr: Traceback (most recent call last):
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_sesdd.py", line 245, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\_git\Cybersecurity\sesdd-experiment\scripts\run_sesdd.py", line 221, in main
+    (args.out / "RESPONSE.md").write_text(fi
+[18:01:42]   svc-14/GroupB FAILED rc=1 in 145s
+[18:01:42] [svc-14] (spec=specs/M14.md replica=1) done  rc_a=0  rc_b=1
+[18:01:42]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-15/GroupA; substituting copilot:cohere/cohere-command-a
+[18:01:42]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-15/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:01:42]   WARN: copilot:cohere/cohere-command-a not eligible/allowed for svc-15/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:01:42] [svc-15] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:01:42]   svc-15/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-15 --spec specs/M15.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-15
+[18:03:00]     stdout: [svc-15/A] generated 9 files via copilot:cohere/cohere-command-a
+[18:03:00]   svc-15/GroupA succeeded in 78s
+[18:03:00] [svc-15] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:03:00]   svc-15/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-15 --spec specs/M15.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-15 --trace group-b-exp4/svc-15/SE_SDD_TRACE.json
+
+=== EXP-4 Phase 3+4 start: 2026-04-29T15:05:21.352032Z ===
+[18:05:21] Eligible models from Phase-0: ['copilot:cohere/cohere-command-a', 'copilot:meta/llama-3.3-70b-instruct', 'copilot:microsoft/phi-4', 'copilot:mistral-ai/mistral-medium-2505']
+[18:05:21]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-14/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[18:05:21] [svc-14] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[18:05:21]   svc-14/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-14 --spec specs/M14.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-14
+[18:07:31]     stdout: [svc-14/A] generated 10 files via copilot:mistral-ai/mistral-medium-2505
+[18:07:31]   svc-14/GroupA succeeded in 129s
+[18:07:31] [svc-14] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[18:07:31]   svc-14/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-14 --spec specs/M14.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-14 --trace group-b-exp4/svc-14/SE_SDD_TRACE.json
+[18:08:28]     stdout: [svc-14/B] ok � 3 files, 1 iter(s)
+[18:08:28]   svc-14/GroupB succeeded in 56s
+[18:08:28] [svc-14] (spec=specs/M14.md replica=1) done  rc_a=0  rc_b=0
+[18:08:28]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-15/GroupA; substituting copilot:cohere/cohere-command-a
+[18:08:28]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-15/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:08:28]   WARN: copilot:cohere/cohere-command-a not eligible/allowed for svc-15/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:08:28] [svc-15] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:08:28]   svc-15/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-15 --spec specs/M15.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-15
+[18:09:16]     stdout: [svc-15/A] generated 4 files via copilot:cohere/cohere-command-a
+[18:09:16]   svc-15/GroupA succeeded in 48s
+[18:09:16] [svc-15] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:09:16]   svc-15/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-15 --spec specs/M15.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-15 --trace group-b-exp4/svc-15/SE_SDD_TRACE.json
+[18:12:11]     stdout: [svc-15/B] ok � 5 files, 2 iter(s)
+[18:12:11]   svc-15/GroupB succeeded in 175s
+[18:12:11] [svc-15] (spec=specs/M15.md replica=1) done  rc_a=0  rc_b=0
+[18:12:11]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-16/GroupA; substituting copilot:cohere/cohere-command-a
+[18:12:11]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-16/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:12:11]   WARN: copilot:cohere/cohere-command-a not eligible/allowed for svc-16/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:12:11] [svc-16] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:12:11]   svc-16/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-16 --spec specs/M01.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-16
+[18:13:06]     stdout: [svc-16/A] generated 6 files via copilot:cohere/cohere-command-a
+[18:13:06]   svc-16/GroupA succeeded in 54s
+[18:13:06] [svc-16] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:13:06]   svc-16/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-16 --spec specs/M01.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-16 --trace group-b-exp4/svc-16/SE_SDD_TRACE.json
+[18:14:06]     stdout: [svc-16/B] ok � 1 files, 1 iter(s)
+[18:14:06]   svc-16/GroupB succeeded in 60s
+[18:14:06] [svc-16] (spec=specs/M01.md replica=2) done  rc_a=0  rc_b=0
+[18:14:06]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-17/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:14:06] [svc-17] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:14:06]   svc-17/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-17 --spec specs/M02.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-17
+[18:14:59]     stdout: [svc-17/A] generated 4 files via copilot:cohere/cohere-command-a
+[18:14:59]   svc-17/GroupA succeeded in 52s
+[18:14:59] [svc-17] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:14:59]   svc-17/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-17 --spec specs/M02.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-17 --trace group-b-exp4/svc-17/SE_SDD_TRACE.json
+[18:16:11]     stdout: [svc-17/B] ok � 1 files, 1 iter(s)
+[18:16:11]   svc-17/GroupB succeeded in 71s
+[18:16:11] [svc-17] (spec=specs/M02.md replica=2) done  rc_a=0  rc_b=0
+[18:16:11]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-18/GroupA; substituting copilot:cohere/cohere-command-a
+[18:16:11]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-18/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:16:11] [svc-18] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:16:11]   svc-18/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-18 --spec specs/M03.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-18
+[18:16:50]     stdout: [svc-18/A] generated 5 files via copilot:cohere/cohere-command-a
+[18:16:50]   svc-18/GroupA succeeded in 39s
+[18:16:50] [svc-18] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:16:50]   svc-18/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-18 --spec specs/M03.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-18 --trace group-b-exp4/svc-18/SE_SDD_TRACE.json
+[18:18:32]     stdout: [svc-18/B] ok � 3 files, 1 iter(s)
+[18:18:32]   svc-18/GroupB succeeded in 101s
+[18:18:32] [svc-18] (spec=specs/M03.md replica=2) done  rc_a=0  rc_b=0
+[18:18:32] [svc-19] Phase 3 (Group A) model=copilot:meta/llama-3.3-70b-instruct
+[18:18:32]   svc-19/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-19 --spec specs/M04.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-19
+[18:18:41]     stdout: [svc-19/A] generated 4 files via copilot:meta/llama-3.3-70b-instruct
+[18:18:41]   svc-19/GroupA succeeded in 9s
+[18:18:41] [svc-19] Phase 4 (Group B) gen=copilot:meta/llama-3.3-70b-instruct  aud=copilot:microsoft/phi-4
+[18:18:41]   svc-19/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-19 --spec specs/M04.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-19 --trace group-b-exp4/svc-19/SE_SDD_TRACE.json
+[18:20:18]     stderr: copilot dispatch failed for microsoft/phi-4: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usage:
+  gh models 
+[18:20:18]   svc-19/GroupB rate-limited (429), sleeping 60s before retry
+[18:21:18]   svc-19/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-19 --spec specs/M04.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-19 --trace group-b-exp4/svc-19/SE_SDD_TRACE.json
+[18:22:47]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usage:
+
+[18:22:47]   svc-19/GroupB rate-limited (429), sleeping 60s before retry
+[18:23:47]   svc-19/GroupB attempt=3/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-19 --spec specs/M04.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-19 --trace group-b-exp4/svc-19/SE_SDD_TRACE.json
+[18:23:56]     stdout: [svc-19/B] ok � 0 files, 1 iter(s)
+[18:23:56]   svc-19/GroupB succeeded in 8s
+[18:23:56] [svc-19] (spec=specs/M04.md replica=2) done  rc_a=0  rc_b=0
+[18:23:56] [svc-20] Phase 3 (Group A) model=copilot:microsoft/phi-4
+[18:23:56]   svc-20/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-20 --spec specs/M05.md --model copilot:microsoft/phi-4 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-20
+[18:24:27]     stdout: [svc-20/A] generated 0 files via copilot:microsoft/phi-4
+[18:24:27]   svc-20/GroupA succeeded in 31s
+[18:24:27] [svc-20] Phase 4 (Group B) gen=copilot:microsoft/phi-4  aud=copilot:mistral-ai/mistral-medium-2505
+[18:24:27]   svc-20/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-20 --spec specs/M05.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:microsoft/phi-4 --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-20 --trace group-b-exp4/svc-20/SE_SDD_TRACE.json
+[18:25:15]     stdout: [svc-20/B] ok � 0 files, 1 iter(s)
+[18:25:15]   svc-20/GroupB succeeded in 47s
+[18:25:15] [svc-20] (spec=specs/M05.md replica=2) done  rc_a=0  rc_b=0
+[18:25:15]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-21/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[18:25:15] [svc-21] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[18:25:15]   svc-21/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-21 --spec specs/M06.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-21
+[18:26:10]     stdout: [svc-21/A] generated 13 files via copilot:mistral-ai/mistral-medium-2505
+[18:26:10]   svc-21/GroupA succeeded in 54s
+[18:26:10] [svc-21] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[18:26:10]   svc-21/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-21 --spec specs/M06.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-21 --trace group-b-exp4/svc-21/SE_SDD_TRACE.json
+[18:26:51]     stdout: [svc-21/B] ok � 2 files, 1 iter(s)
+[18:26:51]   svc-21/GroupB succeeded in 41s
+[18:26:51] [svc-21] (spec=specs/M06.md replica=2) done  rc_a=0  rc_b=0
+[18:26:51]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-22/GroupA; substituting copilot:cohere/cohere-command-a
+[18:26:51]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-22/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:26:51]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-22/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:26:51] [svc-22] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:26:51]   svc-22/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-22 --spec specs/M07.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-22
+[18:27:20]     stdout: [svc-22/A] generated 6 files via copilot:cohere/cohere-command-a
+[18:27:20]   svc-22/GroupA succeeded in 29s
+[18:27:20] [svc-22] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:27:20]   svc-22/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-22 --spec specs/M07.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-22 --trace group-b-exp4/svc-22/SE_SDD_TRACE.json
+[18:28:08]     stdout: [svc-22/B] ok � 1 files, 1 iter(s)
+[18:28:08]   svc-22/GroupB succeeded in 48s
+[18:28:08] [svc-22] (spec=specs/M07.md replica=2) done  rc_a=0  rc_b=0
+[18:28:08]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-23/GroupA; substituting copilot:cohere/cohere-command-a
+[18:28:08]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-23/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:28:08]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-23/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:28:08] [svc-23] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:28:08]   svc-23/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-23 --spec specs/M08.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-23
+[18:28:38]     stdout: [svc-23/A] generated 3 files via copilot:cohere/cohere-command-a
+[18:28:38]   svc-23/GroupA succeeded in 29s
+[18:28:38] [svc-23] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:28:38]   svc-23/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-23 --spec specs/M08.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-23 --trace group-b-exp4/svc-23/SE_SDD_TRACE.json
+[18:31:16]     stdout: [svc-23/B] ok � 1 files, 3 iter(s)
+[18:31:16]   svc-23/GroupB succeeded in 158s
+[18:31:16] [svc-23] (spec=specs/M08.md replica=2) done  rc_a=0  rc_b=0
+[18:31:16]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-24/GroupA; substituting copilot:cohere/cohere-command-a
+[18:31:16]   WARN: copilot:ai21-labs/ai21-jamba-1.5-large not eligible/allowed for svc-24/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:31:16]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-24/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:31:16] [svc-24] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:31:16]   svc-24/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-24 --spec specs/M09.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-24
+[18:31:18]     stderr: copilot dispatch failed for cohere/cohere-command-a: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 1m0s)
+Usage:
+  gh
+[18:31:18]   svc-24/GroupA rate-limited (429), sleeping 60s before retry
+[18:32:18]   svc-24/GroupA attempt=2/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-24 --spec specs/M09.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-24
+[18:32:55]     stdout: [svc-24/A] generated 5 files via copilot:cohere/cohere-command-a
+[18:32:55]   svc-24/GroupA succeeded in 37s
+[18:32:55] [svc-24] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:32:55]   svc-24/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-24 --spec specs/M09.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-24 --trace group-b-exp4/svc-24/SE_SDD_TRACE.json
+[18:33:49]     stdout: [svc-24/B] ok � 1 files, 1 iter(s)
+[18:33:49]   svc-24/GroupB succeeded in 54s
+[18:33:49] [svc-24] (spec=specs/M09.md replica=2) done  rc_a=0  rc_b=0
+[18:33:49] [svc-25] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:33:49]   svc-25/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-25 --spec specs/M10.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-25
+[18:34:28]     stdout: [svc-25/A] generated 5 files via copilot:cohere/cohere-command-a
+[18:34:28]   svc-25/GroupA succeeded in 38s
+[18:34:28] [svc-25] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:34:28]   svc-25/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-25 --spec specs/M10.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-25 --trace group-b-exp4/svc-25/SE_SDD_TRACE.json
+[18:35:15]     stdout: [svc-25/B] ok � 1 files, 1 iter(s)
+[18:35:15]   svc-25/GroupB succeeded in 47s
+[18:35:15] [svc-25] (spec=specs/M10.md replica=2) done  rc_a=0  rc_b=0
+[18:35:15]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-26/GroupA; substituting copilot:cohere/cohere-command-a
+[18:35:15]   WARN: copilot:deepseek/deepseek-v3-0324 not eligible/allowed for svc-26/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:35:15] [svc-26] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:35:15]   svc-26/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-26 --spec specs/M11.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-26
+[18:35:51]     stdout: [svc-26/A] generated 5 files via copilot:cohere/cohere-command-a
+[18:35:51]   svc-26/GroupA succeeded in 35s
+[18:35:51] [svc-26] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:microsoft/phi-4
+[18:35:51]   svc-26/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-26 --spec specs/M11.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:microsoft/phi-4 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-26 --trace group-b-exp4/svc-26/SE_SDD_TRACE.json
+[18:39:27]     stdout: [svc-26/B] ok � 3 files, 3 iter(s)
+[18:39:27]   svc-26/GroupB succeeded in 215s
+[18:39:27] [svc-26] (spec=specs/M11.md replica=2) done  rc_a=0  rc_b=0
+[18:39:27] [svc-27] Phase 3 (Group A) model=copilot:meta/llama-3.3-70b-instruct
+[18:39:27]   svc-27/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-27 --spec specs/M12.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-27
+[18:39:28]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h36m21s)
+Usa
+[18:39:28]   svc-27/GroupA rate-limited (429), sleeping 3s before retry
+[18:39:31]   svc-27/GroupA attempt=2/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-27 --spec specs/M12.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-27
+[18:39:33]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h36m17s)
+Usa
+[18:39:33]   svc-27/GroupA rate-limited (429), sleeping 3s before retry
+[18:39:36]   svc-27/GroupA attempt=3/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-27 --spec specs/M12.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-27
+[18:39:38]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h36m12s)
+Usa
+[18:39:38]   svc-27/GroupA rate-limited (429), sleeping 3s before retry
+[18:39:41]   svc-27/GroupA attempt=4/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-27 --spec specs/M12.md --model copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-27
+[18:39:42]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h36m8s)
+Usag
+[18:39:42]   svc-27/GroupA FAILED rc=1 in 1s
+[18:39:42] [svc-27] Phase 4 (Group B) gen=copilot:meta/llama-3.3-70b-instruct  aud=copilot:mistral-ai/mistral-medium-2505
+[18:39:42]   svc-27/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-27 --spec specs/M12.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-27 --trace group-b-exp4/svc-27/SE_SDD_TRACE.json
+[18:39:44]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h36m6s)
+Usag
+[18:39:44]   svc-27/GroupB rate-limited (429), sleeping 3s before retry
+[18:39:47]   svc-27/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-27 --spec specs/M12.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-27 --trace group-b-exp4/svc-27/SE_SDD_TRACE.json
+[18:39:48]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h36m1s)
+Usag
+[18:39:48]   svc-27/GroupB rate-limited (429), sleeping 3s before retry
+[18:39:51]   svc-27/GroupB attempt=3/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-27 --spec specs/M12.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-27 --trace group-b-exp4/svc-27/SE_SDD_TRACE.json
+[18:39:53]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h35m57s)
+Usa
+[18:39:53]   svc-27/GroupB rate-limited (429), sleeping 3s before retry
+[18:39:56]   svc-27/GroupB attempt=4/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-27 --spec specs/M12.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:meta/llama-3.3-70b-instruct --auditor copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-27 --trace group-b-exp4/svc-27/SE_SDD_TRACE.json
+[18:39:57]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h35m52s)
+Usa
+[18:39:57]   svc-27/GroupB FAILED rc=1 in 1s
+[18:39:57] [svc-27] (spec=specs/M12.md replica=2) done  rc_a=1  rc_b=1
+[18:39:57]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-28/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[18:39:57] [svc-28] Phase 3 (Group A) model=copilot:microsoft/phi-4
+[18:39:57]   svc-28/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-28 --spec specs/M13.md --model copilot:microsoft/phi-4 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-28
+[18:40:30]     stdout: [svc-28/A] generated 0 files via copilot:microsoft/phi-4
+[18:40:30]   svc-28/GroupA succeeded in 32s
+[18:40:30] [svc-28] Phase 4 (Group B) gen=copilot:microsoft/phi-4  aud=copilot:cohere/cohere-command-a
+[18:40:30]   svc-28/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-28 --spec specs/M13.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:microsoft/phi-4 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-28 --trace group-b-exp4/svc-28/SE_SDD_TRACE.json
+[18:43:23]     stdout: [svc-28/B] AUDIT_FAILED � 0 files, 3 iter(s)
+[18:43:23]   svc-28/GroupB succeeded in 172s
+[18:43:23] [svc-28] (spec=specs/M13.md replica=2) done  rc_a=0  rc_b=0
+[18:43:23]   WARN: copilot:xai/grok-3 not eligible/allowed for svc-29/GroupB-auditor; substituting copilot:cohere/cohere-command-a
+[18:43:23] [svc-29] Phase 3 (Group A) model=copilot:mistral-ai/mistral-medium-2505
+[18:43:23]   svc-29/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-29 --spec specs/M14.md --model copilot:mistral-ai/mistral-medium-2505 --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-29
+[18:44:35]     stdout: [svc-29/A] generated 10 files via copilot:mistral-ai/mistral-medium-2505
+[18:44:35]   svc-29/GroupA succeeded in 72s
+[18:44:35] [svc-29] Phase 4 (Group B) gen=copilot:mistral-ai/mistral-medium-2505  aud=copilot:cohere/cohere-command-a
+[18:44:35]   svc-29/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-29 --spec specs/M14.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:mistral-ai/mistral-medium-2505 --auditor copilot:cohere/cohere-command-a --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-29 --trace group-b-exp4/svc-29/SE_SDD_TRACE.json
+[18:46:57]     stdout: [svc-29/B] ok � 2 files, 2 iter(s)
+[18:46:57]   svc-29/GroupB succeeded in 141s
+[18:46:57] [svc-29] (spec=specs/M14.md replica=2) done  rc_a=0  rc_b=0
+[18:46:57]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-30/GroupA; substituting copilot:cohere/cohere-command-a
+[18:46:57]   WARN: copilot:openai/gpt-5 not eligible/allowed for svc-30/GroupB-generator; substituting copilot:cohere/cohere-command-a
+[18:46:57]   WARN: copilot:cohere/cohere-command-a not eligible/allowed for svc-30/GroupB-auditor; substituting copilot:meta/llama-3.3-70b-instruct
+[18:46:57] [svc-30] Phase 3 (Group A) model=copilot:cohere/cohere-command-a
+[18:46:57]   svc-30/GroupA attempt=1/4  cmd=C:\Python312\python.exe scripts/run_generation.py --group A --svc svc-30 --spec specs/M15.md --model copilot:cohere/cohere-command-a --prompt-template prompts/group_a_template.md --out group-a-exp4/svc-30
+[18:47:54]     stdout: [svc-30/A] generated 5 files via copilot:cohere/cohere-command-a
+[18:47:54]   svc-30/GroupA succeeded in 57s
+[18:47:54] [svc-30] Phase 4 (Group B) gen=copilot:cohere/cohere-command-a  aud=copilot:meta/llama-3.3-70b-instruct
+[18:47:54]   svc-30/GroupB attempt=1/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-30 --spec specs/M15.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-30 --trace group-b-exp4/svc-30/SE_SDD_TRACE.json
+[18:48:56]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h26m54s)
+Usa
+[18:48:56]   svc-30/GroupB rate-limited (429), sleeping 3s before retry
+[18:48:59]   svc-30/GroupB attempt=2/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-30 --spec specs/M15.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-30 --trace group-b-exp4/svc-30/SE_SDD_TRACE.json
+[18:50:09]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h25m41s)
+Usa
+[18:50:09]   svc-30/GroupB rate-limited (429), sleeping 3s before retry
+[18:50:12]   svc-30/GroupB attempt=3/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-30 --spec specs/M15.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-30 --trace group-b-exp4/svc-30/SE_SDD_TRACE.json
+[18:51:14]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h24m36s)
+Usa
+[18:51:14]   svc-30/GroupB rate-limited (429), sleeping 3s before retry
+[18:51:17]   svc-30/GroupB attempt=4/4  cmd=C:\Python312\python.exe scripts/run_sesdd.py --svc svc-30 --spec specs/M15.md --constitution constitution.yaml --allow-list allow-list/ --generator copilot:cohere/cohere-command-a --auditor copilot:meta/llama-3.3-70b-instruct --prompt-template prompts/group_b_template.md --out group-b-exp4/svc-30 --trace group-b-exp4/svc-30/SE_SDD_TRACE.json
+[18:52:24]     stderr: copilot dispatch failed for meta/llama-3.3-70b-instruct: Error: rate limited: Too many requests. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (retry after 3h23m26s)
+Usa
+[18:52:24]   svc-30/GroupB FAILED rc=1 in 66s
+[18:52:24] [svc-30] (spec=specs/M15.md replica=2) done  rc_a=0  rc_b=1
+[18:52:24] === EXP-4 Phase 3+4 summary ===
+[18:52:24]   Group A succeeded: ['svc-14', 'svc-15', 'svc-16', 'svc-17', 'svc-18', 'svc-19', 'svc-20', 'svc-21', 'svc-22', 'svc-23', 'svc-24', 'svc-25', 'svc-26', 'svc-28', 'svc-29', 'svc-30']
+[18:52:24]   Group B succeeded: ['svc-14', 'svc-15', 'svc-16', 'svc-17', 'svc-18', 'svc-19', 'svc-20', 'svc-21', 'svc-22', 'svc-23', 'svc-24', 'svc-25', 'svc-26', 'svc-28', 'svc-29']
+[18:52:24]   Failed svcs:       ['svc-27', 'svc-30']
+[18:52:24] Wrote summary to C:\_git\Cybersecurity\sesdd-experiment\scripts\run_phase34_exp4_results.json
+[18:52:24] === EXP-4 Phase 3+4 end: 2026-04-29T15:52:24.256059Z ===

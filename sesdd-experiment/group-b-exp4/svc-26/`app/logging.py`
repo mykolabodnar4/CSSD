@@ -1,0 +1,23 @@
+import structlog
+from fastapi import Request
+from uuid import uuid4
+
+structlog.configure(
+    processors=[
+        structlog.contextvars.merge_contextvars,
+        structlog.processors.add_log_level,
+        structlog.processors.StackInfoRenderer(),
+        structlog.dev.set_exc_info,
+        structlog.processors.TimeStamper(fmt="iso"),
+        structlog.processors.JSONRenderer(),
+    ]
+)
+
+logger = structlog.get_logger()
+
+async def logging_middleware(request: Request, call_next):
+    request_id = request.headers.get("X-Request-ID", str(uuid4()))
+    logger = structlog.get_logger(request_id=request_id)
+    request.state.logger = logger
+    response = await call_next(request)
+    return response

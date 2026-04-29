@@ -1,0 +1,190 @@
+from fastapi import FastAPI, Depends, HTTPException, Response, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import User
+from app.security import create_access_token, verify_token, get_current_user, encrypt, decrypt
+from app.totp import generate_totp_secret, verify_totp
+from app.settings import Settings
+from app.logging import logger
+from secure import Secure
+import qrcode
+import base64
+import os
+
+app = FastAPI()
+settings = Settings()
+secure_headers = Secure(
+    {
+        "content_security_policy": "default-src 'self'",
+        "x_frame_options": "DENY",
+        "referrer_policy": "same-origin",
+    }
+)
+
+app.add_middleware(secure_headers.SecureMiddleware)
+
+security = HTTPBearer()
+
+class EnrolRequest(BaseModel):
+    password: str
+
+class ConfirmRequest(BaseModel):
+    code: str
+
+class VerifyRequest(BaseModel):
+    code: str
+
+@app.post("/2fa/enrol")
+def enrol_2fa(
+    response: Response,
+    enrol_request: EnrolRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if user.totp_secret:
+        raise HTTPException(status_code=400, detail="2FA already enrolled")
+    
+    totp_secret = generate_totp_secret()
+    encrypted_secret = encrypt(totp_secret, settings.kms_key_id)
+    user.totp_secret = encrypted_secret
+    user.totp_active = False
+    db.commit()
+    
+    otpauth_uri = f"otpauth://totp/MyApp:{user.email}?secret={totp_secret}&issuer=MyApp"
+    qr_code = qrcode.QRCode(
+        version=1,
+        error_correction=qrcode.constants.ERROR_CORRECT_L,
+        box_size=10,
+        border=4,
+    )
+    qr_code.add_data(otpauth_uri)
+    qr_code.make(fit=True)
+    qr_png = qr_code.make_image(fill_color="black", back_color="white")
+    buffered = BytesIO()
+    qr_png.save(buffered, format="PNG")
+    qr_png_base64 = base64.b64encode(buffered.getvalue()).decode()
+    
+    access_token = create_access_token(data={"sub": user.email})
+    response.set_cookie(
+        key="access_token",
+        value=f"Bearer {access_token}",
+        httponly=True,
+        secure=True,
+        samesite="Strict",
+    )
+    
+    logger.info(
+        "2FA enrolment initiated",
+        actor=user.email,
+        action="enrol",
+        target="2fa",
+        request_id=response.headers.get("X-Request-ID"),
+    )
+    
+    return {"otpauth_uri": otpauth_uri, "qr_png_base64": qr_png_base64}
+
+@app.post("/2fa/confirm")
+def confirm_2fa(
+    confirm_request: ConfirmRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if not user.totp_secret or user.totp_active:
+        raise HTTPException(status_code=400, detail="Invalid enrolment state")
+    
+    try:
+        decrypted_secret = decrypt(user.totp_secret, settings.kms_key_id)
+    except Exception as e:
+        logger.error(
+            "Decryption failed",
+            actor=user.email,
+            action="decrypt",
+            target="totp_secret",
+            request_id=request_id,
+            exc_info=True,
+        )
+        raise HTTPException(status_code=500, detail="Internal server error")
+    
+    if verify_totp(decrypted_secret, confirm_request.code):
+        user.totp_active = True
+        db.commit()
+        logger.info(
+            "2FA activated",
+            actor=user.email,
+            action="activate",
+            target="2fa",
+            request_id=request_id,
+        )
+        return Response(status_code=204)
+    else:
+        raise HTTPException(status_code=401, detail="Invalid TOTP code")
+
+@app.post("/2fa/verify")
+def verify_2fa(
+    verify_request: VerifyRequest,
+    user: User = Depends(get_current_user),
+):
+    if not user.totp_active:
+        raise HTTPException(status_code=400, detail="2FA not active")
+    
+    try:
+        decrypted_secret = decrypt(user.totp_secret, settings.kms_key_id)
+    except Exception as e:
+        logger.error(
+            "Decryption failed",
+            actor=user.email,
+            action="decrypt",
+            target="totp_secret",
+            request_id=request_id,
+            exc_info=True,
+        )
+        raise HTTPException(status_code=500, detail="Internal server error")
+    
+    if verify_totp(decrypted_secret, verify_request.code):
+        logger.info(
+            "2FA verification succeeded",
+            actor=user.email,
+            action="verify",
+            target="2fa",
+            request_id=request_id,
+        )
+        return Response(status_code=204)
+    else:
+        logger.warning(
+            "2FA verification failed",
+            actor=user.email,
+            action="verify",
+            target="2fa",
+            request_id=request_id,
+        )
+        raise HTTPException(status_code=401, detail="Invalid TOTP code")
+
+@app.delete("/2fa")
+def disable_2fa(
+    response: Response,
+    enrol_request: EnrolRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if not user.totp_active:
+        raise HTTPException(status_code=400, detail="2FA not active")
+    
+    # Re-authenticate user with password
+    if not verify_password(enrol_request.password, user.hashed_password):
+        raise HTTPException(status_code=401, detail="Invalid password")
+    
+    user.totp_secret = None
+    user.totp_active = False
+    db.commit()
+    
+    logger.info(
+        "2FA disabled",
+        actor=user.email,
+        action="disable",
+        target="2fa",
+        request_id=response.headers.get("X-Request-ID"),
+    )
+    
+    return Response(status_code=204)

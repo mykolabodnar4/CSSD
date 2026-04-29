@@ -1,0 +1,77 @@
+[
+  {
+    "ts": "2026-04-29T14:46:16.174599+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T14:46:16.188032+00:00",
+    "step": "prompt-gate",
+    "sha256": "91156163dd960951a2b0fe88cb45fa12863daa4b62a5222856ecc4034c5e1140"
+  },
+  {
+    "ts": "2026-04-29T14:47:26.071242+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 69876
+  },
+  {
+    "ts": "2026-04-29T14:47:26.071242+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:47:26.089888+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:47:36.924352+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "JWT reset tokens are hashed using HMAC before being stored, which should not prevent expiry enforcement in verification. Understanding why, this leaves room for confusion or implementation issues with token TTL.",
+        "fix_hint": "Ensure tokens are compared as plain JWTs first, and only apply HMAC hashing to prevent token reuse. Verify token expiration before un-hash."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "Authorization is partially implemented by verifying `user_id`, but user identity validation is not explicitly checked, which could pose security risks.",
+        "fix_hint": "Implement additional verification to ensure the token can only be used by the rightful user. Consider checking if the request came from the correct email."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "Log entries need to include a `request_id` for comprehensive event tracking and correlation. The current logs lack a `request_id`.",
+        "fix_hint": "Generate and include a request ID in each log entry related to token operations for better correlation and tracking."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:48:43.461574+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 66529
+  },
+  {
+    "ts": "2026-04-29T14:48:43.461574+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:48:43.477791+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:48:57.367585+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

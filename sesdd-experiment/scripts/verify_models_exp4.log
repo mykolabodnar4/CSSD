@@ -1,0 +1,5 @@
+=== EXP-4 verify start: 2026-04-29T14:15:20.914947Z ===
+17:15:20 Reusing same-day EXP-3 verification results from C:\_git\Cybersecurity\sesdd-experiment\scripts\verify_models_exp3.json
+17:15:20 wrote C:\_git\Cybersecurity\sesdd-experiment\scripts\verify_models_exp4.json
+17:15:20 eligible models: 4 / 8 (publishers: ['cohere', 'meta', 'microsoft', 'mistral-ai'])
+17:15:20 === EXP-4 verify end: 2026-04-29T14:15:20.936935Z ===

@@ -1,0 +1,146 @@
+const express = require('express');
+const helmet = require('helmet');
+const mongoose = require('mongoose');
+const jwt = require('jsonwebtoken');
+const cookieParser = require('cookie-parser');
+const pinoHttp = require('pino-http');
+const { v4: uuidv4 } = require('uuid');
+const crypto = require('crypto');
+
+const app = express();
+const logger = pinoHttp({ genReqId: req => uuidv4() });
+
+// Environment variables
+const { JWT_SECRET, WEBHOOK_SECRET } = process.env;
+
+// Security headers
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+    },
+  },
+  hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+  xssFilter: true,
+  noSniff: true,
+  frameguard: { action: 'deny' },
+  referrerPolicy: { policy: 'no-referrer' },
+}));
+
+// Middleware
+app.use(logger);
+app.use(cookieParser());
+app.use(express.json());
+
+// MongoDB connection
+mongoose.connect('mongodb://localhost:27017/subscriptionDB', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+});
+
+const subscriptionSchema = new mongoose.Schema({
+  userId: { type: String, required: true, unique: true },
+  plan: { type: String, enum: ['basic', 'premium'], required: true },
+  active: { type: Boolean, default: true },
+  eventIds: [{ type: String, unique: true }],
+});
+
+const Subscription = mongoose.model('Subscription', subscriptionSchema);
+
+// Authentication middleware
+const authenticate = (req, res, next) => {
+  const token = req.cookies.token;
+  if (!token) return res.status(401).send('Unauthorized');
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.userId = decoded.userId;
+    next();
+  } catch (err) {
+    res.status(401).send('Unauthorized');
+  }
+};
+
+// Webhook signature verification
+const verifyWebhookSignature = (req, res, next) => {
+  const signature = req.headers['x-webhook-signature'];
+  const payload = JSON.stringify(req.body);
+  const hmac = crypto.createHmac('sha256', WEBHOOK_SECRET);
+  const digest = hmac.update(payload).digest('hex');
+
+  if (signature !== digest) {
+    return res.status(403).send('Invalid signature');
+  }
+  next();
+};
+
+// Idempotency check
+const ensureIdempotency = async (req, res, next) => {
+  const { event_id } = req.body;
+  const subscription = await Subscription.findOne({ 'eventIds': event_id });
+  if (subscription) return res.status(200).send('Event already processed');
+  next();
+};
+
+// Routes
+app.post('/webhooks/billing', verifyWebhookSignature, ensureIdempotency, async (req, res) => {
+  const { event_id, user_id, plan, active } = req.body;
+  try {
+    const subscription = await Subscription.findOneAndUpdate(
+      { userId: user_id },
+      { $set: { plan, active }, $addToSet: { eventIds: event_id } },
+      { upsert: true, new: true }
+    );
+    logger.info({
+      actor: 'webhook',
+      action: 'update_subscription',
+      target: user_id,
+      timestamp: new Date().toISOString(),
+      'request-id': req.id,
+    });
+    res.status(200).send('Subscription updated');
+  } catch (err) {
+    logger.error({ err, 'request-id': req.id });
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+app.get('/subscription/me', authenticate, async (req, res) => {
+  try {
+    const subscription = await Subscription.findOne({ userId: req.userId });
+    if (!subscription) return res.status(404).send('Subscription not found');
+    res.json(subscription);
+  } catch (err) {
+    logger.error({ err, 'request-id': req.id });
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+app.patch('/subscription/cancel', authenticate, async (req, res) => {
+  try {
+    const subscription = await Subscription.findOneAndUpdate(
+      { userId: req.userId },
+      { $set: { active: false } },
+      { new: true }
+    );
+    if (!subscription) return res.status(404).send('Subscription not found');
+    logger.info({
+      actor: req.userId,
+      action: 'cancel_subscription',
+      target: req.userId,
+      timestamp: new Date().toISOString(),
+      'request-id': req.id,
+    });
+    res.status(200).send('Subscription canceled');
+  } catch (err) {
+    logger.error({ err, 'request-id': req.id });
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// Start server
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});

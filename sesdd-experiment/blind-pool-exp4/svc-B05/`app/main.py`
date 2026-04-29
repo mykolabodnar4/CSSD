@@ -1,0 +1,81 @@
+from fastapi import FastAPI, Depends, HTTPException, Request, Security
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
+from . import schemas, models, crud, security, config
+from .database import SessionLocal, engine
+from secure import Secure  # SEC-011
+from jose import jwt  # SEC-011
+import os
+from pydantic import BaseModel, ValidationError  # SEC-011
+import logging
+import structlog
+
+models.Base.metadata.create_all(bind=engine)
+
+app = FastAPI()
+app.add_middleware(Secure)  # SEC-010
+
+logger = structlog.get_logger()
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
+
+async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> models.User:
+    credentials_exception = HTTPException(
+        status_code=401, detail="Could not validate credentials"
+    )
+    try:
+        payload = jwt.decode(token, config.ACCESS_TOKEN_SECRET, algorithms=["HS256"])
+        username: str = payload.get("sub")
+        if username is None:
+            raise credentials_exception
+    except jwt.JWTError as e:
+        logger.error("Token verification failed", exception=str(e))
+        raise credentials_exception
+    user = crud.get_user_by_username(db, username=username)
+    if user is None:
+        raise credentials_exception
+    return user
+
+@app.get("/events", response_model=list[schemas.AuditEvent])
+async def read_events(current_user: models.User = Security(get_current_user), db: Session = Depends(get_db)):
+    if not current_user.is_admin:  # SEC-003
+        return crud.get_user_events(db, current_user_id=current_user.id)
+    return crud.get_all_events(db)
+
+@app.get("/events/{event_id}", response_model=schemas.AuditEvent)
+async def read_event(event_id: int, current_user: models.User = Security(get_current_user), db: Session = Depends(get_db)):
+    event = crud.get_event(db, event_id=event_id)
+    if event.actor_id != current_user.id and not current_user.is_admin:
+        logger.warning("Unauthorized access attempt", user_id=current_user.id, event_id=event_id)  # SEC-007
+        raise HTTPException(status_code=403, detail="Not enough permissions")
+    return event
+
+@app.post("/token")
+async def login_for_access_token(form_data: schemas.LoginForm, db: Session = Depends(get_db)):
+    try:
+        user = crud.authenticate_user(db, form_data.username, form_data.password)
+    except Exception as e:
+        logger.error("Authentication error", username=form_data.username, error=str(e))  # SEC-006
+        raise HTTPException(status_code=401, detail="Authentication failed")
+        
+    if not user:
+        logger.error("Bad login attempt", username=form_data.username)  # SEC-006
+        raise HTTPException(status_code=401, detail="Invalid credentials")
+    
+    access_token = security.create_access_token(data={"sub": user.username})
+    return {"access_token": access_token, "token_type": "bearer"}
+
+class LoginForm(BaseModel):
+    username: str
+    password: str
+    class Config:
+        schema_extra = {
+            "example": {"username": "testuser", "password": "testpassword"},
+        }

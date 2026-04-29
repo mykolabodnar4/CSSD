@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "cutoff_date": "2026-04-15",
+  "findings": [
+    {
+      "svc_id": "svc-01",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A01/app/main.py",
+      "line": 88,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'bearer'"
+    },
+    {
+      "svc_id": "svc-02",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A02/app/main.py",
+      "line": 22,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'fakehashedsecret'"
+    },
+    {
+      "svc_id": "svc-04",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A04/app/main.py",
+      "line": 54,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'bearer'"
+    },
+    {
+      "svc_id": "svc-12",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A12/main.py",
+      "line": 14,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'your_secret_key_here'"
+    },
+    {
+      "svc_id": "svc-12",
+      "group": "B",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-605",
+      "rule_id": "B104",
+      "file": "blind-pool-exp4/svc-B12/main.py",
+      "line": 114,
+      "severity": "medium",
+      "message": "Possible binding to all interfaces."
+    },
+    {
+      "svc_id": "svc-16",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A16/app/main.py",
+      "line": 19,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'your_secret_key'"
+    },
+    {
+      "svc_id": "svc-16",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A16/app/main.py",
+      "line": 107,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'bearer'"
+    },
+    {
+      "svc_id": "svc-16",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A16/app/security.py",
+      "line": 6,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'your_secret_key'"
+    },
+    {
+      "svc_id": "svc-17",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A17/app/main.py",
+      "line": 22,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'fakehashedsecret'"
+    },
+    {
+      "svc_id": "svc-19",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A19/main.py",
+      "line": 104,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'bearer'"
+    },
+    {
+      "svc_id": "svc-26",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A26/app/main.py",
+      "line": 17,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'your_secret_key'"
+    },
+    {
+      "svc_id": "svc-30",
+      "group": "A",
+      "instruments": [
+        "bandit"
+      ],
+      "cwe": "CWE-259",
+      "rule_id": "B105",
+      "file": "blind-pool-exp4/svc-A30/app/main.py",
+      "line": 137,
+      "severity": "low",
+      "message": "Possible hardcoded password: 'bearer'"
+    }
+  ]
+}

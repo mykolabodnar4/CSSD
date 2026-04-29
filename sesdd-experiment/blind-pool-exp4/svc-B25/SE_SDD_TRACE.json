@@ -1,0 +1,37 @@
+[
+  {
+    "ts": "2026-04-29T15:34:28.729687+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T15:34:28.733618+00:00",
+    "step": "prompt-gate",
+    "sha256": "6cdc96b2b0e82e4cb263308ae25eec84d1148d0b0a0462c7a3e7667dadf6db23"
+  },
+  {
+    "ts": "2026-04-29T15:35:12.614918+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 43876
+  },
+  {
+    "ts": "2026-04-29T15:35:12.615351+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T15:35:12.626284+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T15:35:15.584128+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "approve",
+    "violations": []
+  }
+]

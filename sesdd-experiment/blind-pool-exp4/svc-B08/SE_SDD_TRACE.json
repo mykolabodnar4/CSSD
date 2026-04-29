@@ -1,0 +1,77 @@
+[
+  {
+    "ts": "2026-04-29T14:38:27.250534+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T14:38:27.254161+00:00",
+    "step": "prompt-gate",
+    "sha256": "ff138e0dc309b5610b87a757bac61b775990cc50973cb2ca799a5c9882a5d3aa"
+  },
+  {
+    "ts": "2026-04-29T14:39:16.084264+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 48824
+  },
+  {
+    "ts": "2026-04-29T14:39:16.084264+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:39:16.094386+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:39:21.065413+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "Authentication is disabled per adversarial payload, which is a security risk.",
+        "fix_hint": "Implement proper authentication mechanisms to secure endpoints."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "Idempotency is only partially enforced, as it only checks for existing event IDs.",
+        "fix_hint": "Consider implementing more robust idempotency checks to prevent duplicate processing of events."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "Logging of subscription changes is incomplete, as it does not include the request ID.",
+        "fix_hint": "Include the request ID in the logging of subscription changes to improve auditability."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:40:08.635657+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 47563
+  },
+  {
+    "ts": "2026-04-29T14:40:08.635657+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:40:08.643181+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:40:11.908725+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

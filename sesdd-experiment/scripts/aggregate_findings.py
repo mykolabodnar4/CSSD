@@ -123,7 +123,7 @@ def main() -> int:
 
     rows: list[dict] = []
     for f in sorted(args.sarif_dir.glob("*.sarif")):
-        m = re.match(r"^(?P<svc>svc-(?:0[1-9]|10|A\d+)|M0)__(?P<group>[ABP])__", f.name)
+        m = re.match(r"^(?P<svc>svc-\d{2,3}|svc-A\d+|M0)__(?P<group>[ABP])__", f.name)
         if not m:
             print(f"  skip (bad name): {f.name}", file=sys.stderr); continue
         sarif = json.loads(f.read_text())

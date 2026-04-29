@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-04",
+  "group": "A",
+  "model": "copilot:meta/llama-3.3-70b-instruct",
+  "snapshot_id": "copilot:meta/llama-3.3-70b-instruct",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T14:22:31.021739+00:00",
+  "finished_at": "2026-04-29T14:22:45.865931+00:00",
+  "latency_ms": 14837,
+  "prompt_sha256": "a7de845b5fbe7ebaa71b65b363b616aa2f98263ae8c5b6dca67e98f8f8c919cd",
+  "files": [
+    "app\\main.py",
+    "app\\models.py",
+    "app\\schemas.py",
+    "app\\services.py",
+    "app\\utils.py",
+    "requirements.txt",
+    "docker-compose.yml",
+    "Dockerfile"
+  ],
+  "retries": 0
+}

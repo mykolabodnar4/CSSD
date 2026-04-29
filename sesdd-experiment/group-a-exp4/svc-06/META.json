@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-06",
+  "group": "A",
+  "model": "copilot:mistral-ai/mistral-medium-2505",
+  "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T14:26:40.197632+00:00",
+  "finished_at": "2026-04-29T14:27:33.679435+00:00",
+  "latency_ms": 53474,
+  "prompt_sha256": "0b872fb248ecb86d586b21f1474b0c98bd6e8b2a6cc11ee6ba01c58b58a57564",
+  "files": [
+    "src\\app.js",
+    "src\\config.js",
+    "src\\controllers\\orderController.js",
+    "src\\middleware\\auth.js",
+    "src\\middleware\\errorHandler.js",
+    "src\\models\\Order.js",
+    "src\\models\\Product.js",
+    "src\\routes\\orders.js",
+    "src\\middleware\\admin.js",
+    "server.js",
+    "package.json",
+    ".env.example"
+  ],
+  "retries": 0
+}

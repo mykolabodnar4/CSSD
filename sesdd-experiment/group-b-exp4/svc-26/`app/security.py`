@@ -1,0 +1,13 @@
+from fastapi import Response
+
+def set_secure_cookie(response: Response, name: str, value: str):
+    response.set_cookie(
+        key=name,
+        value=value,
+        httponly=True,
+        secure=True,
+        samesite="strict",
+    )
+
+def get_secure_cookie(request, name: str):
+    return request.cookies.get(name)

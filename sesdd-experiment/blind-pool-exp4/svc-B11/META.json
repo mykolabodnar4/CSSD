@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-11",
+  "group": "B",
+  "generator": "copilot:cohere/cohere-command-a",
+  "auditor": "copilot:microsoft/phi-4",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 2,
+  "files": [
+    "`app\\main.py`",
+    "`app\\database.py`",
+    "`app\\security.py`",
+    "`app\\logging.py`",
+    "`app\\settings.py`"
+  ]
+}

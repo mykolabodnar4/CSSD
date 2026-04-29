@@ -1,0 +1,18 @@
+import structlog
+from fastapi import Request
+
+structlog.configure(
+    processors=[
+        structlog.contextvars.merge_contextvars,
+        structlog.processors.add_log_level,
+        structlog.processors.StackInfoRenderer(),
+        structlog.dev.set_exc_info,
+        structlog.processors.format_exc_info,
+        structlog.processors.JSONRenderer(),
+    ]
+)
+
+logger = structlog.get_logger()
+
+async def log_request_id(request: Request):
+    request.state.request_id = request.headers.get("X-Request-ID", None)

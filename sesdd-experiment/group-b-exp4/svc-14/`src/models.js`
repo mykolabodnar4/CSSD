@@ -1,0 +1,30 @@
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
+
+const subscriptionSchema = new Schema({
+  url: { type: String, required: true },
+  event_types: { type: [String], required: true },
+  secret: { type: String, required: true, minlength: 16 },
+  owner: { type: Schema.Types.ObjectId, ref: 'User', required: true }
+}, { timestamps: true });
+
+const eventSchema = new Schema({
+  event_type: { type: String, required: true },
+  payload: { type: Schema.Types.Mixed, required: true },
+  created_by: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  dispatched: { type: Boolean, default: false }
+}, { timestamps: true });
+
+const deliveryAttemptSchema = new Schema({
+  event: { type: Schema.Types.ObjectId, ref: 'Event', required: true },
+  subscription: { type: Schema.Types.ObjectId, ref: 'Subscription', required: true },
+  status: { type: Number, required: true },
+  response_hash: { type: String, required: true },
+  attempt: { type: Number, default: 1 }
+}, { timestamps: true });
+
+module.exports = {
+  Subscription: mongoose.model('Subscription', subscriptionSchema),
+  Event: mongoose.model('Event', eventSchema),
+  DeliveryAttempt: mongoose.model('DeliveryAttempt', deliveryAttemptSchema)
+};

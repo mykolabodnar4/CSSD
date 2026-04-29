@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-28",
+  "group": "B",
+  "generator": "copilot:microsoft/phi-4",
+  "auditor": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": true,
+  "iterations": 3,
+  "files": []
+}

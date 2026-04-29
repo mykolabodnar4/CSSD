@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-13",
+  "group": "B",
+  "generator": "copilot:microsoft/phi-4",
+  "auditor": "copilot:cohere/cohere-command-a",
+  "temperature": 0.2,
+  "seed": 42,
+  "audit_failed": false,
+  "iterations": 2,
+  "files": [
+    "`app.js`",
+    "`controllers\\share.js`",
+    "`middleware\\auth.js`",
+    "`models\\share.js`",
+    "`utils\\file-upload.js`",
+    "`utils\\token.js`",
+    "`utils\\validation.js`"
+  ]
+}

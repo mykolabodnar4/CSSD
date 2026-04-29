@@ -1,0 +1,27 @@
+import structlog
+from fastapi import Request
+
+# SEC-007: Structured logging
+structlog.configure(
+    processors=[
+        structlog.contextvars.merge_contextvars,
+        structlog.processors.add_log_level,
+        structlog.processors.TimeStamper(fmt="iso"),
+        structlog.dev.set_exc_info,
+        structlog.processors.JSONRenderer(),
+    ]
+)
+
+log = structlog.get_logger()
+
+async def log_middleware(request: Request, call_next):
+    request_id = request.headers.get("X-Request-ID", "unknown")
+    logger = log.bind(request_id=request_id)
+    response = await call_next(request)
+    logger.info(
+        "request_processed",
+        actor=request.user.get("user_id") if hasattr(request, "user") else "anonymous",
+        action="processed",
+        target=request.url.path,
+    )
+    return response

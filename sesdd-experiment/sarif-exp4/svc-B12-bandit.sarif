@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "bandit",
+          "rules": [
+            {
+              "id": "B104",
+              "name": "hardcoded_bind_all_interfaces",
+              "shortDescription": {
+                "text": "hardcoded_bind_all_interfaces"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-605"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "B104",
+          "level": "medium",
+          "message": {
+            "text": "Possible binding to all interfaces."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "blind-pool-exp4/svc-B12/main.py"
+                },
+                "region": {
+                  "startLine": 114
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

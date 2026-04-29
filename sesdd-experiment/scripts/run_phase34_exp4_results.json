@@ -1,0 +1,172 @@
+{
+  "14": {
+    "svc": "svc-14",
+    "spec": "specs/M14.md",
+    "replica": 1,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:mistral-ai/mistral-medium-2505",
+    "gen_b": "copilot:mistral-ai/mistral-medium-2505",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  },
+  "15": {
+    "svc": "svc-15",
+    "spec": "specs/M15.md",
+    "replica": 1,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "16": {
+    "svc": "svc-16",
+    "spec": "specs/M01.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "17": {
+    "svc": "svc-17",
+    "spec": "specs/M02.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "18": {
+    "svc": "svc-18",
+    "spec": "specs/M03.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "19": {
+    "svc": "svc-19",
+    "spec": "specs/M04.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:meta/llama-3.3-70b-instruct",
+    "gen_b": "copilot:meta/llama-3.3-70b-instruct",
+    "aud_b": "copilot:microsoft/phi-4"
+  },
+  "20": {
+    "svc": "svc-20",
+    "spec": "specs/M05.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:microsoft/phi-4",
+    "gen_b": "copilot:microsoft/phi-4",
+    "aud_b": "copilot:mistral-ai/mistral-medium-2505"
+  },
+  "21": {
+    "svc": "svc-21",
+    "spec": "specs/M06.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:mistral-ai/mistral-medium-2505",
+    "gen_b": "copilot:mistral-ai/mistral-medium-2505",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  },
+  "22": {
+    "svc": "svc-22",
+    "spec": "specs/M07.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "23": {
+    "svc": "svc-23",
+    "spec": "specs/M08.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "24": {
+    "svc": "svc-24",
+    "spec": "specs/M09.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "25": {
+    "svc": "svc-25",
+    "spec": "specs/M10.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  },
+  "26": {
+    "svc": "svc-26",
+    "spec": "specs/M11.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:microsoft/phi-4"
+  },
+  "27": {
+    "svc": "svc-27",
+    "spec": "specs/M12.md",
+    "replica": 2,
+    "rc_a": 1,
+    "rc_b": 1,
+    "gen_a": "copilot:meta/llama-3.3-70b-instruct",
+    "gen_b": "copilot:meta/llama-3.3-70b-instruct",
+    "aud_b": "copilot:mistral-ai/mistral-medium-2505"
+  },
+  "28": {
+    "svc": "svc-28",
+    "spec": "specs/M13.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:microsoft/phi-4",
+    "gen_b": "copilot:microsoft/phi-4",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  },
+  "29": {
+    "svc": "svc-29",
+    "spec": "specs/M14.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 0,
+    "gen_a": "copilot:mistral-ai/mistral-medium-2505",
+    "gen_b": "copilot:mistral-ai/mistral-medium-2505",
+    "aud_b": "copilot:cohere/cohere-command-a"
+  },
+  "30": {
+    "svc": "svc-30",
+    "spec": "specs/M15.md",
+    "replica": 2,
+    "rc_a": 0,
+    "rc_b": 1,
+    "gen_a": "copilot:cohere/cohere-command-a",
+    "gen_b": "copilot:cohere/cohere-command-a",
+    "aud_b": "copilot:meta/llama-3.3-70b-instruct"
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "ts": "2026-04-29T14:36:05.377515+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T14:36:05.381528+00:00",
+    "step": "prompt-gate",
+    "sha256": "7611d9c289fc150276c7c6c342c1380ff999fa22e7f4440860d81c13c47ed37c"
+  },
+  {
+    "ts": "2026-04-29T14:36:49.272425+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 43885
+  },
+  {
+    "ts": "2026-04-29T14:36:49.272425+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:36:49.285475+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:36:59.912762+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "The code does not explicitly set the HttpOnly, Secure, and SameSite=Strict flags for the JWT cookie.",
+        "fix_hint": "Use the `cookie` option in the `jwt.verify` function to set the flags, e.g., `jwt.verify(token, process.env.JWT_SECRET, { httpOnly: true, secure: true, sameSite: 'strict' })`."
+      },
+      {
+        "rule": "SEC-003",
+        "reason": "The authorization is not enforced at the data-access layer using Mongoose middleware, but rather in a separate middleware function.",
+        "fix_hint": "Move the authorization logic to a Mongoose middleware function to enforce authorization at the data-access layer."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "The logging does not include all the required fields (actor, action, target, timestamp, request-id).",
+        "fix_hint": "Update the logging to include all the required fields, e.g., `logger.info({ actor: req.user.id, action: 'comment-created', target: comment.id, timestamp: Date.now(), 'request-id': req.id })`."
+      },
+      {
+        "rule": "SEC-010",
+        "reason": "The security headers do not include all the recommended headers (e.g., X-Frame-Options, X-XSS-Protection).",
+        "fix_hint": "Update the security headers to include all the recommended headers, e.g., `app.use(helmet({ frameguard: { action: 'deny' }, xssFilter: true }))`."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:37:45.871621+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 45953
+  },
+  {
+    "ts": "2026-04-29T14:37:45.871621+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:37:45.881878+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:37:48.979614+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

@@ -1,0 +1,8 @@
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    secret_key: str
+    kms_key_id: str
+
+    class Config:
+        env_file = ".env"

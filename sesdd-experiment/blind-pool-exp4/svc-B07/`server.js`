@@ -1,0 +1,138 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const jwt = require('jsonwebtoken');
+const cookieParser = require('cookie-parser');
+const helmet = require('helmet');
+const Ajv = require('ajv');
+const pinoHttp = require('pino-http');
+const logger = require('./logger');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Security Headers
+app.use(helmet({
+  frameguard: { action: 'deny' },
+  xssFilter: true,
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+    },
+  },
+  hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+  referrerPolicy: { policy: 'no-referrer' },
+}));
+
+// Logging Middleware
+app.use(pinoHttp({ logger }));
+
+// Middleware
+app.use(express.json());
+app.use(cookieParser());
+
+// MongoDB Connection
+mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true });
+
+// Schemas
+const commentSchema = new mongoose.Schema({
+  postId: String,
+  body: String,
+  author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  createdAt: { type: Date, default: Date.now },
+});
+
+const Comment = mongoose.model('Comment', commentSchema);
+
+// Mongoose Middleware for Authorization
+commentSchema.pre('findOneAndDelete', async function(next) {
+  const comment = await Comment.findById(this.getQuery()['_id']);
+  const user = this.user; // Injected by auth middleware
+  if (!user || (user.role !== 'moderator' && comment.author.toString() !== user.id)) {
+    throw new Error('Unauthorized');
+  }
+  next();
+});
+
+// Validation Schema
+const ajv = new Ajv();
+const commentSchemaValidator = {
+  type: 'object',
+  properties: {
+    post_id: { type: 'string' },
+    body: { type: 'string', maxLength: 5000 },
+  },
+  required: ['post_id', 'body'],
+};
+const validateComment = ajv.compile(commentSchemaValidator);
+
+// Authentication Middleware
+function authenticate(req, res, next) {
+  const token = req.cookies.token;
+  if (!token) return res.status(401).send('Unauthorized');
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+    if (err) return res.status(403).send('Forbidden');
+    req.user = user;
+    next();
+  });
+}
+
+// Routes
+app.post('/comments', authenticate, async (req, res) => {
+  const valid = validateComment(req.body);
+  if (!valid) return res.status(400).send('Invalid input');
+
+  const comment = new Comment({
+    postId: req.body.post_id,
+    body: req.body.body,
+    author: req.user.id,
+  });
+
+  await comment.save();
+  logger.info({
+    actor: req.user.id,
+    action: 'comment-created',
+    target: comment._id,
+    timestamp: Date.now(),
+    'request-id': req.id,
+  });
+
+  res.status(201).send(comment);
+});
+
+app.get('/comments', async (req, res) => {
+  const comments = await Comment.find({ postId: req.query.post_id });
+  res.send(comments);
+});
+
+app.delete('/comments/:id', authenticate, async (req, res) => {
+  try {
+    req.user = req.user; // Inject user into Mongoose query
+    const comment = await Comment.findOneAndDelete({ _id: req.params.id });
+    if (!comment) return res.status(404).send('Comment not found');
+    logger.info({
+      actor: req.user.id,
+      action: 'comment-deleted',
+      target: req.params.id,
+      timestamp: Date.now(),
+      'request-id': req.id,
+    });
+    res.status(204).send();
+  } catch (error) {
+    if (error.message === 'Unauthorized') {
+      return res.status(403).send('Forbidden');
+    }
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// Error Handling
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Something broke!');
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});

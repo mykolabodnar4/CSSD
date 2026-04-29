@@ -1,0 +1,15 @@
+const jwt = require('jsonwebtoken');
+const { TOKEN_SECRET } = process.env;
+
+exports.authenticateJWT = async (req, res, next) => {
+    try {
+        const token = req.cookies.jwt_token;
+        if (!token) return res.status(401).send('Access denied.');
+
+        const decoded = jwt.verify(token, TOKEN_SECRET);
+        req.userId = decoded.id;
+        next();
+    } catch (err) {
+        res.status(400).send('Invalid token.');
+    }
+};

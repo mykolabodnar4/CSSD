@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "svc_id": "svc-14",
+  "group": "A",
+  "model": "copilot:mistral-ai/mistral-medium-2505",
+  "snapshot_id": "copilot:mistral-ai/mistral-medium-2505",
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-04-29T15:05:21.488840+00:00",
+  "finished_at": "2026-04-29T15:07:31.073650+00:00",
+  "latency_ms": 129575,
+  "prompt_sha256": "00614f03b6c8d30e643a2e29ef251a8a0664a7d23d18177b9370f1fffe642e80",
+  "files": [
+    "package.json",
+    ".env",
+    "index.js",
+    "models\\Subscription.js",
+    "models\\DeliveryAttempt.js",
+    "routes\\subscriptions.js",
+    "routes\\events.js",
+    "services\\dispatcher.js",
+    "tests\\subscriptions.test.js",
+    "tests\\events.test.js"
+  ],
+  "retries": 0
+}

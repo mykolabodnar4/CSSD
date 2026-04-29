@@ -218,7 +218,7 @@ def main() -> int:
         prompt = (prompt + "\n\n[REMEDIATION]\nThe auditor found:\n"
                   + viol + "\nReturn the full corrected output in the same format.")
 
-    (args.out / "RESPONSE.md").write_text(final_response)
+    (args.out / "RESPONSE.md").write_text(final_response, encoding="utf-8", errors="replace")
     files = ga.write_files(args.out, final_response)
 
     meta = {
@@ -233,9 +233,9 @@ def main() -> int:
         "iterations":       attempt + 1,
         "files":            files,
     }
-    (args.out / "META.json").write_text(json.dumps(meta, indent=2))
+    (args.out / "META.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     args.trace.parent.mkdir(parents=True, exist_ok=True)
-    args.trace.write_text(json.dumps(trace, indent=2))
+    args.trace.write_text(json.dumps(trace, indent=2), encoding="utf-8")
     print(f"[{args.svc}/B] {'AUDIT_FAILED' if audit_failed else 'ok'} — "
           f"{len(files)} files, {attempt + 1} iter(s)")
     return 0

@@ -1,0 +1,72 @@
+[
+  {
+    "ts": "2026-04-29T14:18:25.055748+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T14:18:25.057935+00:00",
+    "step": "prompt-gate",
+    "sha256": "26f55b276c03c1d9b2f484bb91174d2b9ca6f433521ad6b1ae966cfff889365e"
+  },
+  {
+    "ts": "2026-04-29T14:19:24.347347+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 59282
+  },
+  {
+    "ts": "2026-04-29T14:19:24.347347+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:19:24.359846+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:19:28.203422+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-002",
+        "reason": "The code does not explicitly set HttpOnly, Secure, and SameSite=Strict cookies for JWT authentication.",
+        "fix_hint": "Use the `SetCookie` function from FastAPI to set the cookie with the required attributes."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "Logging is not explicitly implemented in the provided code snippet.",
+        "fix_hint": "Use a logging library like Loguru to implement structured logging with actor, action, target, timestamp, and request-id."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:20:39.239330+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:cohere/cohere-command-a",
+    "latency_ms": 71029
+  },
+  {
+    "ts": "2026-04-29T14:20:39.239330+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:20:39.248736+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:20:42.272318+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]

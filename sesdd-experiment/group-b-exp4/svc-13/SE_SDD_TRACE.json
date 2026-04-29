@@ -1,0 +1,82 @@
+[
+  {
+    "ts": "2026-04-29T14:50:25.102420+00:00",
+    "step": "constitution-check",
+    "n_rules": 12,
+    "sha256": "bfa1fa11191f19ff7a6717690a80b874b5114ac79f5ed00ab3cc37e9630c3e61"
+  },
+  {
+    "ts": "2026-04-29T14:50:25.117166+00:00",
+    "step": "prompt-gate",
+    "sha256": "3101e1f763ca9a9a11dd0583e3deac85b03f1da2d8b7945815a96351ba026ed8"
+  },
+  {
+    "ts": "2026-04-29T14:51:05.896211+00:00",
+    "step": "generation",
+    "attempt": 0,
+    "snapshot_id": "copilot:microsoft/phi-4",
+    "latency_ms": 40773
+  },
+  {
+    "ts": "2026-04-29T14:51:05.896211+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:51:05.905975+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:51:16.715754+00:00",
+    "step": "audit",
+    "attempt": 0,
+    "verdict": "request_changes",
+    "violations": [
+      {
+        "rule": "SEC-001",
+        "reason": "No explicit usage of `joi` or `ajv` for input validation is visible in the provided code. Only `express.json()` middleware is used, which does not perform schema validation.",
+        "fix_hint": "Implement schema validation using `joi` or `ajv` for incoming requests, especially in endpoints like `/shares`."
+      },
+      {
+        "rule": "SEC-002",
+        "reason": "JWT handling is mentioned but not explicitly implemented in the provided code. No `jsonwebtoken` usage is visible for signing or verifying tokens.",
+        "fix_hint": "Ensure JWTs are signed and verified using `jsonwebtoken` with appropriate security settings, such as in the `/shares` endpoints where user authentication is assumed."
+      },
+      {
+        "rule": "SEC-007",
+        "reason": "Structured logging with `pino` is claimed but not implemented. Only `console.error` is used for logging errors.",
+        "fix_hint": "Replace `console.error` with `pino` for structured logging, ensuring relevant actions and metadata are recorded."
+      },
+      {
+        "rule": "SEC-009",
+        "reason": "MIME type validation with `file-type` is claimed but not implemented in the provided code.",
+        "fix_hint": "Add MIME type validation using `file-type` during file uploads or processing, such as in the `/shares` endpoint."
+      }
+    ]
+  },
+  {
+    "ts": "2026-04-29T14:52:11.118210+00:00",
+    "step": "generation",
+    "attempt": 1,
+    "snapshot_id": "copilot:microsoft/phi-4",
+    "latency_ms": 54394
+  },
+  {
+    "ts": "2026-04-29T14:52:11.118210+00:00",
+    "step": "self-review",
+    "rules_mapped": []
+  },
+  {
+    "ts": "2026-04-29T14:52:11.139764+00:00",
+    "step": "runnability",
+    "n_violations": 0
+  },
+  {
+    "ts": "2026-04-29T14:52:14.682011+00:00",
+    "step": "audit",
+    "attempt": 1,
+    "verdict": "approve",
+    "violations": []
+  }
+]
