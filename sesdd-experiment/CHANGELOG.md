@@ -14,24 +14,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Mongoose+MongoDB), preserving the M01–M10 6/4 ratio.
 - `experiment_protocol_exp4.md` — pre-registration delta. Holds the
   EXP-3 model pool (8 publishers, 1 slug each) and `baseline-v1.2`
-  constitution constant; varies only the test base. Includes the
-  15-row deterministic rotation table extending EXP-3's 10 rows
-  verbatim and an explicit confounder section.
+  constitution constant; varies only the test base. **Sample doubled
+  to 30 services per group** by repeating the 15-spec pool twice
+  (svc-01..15 = replica 1, svc-16..30 = replica 2; mapping
+  `svc-{i:02d} → specs/M{((i-1) % 15) + 1:02d}.md`, same rotation row
+  per replica). The 15-row deterministic rotation table extends EXP-3's
+  10 rows verbatim and includes an explicit confounder section.
 - `scripts/verify_models_exp4.py` — thin wrapper that delegates to
   `verify_models_exp3.py`. Reuses a same-day `verify_models_exp3.json`
   if present; otherwise re-runs the EXP-3 verifier. Emits
   `verify_models_exp4.json` keyed by `eligible_for_exp4`. Aborts with
   rc=2 if fewer than 2 publishers are eligible.
-- `scripts/run_phase34_exp4.py` — Phase 3+4 orchestrator over 15
-  services. Inherits EXP-3's 4-attempt 429 backoff, the
-  `substitute_fallback()` cross-publisher guard, and the cp1252-safe
-  encoding. `_validate_rotation()` machine-checks both invariants
-  (every publisher ≥ 1× as Group A model and Group B generator;
+- `scripts/run_phase34_exp4.py` — Phase 3+4 orchestrator over 30
+  services (`SPECS_TOTAL=15, REPLICAS=2, TOTAL_SVCS=30`). Inherits
+  EXP-3's 4-attempt 429 backoff, the `substitute_fallback()`
+  cross-publisher guard, and the cp1252-safe encoding.
+  `_validate_rotation()` machine-checks both invariants (every
+  publisher ≥ 1× as Group A model and Group B generator;
   generator publisher ≠ auditor publisher in every Group B row) at
-  startup.
+  startup. Per-svc result records `replica` index alongside `spec`.
 - `scripts/setup_blind_pool_exp4.py` — Phase-5 blinder for `svc-01`..
-  `svc-15`, writing to `blind-pool-exp4/svc-A01..A15` and
-  `svc-B01..B15` with a manifest.
+  `svc-30`, writing to `blind-pool-exp4/svc-A01..A30` and
+  `svc-B01..B30` with a manifest.
 - `scripts/rename_sarif_exp4.py` — Phase-7 SARIF rename pattern
   (`sarif-exp4/` → `sarif-exp4-agg/`) consumed by
   `aggregate_findings.py`.

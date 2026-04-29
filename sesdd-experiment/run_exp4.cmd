@@ -14,7 +14,8 @@ CD /D "%ROOT%"
 ECHO.
 ECHO ============================================================
 ECHO  EXP-4 Master Runner (8 publishers, constitution baseline-v1.2,
-ECHO                       extended test base M01-M15 = 15 services)
+ECHO                       extended test base M01-M15 replicated twice
+ECHO                       = 15 specs x 2 replicas = 30 services per group)
 ECHO  Started: %DATE% %TIME%
 ECHO ============================================================
 ECHO.
@@ -48,7 +49,7 @@ ECHO Phase 0 complete. See scripts\verify_models_exp4.json
 ECHO.
 
 REM --- Phase 3+4: Generation --------------------------------------------------
-ECHO [Phase 3+4] Running group generation for svc-01..svc-15 (this will take 45-240 min)...
+ECHO [Phase 3+4] Running group generation for svc-01..svc-30 (15 specs × 2 replicas; this will take 90-480 min)...
 python scripts\run_phase34_exp4.py
 IF ERRORLEVEL 1 (
     ECHO Phase 3+4 completed with some failures. Check scripts\run_phase34_exp4.log
@@ -100,7 +101,7 @@ ECHO.
 
 REM --- Phase 8: Statistics ----------------------------------------------------
 ECHO [Phase 8] Computing statistics...
-SET SVC_LIST=svc-01,svc-02,svc-03,svc-04,svc-05,svc-06,svc-07,svc-08,svc-09,svc-10,svc-11,svc-12,svc-13,svc-14,svc-15
+SET SVC_LIST=svc-01,svc-02,svc-03,svc-04,svc-05,svc-06,svc-07,svc-08,svc-09,svc-10,svc-11,svc-12,svc-13,svc-14,svc-15,svc-16,svc-17,svc-18,svc-19,svc-20,svc-21,svc-22,svc-23,svc-24,svc-25,svc-26,svc-27,svc-28,svc-29,svc-30
 
 python scripts\run_phase8.py ^
     --label EXP-4 ^
@@ -119,8 +120,8 @@ ECHO ============================================================
 ECHO  EXP-4 COMPLETE
 ECHO  Finished: %DATE% %TIME%
 ECHO  Outputs:
-ECHO    group-a-exp4\         Group A generated services (svc-01..15)
-ECHO    group-b-exp4\         Group B (SE-SDD) generated services (svc-01..15)
+ECHO    group-a-exp4\         Group A generated services (svc-01..30)
+ECHO    group-b-exp4\         Group B (SE-SDD) generated services (svc-01..30)
 ECHO    blind-pool-exp4\      Blinded pool for scanning
 ECHO    sarif-exp4\           SARIF scanner outputs
 ECHO    report\findings_exp4.csv         Aggregated findings

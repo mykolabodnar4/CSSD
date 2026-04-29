@@ -3,9 +3,11 @@
 
 EXP-4 reuses the EXP-3 model pool (8 publishers, 1 slug each) and the
 EXP-3 / baseline-v1.2 constitution; the only changed axis is the test
-base (15 specs M01-M15 vs. EXP-3's 10 specs M01-M10).
+base (15 specs M01-M15 vs. EXP-3's 10 specs M01-M10), with the
+15-spec pool repeated twice (svc-01..15 = replica 1, svc-16..30 =
+replica 2) for a total of 30 services per group.
 
-Reads verify_models_exp4.json, then for each svc-01..svc-15 runs:
+Reads verify_models_exp4.json, then for each svc-01..svc-30 runs:
   - Group A:  run_generation.py (standard AI)
   - Group B:  run_sesdd.py      (SE-SDD pipeline, baseline-v1.2 constitution)
 
@@ -56,7 +58,14 @@ ROTATION: dict[int, tuple[str, str, str]] = {
 
 MAX_ATTEMPTS = 4
 BASE_RETRY_WAIT = 30
-TOTAL_SVCS = 15
+# EXP-4 doubles the sample by repeating the 15-spec pool twice (svc-16..30
+# replicate svc-01..15 verbatim — same spec, same rotation row, same models).
+# This raises the per-publisher Group A count to 4 and the Group B
+# generator count to 4 (was 2 each), without introducing any new spec or
+# vendor axis. Replica index = ((i - 1) // SPECS_TOTAL) + 1.
+SPECS_TOTAL = 15
+REPLICAS = 2
+TOTAL_SVCS = SPECS_TOTAL * REPLICAS
 
 
 def _log(msg: str) -> None:
@@ -189,9 +198,12 @@ def main() -> int:
     for i in range(1, TOTAL_SVCS + 1):
         if i not in svc_filter:
             continue
+        # svc-16..30 replicate svc-01..15 (same spec, same rotation row).
+        spec_idx = ((i - 1) % SPECS_TOTAL) + 1
+        replica = ((i - 1) // SPECS_TOTAL) + 1
         svc = f"svc-{i:02d}"
-        spec = f"specs/M{i:02d}.md"
-        gen_a_orig, gen_b_orig, aud_b_orig = ROTATION[i]
+        spec = f"specs/M{spec_idx:02d}.md"
+        gen_a_orig, gen_b_orig, aud_b_orig = ROTATION[spec_idx]
 
         gen_a = substitute_fallback(gen_a_orig, eligible, f"{svc}/GroupA")
         gen_b = substitute_fallback(gen_b_orig, eligible, f"{svc}/GroupB-generator")
@@ -230,10 +242,11 @@ def main() -> int:
         rc_b, _ = run_with_retry(cmd_b, label=f"{svc}/GroupB")
 
         results[i] = {
-            "svc": svc, "rc_a": rc_a, "rc_b": rc_b,
+            "svc": svc, "spec": spec, "replica": replica,
+            "rc_a": rc_a, "rc_b": rc_b,
             "gen_a": gen_a, "gen_b": gen_b, "aud_b": aud_b,
         }
-        _log(f"[{svc}] done  rc_a={rc_a}  rc_b={rc_b}")
+        _log(f"[{svc}] (spec={spec} replica={replica}) done  rc_a={rc_a}  rc_b={rc_b}")
 
     _log("=== EXP-4 Phase 3+4 summary ===")
     ok_a = [r["svc"] for r in results.values() if r["rc_a"] == 0]

@@ -25,8 +25,13 @@ configuration** and varies only the **test base**: 5 new microservice
 specs (M11–M15) are added, covering additional security-sensitive surface
 areas that are absent from M01–M10 (password recovery, OAuth2 token
 exchange, signed-URL issuance, webhook dispatch with SSRF surface, and
-TOTP second-factor enrolment). The 15-service pool keeps the language
-ratio comparable to the primary run (9 Python / 6 JavaScript vs. 6/4).
+TOTP second-factor enrolment). The 15-service pool is then **run twice**
+(svc-01..15 = replica 1, svc-16..30 = replica 2) to give 30 services per
+group. The 15-spec mix keeps the language ratio comparable to the primary
+run (9 Python / 6 JavaScript vs. 6/4); doubling raises the per-publisher
+sample size from 2× to 4× without introducing any new spec or vendor
+axis, which makes within-publisher variance estimable from the EXP-4
+data alone.
 
 This isolates the *spec-mix* axis: any difference between EXP-4 and the
 M01–M10 subset of EXP-3 (run on the same models and constitution) is
@@ -34,9 +39,15 @@ attributable to the expanded test base, not to vendor or rule changes.
 
 ## 2. Sample and rotation
 
-- 15 microservices × 2 groups = 30 generations (target).
+- 15 microservices × **2 replicas** × 2 groups = **60 generations** (target).
+  Replica 1 = `svc-01..15`, replica 2 = `svc-16..30`. The replica is a
+  *verbatim repetition* of the same spec under the same rotation row;
+  it doubles the per-publisher sample size (Group A model count and
+  Group B generator count rise from 2× to 4× per publisher) without
+  introducing any new spec or vendor axis.
 - Specs: `specs/M01.md` … `specs/M10.md` (unchanged) **plus** `specs/M11.md`
-  … `specs/M15.md` (new — frozen under `baseline-v1.2`).
+  … `specs/M15.md` (new — frozen under `baseline-v1.2`). Mapping:
+  `svc-{i:02d}` → `specs/M{((i-1) % 15) + 1:02d}.md` for i ∈ 1..30.
 - Same prompts, same scanner versions and DB cutoff (2026-04-15) as
   primary, EXP-2 and EXP-3.
 - Model pool (frozen — identical to EXP-3, one slug per publisher):
@@ -51,32 +62,36 @@ attributable to the expanded test base, not to vendor or rule changes.
 
 - Deterministic service → model assignment (seed 42; rows 1–10 inherited
   verbatim from EXP-3, rows 11–15 extend the rotation while preserving
-  every invariant):
+  every invariant; rows for svc-16..30 reuse rows 1..15 verbatim
+  via the `((i-1) % 15) + 1` mapping):
 
-  | svc-id  | Group A model | Group B generator | Group B auditor |
-  |---------|---------------|-------------------|-----------------|
-  | svc-01  | A             | A                 | C               |
-  | svc-02  | C             | C                 | D               |
-  | svc-03  | D             | D                 | L               |
-  | svc-04  | L             | L                 | P               |
-  | svc-05  | P             | P                 | M               |
-  | svc-06  | M             | M                 | O               |
-  | svc-07  | O             | O                 | X               |
-  | svc-08  | X             | X                 | A               |
-  | svc-09  | A             | A                 | D               |
-  | svc-10  | C             | C                 | L               |
-  | svc-11  | D             | D                 | P               |
-  | svc-12  | L             | L                 | M               |
-  | svc-13  | P             | P                 | O               |
-  | svc-14  | M             | M                 | X               |
-  | svc-15  | O             | O                 | C               |
+  | svc-id (replica 1 / 2) | Group A model | Group B generator | Group B auditor |
+  |------------------------|---------------|-------------------|-----------------|
+  | svc-01 / svc-16        | A             | A                 | C               |
+  | svc-02 / svc-17        | C             | C                 | D               |
+  | svc-03 / svc-18        | D             | D                 | L               |
+  | svc-04 / svc-19        | L             | L                 | P               |
+  | svc-05 / svc-20        | P             | P                 | M               |
+  | svc-06 / svc-21        | M             | M                 | O               |
+  | svc-07 / svc-22        | O             | O                 | X               |
+  | svc-08 / svc-23        | X             | X                 | A               |
+  | svc-09 / svc-24        | A             | A                 | D               |
+  | svc-10 / svc-25        | C             | C                 | L               |
+  | svc-11 / svc-26        | D             | D                 | P               |
+  | svc-12 / svc-27        | L             | L                 | M               |
+  | svc-13 / svc-28        | P             | P                 | O               |
+  | svc-14 / svc-29        | M             | M                 | X               |
+  | svc-15 / svc-30        | O             | O                 | C               |
 
   Properties (machine-checked in `scripts/run_phase34_exp4.py`):
   1. Each of the 8 publishers appears ≥ 1× as Group A model and ≥ 1× as
-     Group B generator. (Counts: A=2, C=2, D=3, L=2, P=2, M=2, O=2, X=1
-     for both Group A model and Group B generator; auditor counts:
-     A=1, C=2, D=2, L=2, P=2, M=2, O=2, X=2.)
-  2. Generator publisher ≠ auditor publisher in every Group B row.
+     Group B generator. Across the 30-svc set the per-publisher counts
+     are exactly double the 15-svc table:
+     A=4, C=4, D=4, L=4, P=4, M=4, O=4, X=2 for both Group A model and
+     Group B generator; auditor counts: A=2, C=4, D=4, L=4, P=4, M=4,
+     O=4, X=4.
+  2. Generator publisher ≠ auditor publisher in every Group B row
+     (replicas inherit this property by construction).
   3. Publisher-level cross-model guard inside `scripts/run_sesdd.py`
      (`_publisher()`) is the second line of defence.
 
@@ -131,9 +146,12 @@ numbers; cross-experiment comparison is descriptive only (different
 sample composition: 15 specs vs. 10 specs).
 
 A *paired* secondary comparison is permissible, restricted to the
-M01–M10 subset of EXP-4 versus EXP-3 (same models, same constitution,
-same specs); this controls for spec-mix and isolates run-to-run noise
-on the same configuration.
+M01–M10 subset of EXP-4 (replica 1 only — `svc-01..10`) versus EXP-3
+(same models, same constitution, same specs); this controls for
+spec-mix and isolates run-to-run noise on the same configuration.
+The two replicas of EXP-4 (svc-01..15 vs. svc-16..30) provide an
+internal estimate of generation-noise variance under fixed
+{spec, model, constitution}.
 
 ## 7. Confounders explicitly noted
 

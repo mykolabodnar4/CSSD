@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """scripts/setup_blind_pool_exp4.py — Phase 5: create blind-pool-exp4/.
 
-Mirrors setup_blind_pool_exp3.py but iterates svc-01..svc-15 to cover the
-extended EXP-4 test base (M01-M15).
+Mirrors setup_blind_pool_exp3.py but iterates svc-01..svc-30 to cover
+the EXP-4 test base (M01-M15) replicated twice (svc-16..30 = replica 2
+of svc-01..15).
 """
 from __future__ import annotations
 import argparse, json, pathlib, shutil, sys
@@ -11,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 POOL_OUT = ROOT / "blind-pool-exp4"
 GROUP_A = ROOT / "group-a-exp4"
 GROUP_B = ROOT / "group-b-exp4"
-TOTAL_SVCS = 15
+TOTAL_SVCS = 30  # 15 specs × 2 replicas (svc-16..30 repeat svc-01..15)
 
 
 def _copy_src(src_dir: pathlib.Path, dst_dir: pathlib.Path) -> int:

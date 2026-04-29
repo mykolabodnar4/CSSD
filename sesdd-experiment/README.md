@@ -121,9 +121,9 @@ sesdd-experiment/
 │   └── {PROMPT.md, RESPONSE.md, META.json, src/}
 ├── group-b/svc-01 … svc-10/       ← SE-SDD + CSDD artefacts
 │   └── {PROMPT.md, RESPONSE.md, META.json, src/, SE_SDD_TRACE.json}
-├── group-a-exp4/svc-01 … svc-15/  ← EXP-4 Group A (extended test base, see DEV-015)
-├── group-b-exp4/svc-01 … svc-15/  ← EXP-4 Group B (extended test base, see DEV-015)
-├── blind-pool-exp4/               ← EXP-4 blinded pool (svc-A01..A15, svc-B01..B15)
+├── group-a-exp4/svc-01 … svc-30/  ← EXP-4 Group A (15 specs × 2 replicas, see DEV-015)
+├── group-b-exp4/svc-01 … svc-30/  ← EXP-4 Group B (15 specs × 2 replicas, see DEV-015)
+├── blind-pool-exp4/               ← EXP-4 blinded pool (svc-A01..A30, svc-B01..B30)
 ├── sarif-exp4/, sarif-exp4-agg/   ← EXP-4 SARIF outputs (raw + renamed for aggregator)
 ├── pilot/M0/                      ← pilot run (not part of primary analysis)
 ├── schemas/
